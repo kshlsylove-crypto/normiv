@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # NORMIV · 노르미브 — Official Web Hub
-Sitemap: https://kshlsylove-crypto.github.io/normiv/sitemap.xml
+Sitemap: https://normiv.pages.dev/sitemap.xml
