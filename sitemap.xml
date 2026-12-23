@@ -20,6 +20,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://normiv.pages.dev/briefings/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/briefings/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/en/briefings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/briefings/"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/en/briefings/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/briefings/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/en/briefings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/briefings/"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://normiv.pages.dev/normiv_company_profile_ko.pdf</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
