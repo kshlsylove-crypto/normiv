@@ -49,4 +49,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://normiv.pages.dev/tools/powerbank-check/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/powerbank-check/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/powerbank-check/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/powerbank-check/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

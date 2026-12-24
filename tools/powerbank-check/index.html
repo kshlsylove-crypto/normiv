@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보조배터리 Wh·기내반입 판별기 (2027.1.1 IATA 기준) | Normiv 노르미브</title>
+<meta name="description" content="보조배터리의 mAh와 전압(V)으로 Wh를 계산하고, 2027년 1월 1일 탑승분부터 적용되는 IATA DGR 68판 기준(100Wh 이하 기내 휴대 최대 2개 · 초과 시 휴대·위탁 모두 불가)으로 기내 반입 가능 여부를 바로 확인하세요. Normiv 무료 웹 도구.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/tools/powerbank-check/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/powerbank-check/">
+<link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/powerbank-check/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/powerbank-check/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="보조배터리 Wh·기내반입 판별기 — 2027년 1월 1일 IATA 기준">
+<meta property="og:description" content="mAh × 전압 ÷ 1000 = Wh. 100Wh 이하만 기내 휴대(최대 2개), 초과하면 휴대·위탁 모두 불가. 무료 계산기.">
+<meta property="og:url" content="https://normiv.pages.dev/tools/powerbank-check/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="보조배터리 Wh·기내반입 판별기 | Normiv">
+<meta name="twitter:description" content="mAh와 전압으로 Wh를 계산해 2027.1.1 IATA 새 기준으로 기내 반입 가능 여부를 확인하세요.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
+<link rel="apple-touch-icon" href="../../normiv_avatar_2_ivory_512.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+/* header */
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.lang-switch button{font:inherit;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang-switch button.is-current{background:var(--teal);border-color:var(--teal);color:#fff}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+/* hero */
+.hero{padding:46px 0 18px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
+.hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
+.lead{margin:0;max-width:720px;color:var(--muted);font-size:1.02rem}
+/* calculator */
+.calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{padding:26px 26px 22px}
+.calc h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;font-weight:600;color:var(--teal-deep)}
+.field input,.field select{font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.field small{color:var(--muted);font-size:.78rem}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+.chip.is-active{background:var(--teal);border-color:var(--teal);color:#fff}
+.result{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid var(--line);background:var(--ivory);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.result-wh{font-family:var(--serif);font-size:2.1rem;font-weight:700;line-height:1.1}
+.result-wh span{font-size:.42em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:.04em}
+.result-sub{color:var(--muted);font-size:.85rem}
+.verdict{grid-column:1/-1;font-weight:700;font-size:1.02rem;border-radius:10px;padding:10px 14px}
+.verdict.ok{background:var(--ok-tint);color:var(--ok)}
+.verdict.no{background:var(--danger-tint);color:var(--danger)}
+.verdict.empty{background:var(--teal-tint);color:var(--teal-deep)}
+.verdict small{display:block;font-weight:500;font-size:.82rem;margin-top:3px;color:inherit;opacity:.9}
+.formula{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+/* rules */
+.section{padding:34px 0 6px}
+.section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 18px}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rules li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.rules .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.rules strong{display:block;font-size:.98rem;margin-bottom:2px}
+.rules span{display:block;color:var(--muted);font-size:.86rem}
+.note{margin:16px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.88rem;color:var(--teal-deep)}
+.sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.sources li{padding:3px 0}
+/* cta */
+.cta{margin:40px 0 10px;background:var(--teal-deep);color:#fff;border-radius:var(--radius);padding:30px 26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta h2{font-family:var(--serif);font-size:1.55rem;margin:0 0 6px;color:#fff}
+.cta p{margin:0 0 12px;color:#CFE0DD;font-size:.95rem}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:999px}
+.btn-gold{background:var(--gold);color:#241B0B}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{border:1.5px solid #8FB5B0;color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+.cta-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;font-size:.86rem;color:#DCE9E6}
+.cta-card strong{display:block;color:#fff;font-size:.98rem;margin-bottom:4px}
+.cta-card a{color:#fff}
+.brandline{margin:22px 0 0;font-size:.86rem;color:var(--muted)}
+.brandline a{font-weight:600}
+/* footer */
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+/* language visibility */
+html[lang="ko"] .i18n-en{display:none}
+html[lang="en"] .i18n-ko{display:none}
+@media (max-width:720px){
+  .header-cta{display:none}
+  .field-row{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .result{grid-template-columns:1fr}
+  .calc-body{padding:20px 16px}
+  .hero{padding:30px 0 8px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://normiv.pages.dev/tools/powerbank-check/#app",
+      "name":"Power Bank Wh & Cabin Rules Checker (2027 IATA DGR)",
+      "alternateName":"보조배터리 Wh·기내반입 판별기",
+      "url":"https://normiv.pages.dev/tools/powerbank-check/",
+      "applicationCategory":"TravelApplication",
+      "operatingSystem":"Any",
+      "inLanguage":["ko","en"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
+      "description":"Calculate watt-hours (Wh) from mAh and voltage and check cabin carry-on eligibility under IATA DGR 68th edition rules effective 1 January 2027."
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://normiv.pages.dev/tools/powerbank-check/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"How do I calculate Wh from mAh?","acceptedAnswer":{"@type":"Answer","text":"Wh = mAh × voltage (V) ÷ 1000. For example, 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh."}},
+        {"@type":"Question","name":"What changes on 1 January 2027?","acceptedAnswer":{"@type":"Answer","text":"From flights on or after 1 January 2027, IATA DGR 68th edition rules apply: power banks of 100 Wh or less may be carried in the cabin only, up to two per passenger; power banks over 100 Wh cannot be carried in the cabin or in checked baggage. Terminals must be insulated, in-flight charging/use is prohibited, and power banks must not be stored in overhead bins."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" class="is-current" onclick="setLang('ko')">KO</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="header-cta i18n-ko" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+      <a class="header-cta i18n-en" href="https://normiv.pages.dev/en/">Normiv hub →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 2027. 1. 1. 탑승분부터 적용</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · APPLIES TO FLIGHTS FROM 1 JAN 2027</p>
+      <h1 class="i18n-ko">보조배터리 Wh · 기내반입 판별기<span class="en">POWER BANK WH &amp; CABIN RULES CHECKER</span></h1>
+      <h1 class="i18n-en">Power Bank Wh &amp; Cabin Rules Checker<span class="en">보조배터리 Wh · 기내반입 판별기</span></h1>
+      <p class="lead i18n-ko">보조배터리에 적힌 <strong>mAh(용량)</strong>와 <strong>V(전압)</strong>로 <strong>Wh(와트시)</strong>를 계산하고, 2027년 1월 1일 탑승분부터 국내 전 항공사에 적용되는 <strong>IATA DGR 68판</strong> 기준으로 기내 반입 가능 여부를 바로 확인하세요.</p>
+      <p class="lead i18n-en">Enter the <strong>mAh</strong> and <strong>voltage (V)</strong> printed on your power bank to convert them to <strong>watt-hours (Wh)</strong>, and see instantly whether it can go in the cabin under the <strong>IATA DGR 68th edition</strong> rules that apply to flights departing from 1 January 2027.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Wh calculator">
+    <div class="calc" id="calc">
+      <div class="calc-body">
+        <h2 class="i18n-ko">Wh 계산기</h2>
+        <h2 class="i18n-en">Wh calculator</h2>
+        <p class="hint i18n-ko">보조배터리 본체에 적힌 숫자를 그대로 입력하세요. 보통 <strong>3.7V</strong>가 가장 흔합니다.</p>
+        <p class="hint i18n-en">Type the numbers printed on the power bank. <strong>3.7 V</strong> is the most common cell voltage.</p>
+
+        <div class="mode-row">
+          <button type="button" class="chip is-active" id="mode-mah" onclick="setMode('mah')">
+            <span class="i18n-ko">mAh · V로 계산</span><span class="i18n-en">From mAh &amp; V</span>
+          </button>
+          <button type="button" class="chip" id="mode-wh" onclick="setMode('wh')">
+            <span class="i18n-ko">Wh 직접 입력</span><span class="i18n-en">Enter Wh directly</span>
+          </button>
+        </div>
+
+        <div class="field-row" id="row-mah">
+          <div class="field">
+            <label for="in-mah"><span class="i18n-ko">용량 (mAh)</span><span class="i18n-en">Capacity (mAh)</span></label>
+            <input id="in-mah" type="number" inputmode="numeric" min="1" step="100" placeholder="20000" oninput="calc()" aria-describedby="mah-hint">
+            <small id="mah-hint" class="i18n-ko">예: 10000 / 20000 / 27000</small>
+            <small id="mah-hint-en" class="i18n-en">e.g. 10000 / 20000 / 27000</small>
+          </div>
+          <div class="field">
+            <label for="in-volt"><span class="i18n-ko">전압 (V)</span><span class="i18n-en">Voltage (V)</span></label>
+            <select id="in-volt" onchange="onVoltChange()">
+              <option value="3.7">3.7 V (기본 · most common)</option>
+              <option value="3.85">3.85 V</option>
+              <option value="5">5 V</option>
+              <option value="custom">직접 입력 / custom</option>
+            </select>
+            <input id="in-volt-custom" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="3.7" oninput="calc()" style="display:none" aria-label="Custom voltage">
+            <small class="i18n-ko">보조배터리 표기에 전압이 없으면 3.7V를 선택하세요.</small>
+            <small class="i18n-en">If no voltage is printed, keep 3.7 V.</small>
+          </div>
+        </div>
+
+        <div class="field-row" id="row-wh" style="display:none">
+          <div class="field">
+            <label for="in-wh"><span class="i18n-ko">Wh (와트시)</span><span class="i18n-en">Watt-hours (Wh)</span></label>
+            <input id="in-wh" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="74" oninput="calc()">
+            <small class="i18n-ko">제품에 Wh가 직접 적혀 있으면 그 값을 입력하세요.</small>
+            <small class="i18n-en">If the product shows Wh directly, enter that number.</small>
+          </div>
+        </div>
+
+        <div class="mode-row" aria-label="quick examples">
+          <button type="button" class="chip" onclick="quick(10000)">10,000 mAh</button>
+          <button type="button" class="chip" onclick="quick(20000)">20,000 mAh</button>
+          <button type="button" class="chip" onclick="quick(27000)">27,000 mAh</button>
+          <button type="button" class="chip" onclick="quick(30000)">30,000 mAh</button>
+        </div>
+
+        <div class="result" role="status" aria-live="polite">
+          <div>
+            <div class="result-wh"><span id="out-wh" aria-hidden="true">–</span><span class="i18n-ko" id="unit-ko">Wh</span></div>
+            <div class="result-sub i18n-ko" id="sub-ko">mAh와 전압을 입력하면 결과가 나옵니다.</div>
+            <div class="result-sub i18n-en" id="sub-en">Enter mAh and voltage to see the result.</div>
+          </div>
+          <div class="verdict empty i18n-ko" id="verdict-ko">대기 중</div>
+          <div class="verdict empty i18n-en" id="verdict-en">Waiting for input</div>
+        </div>
+
+        <p class="formula i18n-ko">계산식: <strong>Wh = mAh × 전압(V) ÷ 1000</strong> · 예: 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100Wh ≈ 27,000 mAh(3.7V 기준)</p>
+        <p class="formula i18n-en">Formula: <strong>Wh = mAh × voltage (V) ÷ 1000</strong> · e.g. 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100 Wh ≈ 27,000 mAh at 3.7 V</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">2027년 1월 1일부터 — 꼭 지킬 5가지</h2>
+      <h2 class="i18n-en">From 1 January 2027 — 5 rules to follow</h2>
+      <p class="sub i18n-ko">IATA DGR 68판(2027.1.1 시행) 기준, 국내 전 항공사 적용. 진에어·제주항공·항공보안365·인천공항 공지 교차 확인.</p>
+      <p class="sub i18n-en">Based on IATA DGR 68th edition (effective 1 Jan 2027), applied across Korean airlines; cross-checked with Jin Air, Jeju Air, Aviation Security 365 and Incheon Airport notices.</p>
+
+      <ul class="rules">
+        <li><span class="num">1</span>
+          <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">보조배터리는 위탁 수하물에 넣을 수 없습니다.</span>
+          <strong class="i18n-en">Cabin only</strong><span class="i18n-en">Power banks are not allowed in checked baggage.</span></li>
+        <li><span class="num">2</span>
+          <strong class="i18n-ko">100Wh 이하 · 1인 최대 2개</strong><span class="i18n-ko">100Wh를 넘으면 기내 휴대와 위탁 모두 불가입니다.</span>
+          <strong class="i18n-en">100 Wh or less · up to 2 per person</strong><span class="i18n-en">Over 100 Wh: allowed neither in the cabin nor in checked baggage.</span></li>
+        <li><span class="num">3</span>
+          <strong class="i18n-ko">단자 절연</strong><span class="i18n-ko">테이프를 붙이거나 비닐봉투에 넣어 단자를 가리세요.</span>
+          <strong class="i18n-en">Insulate the terminals</strong><span class="i18n-en">Cover the ports with tape or put the power bank in a plastic bag.</span></li>
+        <li><span class="num">4</span>
+          <strong class="i18n-ko">기내에서 충전·사용 금지</strong><span class="i18n-ko">비행 중 보조배터리로 충전하거나 사용할 수 없습니다.</span>
+          <strong class="i18n-en">No in-flight charging or use</strong><span class="i18n-en">Do not charge devices or use the power bank during the flight.</span></li>
+        <li><span class="num">5</span>
+          <strong class="i18n-ko">선반 보관 금지</strong><span class="i18n-ko">머리 위 선반 대신 좌석 앞 등 몸에 가까운 곳에 보관하세요.</span>
+          <strong class="i18n-en">No overhead bins</strong><span class="i18n-en">Keep it near you (e.g. seat pocket), not in the overhead bin.</span></li>
+      </ul>
+
+      <p class="note i18n-ko">※ 이 계산기는 참고용입니다. 제조사가 표기한 Wh가 있으면 그 값을 우선하고, 최종 기준은 항공사·공항 안내를 확인하세요. 2027. 1. 1. 이전 탑승분은 종전 규정이 적용될 수 있습니다.</p>
+      <p class="note i18n-en">Note: this calculator is for reference only. If the manufacturer prints Wh, use that value first, and confirm the final rule with your airline or airport. Flights before 1 January 2027 may follow the previous rules.</p>
+
+      <ul class="sources">
+        <li class="i18n-ko"><strong>공식 출처:</strong> IATA Dangerous Goods Regulations 68판 (iata.org) · 진에어 (jinair.com) · 제주항공 (jejuair.net) · 항공보안365 (avsec365.or.kr) · 인천공항 (airport.kr) — 2026-12-24 확인</li>
+        <li class="i18n-en"><strong>Official sources:</strong> IATA Dangerous Goods Regulations 68th edition (iata.org) · Jin Air (jinair.com) · Jeju Air (jejuair.net) · Aviation Security 365 (avsec365.or.kr) · Incheon Airport (airport.kr) — checked 24 Dec 2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <div>
+        <h2 class="i18n-ko">2027년 1월, 한국 겨울 여행 — 이 가이드 하나면 됩니다</h2>
+        <h2 class="i18n-en">Korea, January 2027 — one guide covers it</h2>
+        <p class="i18n-ko">확정 축제 7곳 · 1월 1일 공항 규정 5가지 · 겨울밤 미학 · 편의점 야간 가이드 · 명절 개점/휴무 정보를 14쪽 PDF로 정리했습니다. ($4.99)</p>
+        <p class="i18n-en">7 confirmed January festivals · 5 airport rules from 1 Jan 2027 · winter nights · convenience store guide · holiday opening hours — in a 14-page PDF. ($4.99)</p>
+        <div class="btns">
+          <a class="btn btn-gold i18n-ko" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Korea Winter &amp; Jan 2027 가이드 보기 →</a>
+          <a class="btn btn-gold i18n-en" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Get Korea Winter &amp; Jan 2027 Guide →</a>
+          <a class="btn btn-outline i18n-ko" href="https://normiv.pages.dev/">무료 도구 더 보기</a>
+          <a class="btn btn-outline i18n-en" href="https://normiv.pages.dev/en/">More free tools</a>
+        </div>
+      </div>
+      <div class="cta-card">
+        <strong class="i18n-ko">노르미브 (Normiv)</strong>
+        <strong class="i18n-en">Normiv (노르미브)</strong>
+        <span class="i18n-ko">업무 자동화 · 데이터 · 문서 도구와 무료 웹 도구를 만드는 디지털 솔루션 스튜디오.</span>
+        <span class="i18n-en">A digital solution studio building automation, data, document and free web tools.</span>
+        <br><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
+      </div>
+    </div>
+    <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+    <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span class="i18n-ko">무료 도구 · 공식 출처 기준 정리 · 참고용</span>
+    <span class="i18n-en">Free tool · based on official sources · for reference</span>
+  </div>
+</footer>
+
+<script>
+var state = { mode: 'mah' };
+function setLang(lang){
+  document.documentElement.lang = (lang === 'en') ? 'en' : 'ko';
+  document.getElementById('btn-ko').classList.toggle('is-current', lang !== 'en');
+  document.getElementById('btn-en').classList.toggle('is-current', lang === 'en');
+  try { localStorage.setItem('normiv_pb_lang', lang); } catch(e){}
+}
+function setMode(m){
+  state.mode = m;
+  var mah = (m === 'mah');
+  document.getElementById('row-mah').style.display = mah ? '' : 'none';
+  document.getElementById('row-wh').style.display = mah ? 'none' : '';
+  document.getElementById('mode-mah').classList.toggle('is-active', mah);
+  document.getElementById('mode-wh').classList.toggle('is-active', !mah);
+  calc();
+}
+function onVoltChange(){
+  var v = document.getElementById('in-volt').value;
+  document.getElementById('in-volt-custom').style.display = (v === 'custom') ? '' : 'none';
+  calc();
+}
+function quick(mah){
+  setMode('mah');
+  document.getElementById('in-volt').value = '3.7';
+  document.getElementById('in-volt-custom').style.display = 'none';
+  document.getElementById('in-mah').value = mah;
+  calc();
+}
+function fmt(n){ return (Math.round(n * 10) / 10).toFixed(1); }
+function calc(){
+  var wh = NaN;
+  if (state.mode === 'mah'){
+    var mah = parseFloat(document.getElementById('in-mah').value);
+    var vsel = document.getElementById('in-volt').value;
+    var v = (vsel === 'custom') ? parseFloat(document.getElementById('in-volt-custom').value) : parseFloat(vsel);
+    if (isFinite(mah) && mah > 0 && isFinite(v) && v > 0) wh = mah * v / 1000;
+  } else {
+    var w = parseFloat(document.getElementById('in-wh').value);
+    if (isFinite(w) && w > 0) wh = w;
+  }
+  var outEl = document.getElementById('out-wh');
+  var vk = document.getElementById('verdict-ko'), ve = document.getElementById('verdict-en');
+  var sk = document.getElementById('sub-ko'), se = document.getElementById('sub-en');
+  if (!isFinite(wh)){
+    outEl.textContent = '–';
+    sk.textContent = 'mAh와 전압을 입력하면 결과가 나옵니다.';
+    se.textContent = 'Enter mAh and voltage to see the result.';
+    vk.className = 'verdict empty i18n-ko'; vk.innerHTML = '대기 중';
+    ve.className = 'verdict empty i18n-en'; ve.innerHTML = 'Waiting for input';
+    return;
+  }
+  outEl.textContent = fmt(wh);
+  var maxMah = Math.round(100 * 1000 / 3.7);
+  sk.textContent = '100Wh 기준까지 여유: ' + fmt(Math.max(0, 100 - wh)) + 'Wh' + (wh <= 100 ? ' · 3.7V 기준 약 ' + maxMah.toLocaleString('ko-KR') + 'mAh까지' : '');
+  se.textContent = 'Headroom to the 100 Wh limit: ' + fmt(Math.max(0, 100 - wh)) + ' Wh' + (wh <= 100 ? ' · up to about ' + maxMah.toLocaleString('en-US') + ' mAh at 3.7 V' : '');
+  if (wh <= 100){
+    vk.className = 'verdict ok i18n-ko';
+    vk.innerHTML = '✅ 기내 휴대 가능 — 100Wh 이하 · 1인 최대 2개<small>위탁 불가 · 단자 절연 · 기내 충전·사용 금지 · 선반 보관 금지</small>';
+    ve.className = 'verdict ok i18n-en';
+    ve.innerHTML = '✅ Cabin carry-on OK — 100 Wh or less · up to 2 per person<small>No checked baggage · insulate terminals · no in-flight charging or use · no overhead bins</small>';
+  } else {
+    vk.className = 'verdict no i18n-ko';
+    vk.innerHTML = '⛔ 기내 · 위탁 모두 불가 — 100Wh 초과<small>2027. 1. 1. 탑승분부터 IATA DGR 68판 적용</small>';
+    ve.className = 'verdict no i18n-en';
+    ve.innerHTML = '⛔ Not allowed — over 100 Wh (cabin or checked)<small>Applies to flights from 1 Jan 2027 under IATA DGR 68th edition</small>';
+  }
+}
+(function init(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('normiv_pb_lang'); } catch(e){}
+  setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
+  calc();
+})();
+</script>
+</body>
+</html>
