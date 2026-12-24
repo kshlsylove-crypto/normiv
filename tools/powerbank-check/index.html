@@ -219,10 +219,10 @@ html[lang="en"] .i18n-ko{display:none}
           <div class="field">
             <label for="in-volt"><span class="i18n-ko">전압 (V)</span><span class="i18n-en">Voltage (V)</span></label>
             <select id="in-volt" onchange="onVoltChange()">
-              <option value="3.7">3.7 V (기본 · most common)</option>
+              <option value="3.7">3.7 V (default · most common)</option>
               <option value="3.85">3.85 V</option>
               <option value="5">5 V</option>
-              <option value="custom">직접 입력 / custom</option>
+              <option value="custom">Custom</option>
             </select>
             <input id="in-volt-custom" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="3.7" oninput="calc()" style="display:none" aria-label="Custom voltage">
             <small class="i18n-ko">보조배터리 표기에 전압이 없으면 3.7V를 선택하세요.</small>
@@ -248,7 +248,7 @@ html[lang="en"] .i18n-ko{display:none}
 
         <div class="result" role="status" aria-live="polite">
           <div>
-            <div class="result-wh"><span id="out-wh" aria-hidden="true">–</span><span class="i18n-ko" id="unit-ko">Wh</span></div>
+            <div class="result-wh"><span id="out-wh" aria-hidden="true">–</span><span>Wh</span></div>
             <div class="result-sub i18n-ko" id="sub-ko">mAh와 전압을 입력하면 결과가 나옵니다.</div>
             <div class="result-sub i18n-en" id="sub-en">Enter mAh and voltage to see the result.</div>
           </div>
