@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월세 세액공제 계산기 2026·2027 (확정 기준) | Normiv 노르미브</title>
+<meta name="description" content="2026년·2027년 귀속 월세 세액공제를 조세특례제한법 제95조의2 확정 기준으로 계산하세요. 총급여 8,000만원 이하, 월세 공제 한도 연 1,000만원(2026)·1,400만원(2027), 공제율 17%·15%. 필수 증빙 체크리스트 포함. Normiv 무료 웹 도구.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/tools/rent-tax-credit/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/rent-tax-credit/">
+<link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/rent-tax-credit/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/rent-tax-credit/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="월세 세액공제 계산기 2026·2027 — 확정 기준 | Normiv">
+<meta property="og:description" content="연간 월세와 총급여만 입력하면 예상 월세 세액공제액과 월 부담 경감액을 계산합니다. 2027년 귀속부터 한도 연 1,400만원.">
+<meta property="og:url" content="https://normiv.pages.dev/tools/rent-tax-credit/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="월세 세액공제 계산기 2026·2027 | Normiv">
+<meta name="twitter:description" content="조세특례제한법 제95조의2 확정 기준으로 월세 세액공제액을 바로 계산하세요.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
+<link rel="apple-touch-icon" href="../../normiv_avatar_2_ivory_512.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA; --warn:#7A5B12; --warn-tint:#FBF3DF;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+/* header */
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.lang-switch button{font:inherit;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang-switch button.is-current{background:var(--teal);border-color:var(--teal);color:#fff}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+/* hero */
+.hero{padding:46px 0 18px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
+.hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:1.02rem}
+/* calculator */
+.calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{padding:26px 26px 22px}
+.calc h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;font-weight:600;color:var(--teal-deep)}
+.field input,.field select{font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.field small{color:var(--muted);font-size:.78rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chip-lab{font-size:.78rem;color:var(--muted);align-self:center;margin-right:2px}
+.chip{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+.q-title{font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px}
+.opt-group{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;cursor:pointer}
+.opt input{margin-top:3px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.opt strong{display:block;font-size:.92rem}
+.opt span{color:var(--muted);font-size:.82rem}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+.checks{display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.check:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+.result{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid var(--line);background:var(--ivory)}
+.result-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.result-label{font-size:.78rem;letter-spacing:.08em;color:var(--gold-deep);font-weight:700}
+.result-amt{font-family:var(--serif);font-size:2.25rem;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.result-amt .unit{font-family:var(--sans);font-size:.4em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:.04em}
+.result-sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.verdict{font-weight:700;font-size:.98rem;border-radius:10px;padding:10px 14px}
+.verdict.ok{background:var(--ok-tint);color:var(--ok)}
+.verdict.no{background:var(--danger-tint);color:var(--danger)}
+.verdict.warn{background:var(--warn-tint);color:var(--warn)}
+.verdict.empty{background:var(--teal-tint);color:var(--teal-deep)}
+.verdict small{display:block;font-weight:500;font-size:.82rem;margin-top:3px;color:inherit;opacity:.92}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:8px;font-size:.88rem;color:var(--teal-deep);background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.steps .n{font-weight:700;color:var(--teal);flex:none}
+.youth-note{margin:12px 0 0;background:var(--warn-tint);border-left:4px solid #C7A24A;border-radius:0 10px 10px 0;padding:10px 14px;font-size:.84rem;color:var(--warn)}
+.note{margin:16px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.88rem;color:var(--teal-deep)}
+.formula{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+/* sections */
+.section{padding:34px 0 6px}
+.section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+table.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:.88rem}
+table.cmp th,table.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--teal-deep);color:#fff;font-weight:600}
+table.cmp tbody th{font-weight:600;color:var(--teal-deep);white-space:nowrap;background:var(--ivory)}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.cards .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.cards strong{display:block;font-size:.98rem;margin-bottom:2px}
+.cards span{display:block;color:var(--muted);font-size:.86rem}
+.prep{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.prep li{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+.prep .box{flex:none;width:18px;height:18px;border:1.5px solid var(--teal);border-radius:5px;margin-top:3px}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;font-size:.94rem;padding:13px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--teal);font-weight:700}
+.faq details p{margin:0 0 14px;font-size:.89rem;color:var(--muted)}
+.sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.sources li{padding:3px 0;word-break:break-all}
+.sources a{color:var(--teal)}
+/* cta */
+.cta{margin:40px 0 10px;background:var(--teal-deep);color:#fff;border-radius:var(--radius);padding:30px 26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta h2{font-family:var(--serif);font-size:1.55rem;margin:0 0 6px;color:#fff}
+.cta p{margin:0 0 12px;color:#CFE0DD;font-size:.95rem}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:999px}
+.btn-gold{background:var(--gold);color:#241B0B}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{border:1.5px solid #8FB5B0;color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+.cta-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;font-size:.86rem;color:#DCE9E6}
+.cta-card strong{display:block;color:#fff;font-size:.98rem;margin-bottom:4px}
+.cta-card a{color:#fff}
+.cta-links{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.86rem}
+.cta-links a{color:#fff;font-weight:600}
+.brandline{margin:22px 0 0;font-size:.86rem;color:var(--muted)}
+.brandline a{font-weight:600}
+/* footer */
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+/* language visibility */
+html[lang="ko"] .i18n-en{display:none}
+html[lang="en"] .i18n-ko{display:none}
+@media (max-width:720px){
+  .header-cta{display:none}
+  .field-row{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .result-top{grid-template-columns:1fr}
+  .calc-body{padding:20px 16px}
+  .hero{padding:30px 0 8px}
+  .result-amt{font-size:1.9rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://normiv.pages.dev/tools/rent-tax-credit/#app",
+      "name":"Korea Monthly Rent Tax Credit Calculator (2026·2027)",
+      "alternateName":"월세 세액공제 계산기",
+      "url":"https://normiv.pages.dev/tools/rent-tax-credit/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "inLanguage":["ko","en"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
+      "description":"Calculate Korea's monthly rent tax credit (조세특례제한법 제95조의2) for tax years 2026 and 2027: gross salary limit 80 million won, rent cap 10 million won (2026) / 14 million won (2027), credit rate 17% or 15%."
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://normiv.pages.dev/tools/rent-tax-credit/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"2026년에 낸 월세는 얼마까지 세액공제되나요?","acceptedAnswer":{"@type":"Answer","text":"연간 월세 1,000만원까지 공제 대상입니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하)이면 17%, 총급여 5,500만원 초과~8,000만원 이하(종합소득금액 7,000만원 이하)이면 15%입니다. 최대 공제액은 170만원(17%) 또는 150만원(15%)입니다."}},
+        {"@type":"Question","name":"2027년부터 월세 세액공제가 어떻게 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 22일 공포된 조세특례제한법(법률 제22152호, 2027년 1월 1일 시행)에 따라 2027년 1월 1일 이후 지급하는 월세부터 공제 대상 월세 한도가 연 1,000만원에서 1,400만원으로 늘어납니다. 청년 17% 특례는 2027년 1월 1일부터 2029년 12월 31일까지 지급분에 적용되지만, 청년의 범위를 정하는 시행령이 아직 공포되지 않아 이 계산기에는 반영하지 않았습니다."}},
+        {"@type":"Question","name":"월세 세액공제를 받으려면 어떤 요건이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"과세기간 종료일 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원)이고, 총급여 8,000만원 이하(합산 종합소득금액 7,000만원 이하)여야 합니다. 국민주택규모(전용 85㎡ 이하, 수도권·도시지역 외 100㎡) 이하이거나 기준시가 4억원 이하 주택(주거용 오피스텔·고시원 포함)을 본인 또는 기본공제대상자 명의로 임차해 그 주소지로 전입신고를 해야 합니다."}},
+        {"@type":"Question","name":"월세 세액공제를 받으면 지방소득세도 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"네. 개인지방소득세는 소득세 결정세액의 10%이므로, 월세 세액공제로 소득세가 줄면 지방소득세도 공제액의 10%만큼 함께 줄어듭니다. 별도 신청은 필요하지 않습니다."}},
+        {"@type":"Question","name":"관리비도 월세 세액공제 대상인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 임대차계약서에 적힌 월세(사글세 포함)만 대상이며 관리비와 공과금은 제외됩니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" class="is-current" onclick="setLang('ko')">KO</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="header-cta i18n-ko" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+      <a class="header-cta i18n-en" href="https://normiv.pages.dev/en/">Normiv hub →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 조세특례제한법 제95조의2 확정 기준 (2026-12-25 확인)</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · KOREA INCOME TAX ACT ART. 95-2 · CHECKED 25 DEC 2026</p>
+      <h1 class="i18n-ko">월세 세액공제 계산기<span class="en">KOREA RENT TAX CREDIT CALCULATOR · 2026 / 2027</span></h1>
+      <h1 class="i18n-en">Korea Rent Tax Credit Calculator<span class="en">월세 세액공제 계산기 · 2026 / 2027</span></h1>
+      <p class="lead i18n-ko">연간 월세액과 총급여액을 입력하면 <strong>조세특례제한법 제95조의2</strong>(2026년·2027년 귀속 확정 기준)에 따라 <strong>예상 세액공제액</strong>과 <strong>월 실질 부담 경감액</strong>을 바로 계산합니다. 무주택 세대주·세대원 자가체크와 필수 증빙 체크리스트도 함께 확인하세요.</p>
+      <p class="lead i18n-en">Enter your annual rent and gross salary to estimate Korea's <strong>monthly rent tax credit</strong> under Article 95-2 of the Restriction of Special Taxation Act (confirmed rules for tax years 2026 and 2027), including the monthly cash-flow relief. Self-checks for eligibility and the document checklist are included.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Rent tax credit calculator">
+    <div class="calc" id="calc">
+      <div class="calc-body">
+        <h2 class="i18n-ko">예상 세액공제 계산</h2>
+        <h2 class="i18n-en">Estimate your rent tax credit</h2>
+        <p class="hint i18n-ko">2026년에 지급한 월세는 2027년 초 연말정산에서, 2027년에 지급한 월세는 2028년 초 연말정산에서 정산합니다. 금액은 원 단위로 입력하세요.</p>
+        <p class="hint i18n-en">Rent paid during 2026 is claimed in the early-2027 year-end settlement; rent paid during 2027 is claimed in early 2028. Enter amounts in Korean won.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="sel-year"><span class="i18n-ko">귀속 연도 (월세 지급 연도)</span><span class="i18n-en">Tax year (year rent was paid)</span></label>
+            <select id="sel-year" onchange="calc()">
+              <option value="2026" data-ko="2026년 귀속 · 2026년 지급분 (한도 1,000만원)" data-en="Tax year 2026 · paid in 2026 (cap ₩10M)">2026년 귀속 · 2026년 지급분 (한도 1,000만원)</option>
+              <option value="2027" data-ko="2027년 귀속 · 2027년 지급분 (한도 1,400만원)" data-en="Tax year 2027 · paid in 2027 (cap ₩14M)">2027년 귀속 · 2027년 지급분 (한도 1,400만원)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-gross"><span class="i18n-ko">총급여액 (연, 원)</span><span class="i18n-en">Gross salary (annual, KRW)</span></label>
+            <input id="in-gross" type="text" inputmode="numeric" autocomplete="off" placeholder="40,000,000" oninput="onNumInput(this,'gross-hint')" aria-describedby="gross-hint">
+            <small id="gross-hint" class="i18n-ko">예: 40,000,000 (4,000만원) — 원천징수영수증의 '총급여' 기준</small>
+            <small id="gross-hint-en" class="i18n-en">e.g. 40,000,000 — the 'gross salary' line on your withholding receipt</small>
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="quick gross salary">
+          <span class="chip-lab i18n-ko">빠른 선택:</span><span class="chip-lab i18n-en">Quick:</span>
+          <button type="button" class="chip" onclick="setGross(3000)">3,000만원</button>
+          <button type="button" class="chip" onclick="setGross(4000)">4,000만원</button>
+          <button type="button" class="chip" onclick="setGross(5500)">5,500만원</button>
+          <button type="button" class="chip" onclick="setGross(6500)">6,500만원</button>
+          <button type="button" class="chip" onclick="setGross(8000)">8,000만원</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="in-other"><span class="i18n-ko">합산 종합소득금액 (선택, 원)</span><span class="i18n-en">Other combined income (optional, KRW)</span></label>
+            <input id="in-other" type="text" inputmode="numeric" autocomplete="off" placeholder="0" oninput="onNumInput(this)">
+            <small class="i18n-ko">근로소득 외 합산되는 종합소득금액이 있으면 입력. 모르면 비워 두세요. (7,000만원 초과 시 대상 제외 · 4,500만원 초과 시 17%→15%)</small>
+            <small class="i18n-en">Enter only if you have other income added to your global income. Otherwise leave blank. (Over ₩70M: excluded · over ₩45M: rate drops from 17% to 15%)</small>
+          </div>
+          <div class="field">
+            <label for="in-rent"><span class="i18n-ko">연간 월세액 (원)</span><span class="i18n-en">Annual rent paid (KRW)</span></label>
+            <input id="in-rent" type="text" inputmode="numeric" autocomplete="off" placeholder="6,000,000" oninput="onNumInput(this,'rent-hint')" aria-describedby="rent-hint">
+            <small id="rent-hint" class="i18n-ko">예: 월 50만원 × 12 = 6,000,000 (관리비·공과금 제외)</small>
+            <small id="rent-hint-en" class="i18n-en">e.g. ₩500,000 × 12 = 6,000,000 (exclude maintenance fees and utilities)</small>
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="quick monthly rent">
+          <span class="chip-lab i18n-ko">월세 빠른 선택:</span><span class="chip-lab i18n-en">Monthly rent:</span>
+          <button type="button" class="chip" onclick="setRentMonth(30)"><span class="i18n-ko">월 30만원</span><span class="i18n-en">₩300k/mo</span></button>
+          <button type="button" class="chip" onclick="setRentMonth(50)"><span class="i18n-ko">월 50만원</span><span class="i18n-en">₩500k/mo</span></button>
+          <button type="button" class="chip" onclick="setRentMonth(70)"><span class="i18n-ko">월 70만원</span><span class="i18n-en">₩700k/mo</span></button>
+          <button type="button" class="chip" onclick="setRentMonth(100)"><span class="i18n-ko">월 100만원</span><span class="i18n-en">₩1M/mo</span></button>
+          <button type="button" class="chip" onclick="setRentMonth(120)"><span class="i18n-ko">월 120만원</span><span class="i18n-en">₩1.2M/mo</span></button>
+        </div>
+
+        <h3 class="q-title i18n-ko">① 무주택 · 세대주 여부</h3>
+        <h3 class="q-title i18n-en">① Homeownership &amp; household status</h3>
+        <div class="opt-group" role="radiogroup" aria-label="household status">
+          <label class="opt"><input type="radio" name="household" value="head" checked onchange="calc()">
+            <span><strong class="i18n-ko">무주택 세대주</strong><strong class="i18n-en">Owner-occupier-free household head</strong>
+            <span class="i18n-ko">과세기간 종료일(12.31.) 현재 세대원 모두 주택이 없습니다.</span>
+            <span class="i18n-en">No one in the household owns a home as of 31 December.</span></span></label>
+          <label class="opt"><input type="radio" name="household" value="member" onchange="calc()">
+            <span><strong class="i18n-ko">무주택 세대원</strong><strong class="i18n-en">Household member (no home)</strong>
+            <span class="i18n-ko">세대주가 주택 관련 공제(월세 세액공제·주택청약 등)를 받지 않습니다.</span>
+            <span class="i18n-en">The household head does not claim any housing-related deduction or credit.</span></span></label>
+          <label class="opt"><input type="radio" name="household" value="none" onchange="calc()">
+            <span><strong class="i18n-ko">해당 없음</strong><strong class="i18n-en">Not applicable</strong>
+            <span class="i18n-ko">주택 보유, 또는 세대주가 주택 관련 공제를 받는 세대원 등</span>
+            <span class="i18n-en">You own a home, or the household head already claims a housing credit.</span></span></label>
+        </div>
+
+        <h3 class="q-title i18n-ko">② 주택 · 계약 요건 자가체크 (3가지 모두 '예'여야 공제 대상)</h3>
+        <h3 class="q-title i18n-en">② Home &amp; contract checks (all three must be true)</h3>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="c1" onchange="calc()">
+            <span class="i18n-ko"><strong>주택:</strong> 국민주택규모(전용 85㎡ 이하, 수도권·도시지역 외 100㎡) 이하이거나 기준시가 4억원 이하 주택입니다. 주거용 오피스텔·고시원도 해당됩니다.</span>
+            <span class="i18n-en"><strong>Home:</strong> Within the national housing size (85㎡ or less; 100㎡ outside the capital area and urban areas) or a published value of ₩400M or less. Studio-type officetels and gosiwon count.</span></label>
+          <label class="check"><input type="checkbox" id="c2" onchange="calc()">
+            <span class="i18n-ko"><strong>주소:</strong> 임대차계약서 주소지와 주민등록표등본 주소지가 같습니다 (전입신고 완료, 실제 거주).</span>
+            <span class="i18n-en"><strong>Address:</strong> The lease address matches your resident registration address (move-in reported, actually living there).</span></label>
+          <label class="check"><input type="checkbox" id="c3" onchange="calc()">
+            <span class="i18n-ko"><strong>계약:</strong> 임대차계약을 본인 또는 기본공제대상자(배우자 등) 명의로 체결했습니다.</span>
+            <span class="i18n-en"><strong>Contract:</strong> The lease is in your name or in the name of your basic-deduction dependent (e.g. spouse).</span></label>
+        </div>
+
+        <div class="result" role="status" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <div class="result-label i18n-ko">예상 세액공제액 (연 · 국세)</div>
+              <div class="result-label i18n-en">Estimated tax credit (annual, national tax)</div>
+              <div class="result-amt"><span id="out-credit">–</span><span class="unit i18n-ko">원</span><span class="unit i18n-en">KRW</span></div>
+              <div class="result-sub" id="out-sub-ko">총급여액과 연간 월세액을 입력하면 결과가 나옵니다.</div>
+              <div class="result-sub i18n-en" id="out-sub-en">Enter gross salary and annual rent to see the result.</div>
+            </div>
+            <div class="verdict empty i18n-ko" id="verdict-ko">대기 중</div>
+            <div class="verdict empty i18n-en" id="verdict-en">Waiting for input</div>
+          </div>
+          <ol class="steps" id="steps-ko"></ol>
+          <ol class="steps i18n-en" id="steps-en"></ol>
+          <p class="youth-note i18n-ko" id="youth-note-ko" style="display:none"></p>
+          <p class="youth-note i18n-en" id="youth-note-en" style="display:none"></p>
+        </div>
+
+        <p class="formula i18n-ko">계산식: <strong>세액공제액 = min(연간 월세, 공제 한도) × 공제율</strong> · 2026년 한도 1,000만원 · 2027년 한도 1,400만원 · 공제율 17%(총급여 5,500만원 이하·종합소득금액 4,500만원 이하) 또는 15%</p>
+        <p class="formula i18n-en">Formula: <strong>credit = min(annual rent, cap) × rate</strong> · 2026 cap ₩10M · 2027 cap ₩14M · rate 17% (gross salary ≤ ₩55M and other income ≤ ₩45M) or 15%</p>
+        <p class="note i18n-ko">※ 모의 계산 참고용입니다. 산출세액이 공제액보다 적으면 산출세액까지만 공제되며, 월세액 세액공제를 신청하면 표준세액공제(연 13만원)는 적용되지 않습니다. 실제 공제 여부와 금액은 국세청 연말정산·종합소득세 신고 기준과 회사·세무서 판단에 따릅니다.</p>
+        <p class="note i18n-en">Note: for reference only. The credit cannot exceed your computed income tax, and claiming the rent credit excludes the standard tax credit (₩130,000). The actual credit depends on the National Tax Service year-end settlement / global income tax filing rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">2026년 vs 2027년 — 달라지는 것 한눈에</h2>
+      <h2 class="i18n-en">2026 vs 2027 — what changes at a glance</h2>
+      <p class="sub i18n-ko">근거: 조세특례제한법 제95조의2 (2026.1.1. 시행 법률 제21223호 · 2027.1.1. 시행 법률 제22152호, 2026.12.22 공포) · 부칙 제55조(시행 전 지급분은 종전 한도) · 국세청 연말정산 안내.</p>
+      <p class="sub i18n-en">Source: Restriction of Special Taxation Act Art. 95-2 (Act No. 21223 effective 1 Jan 2026; Act No. 22152 effective 1 Jan 2027, promulgated 22 Dec 2026), Addenda Art. 55 (rent paid before the effective date keeps the old cap), NTS year-end settlement guide.</p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th class="i18n-ko">구분</th><th class="i18n-ko">2026년 귀속 (2026년 지급분)</th><th class="i18n-ko">2027년 귀속 (2027년 지급분)</th>
+              <th class="i18n-en">Item</th><th class="i18n-en">Tax year 2026 (paid in 2026)</th><th class="i18n-en">Tax year 2027 (paid in 2027)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="i18n-ko">공제대상 월세 한도</th><td class="i18n-ko">연 <strong>1,000만원</strong></td><td class="i18n-ko">연 <strong>1,400만원</strong></td>
+              <th class="i18n-en">Rent cap</th><td class="i18n-en"><strong>₩10,000,000</strong> / year</td><td class="i18n-en"><strong>₩14,000,000</strong> / year</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">대상 소득</th><td class="i18n-ko">총급여 8,000만원 이하 (종합소득금액 7,000만원 초과 제외)</td><td class="i18n-ko">같음</td>
+              <th class="i18n-en">Income limit</th><td class="i18n-en">Gross salary ≤ ₩80,000,000 (excluded if other income &gt; ₩70,000,000)</td><td class="i18n-en">Same</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">공제율</th><td class="i18n-ko">17% (총급여 5,500만원 이하·종합소득금액 4,500만원 이하)<br>15% (총급여 5,500만원 초과~8,000만원 이하)</td><td class="i18n-ko">17% (총급여 5,500만원 이하)<br>15% (총급여 5,500만원 초과~8,000만원)<br>※ 청년 17% 특례는 시행령 확인 필요(아래 참고)</td>
+              <th class="i18n-en">Credit rate</th><td class="i18n-en">17% (gross salary ≤ ₩55M and other income ≤ ₩45M)<br>15% (gross salary ₩55M–₩80M)</td><td class="i18n-en">17% (gross salary ≤ ₩55M)<br>15% (gross salary ₩55M–₩80M)<br>* Youth 17% special rule pending enforcement decree</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">최대 공제액 (국세)</th><td class="i18n-ko">170만원 (17%) · 150만원 (15%)</td><td class="i18n-ko">238만원 (17%) · 210만원 (15%)</td>
+              <th class="i18n-en">Maximum credit (national tax)</th><td class="i18n-en">₩1.70M (17%) · ₩1.50M (15%)</td><td class="i18n-en">₩2.38M (17%) · ₩2.10M (15%)</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">지방소득세 10% 포함 최대</th><td class="i18n-ko">187만원 (17%) · 165만원 (15%)</td><td class="i18n-ko">261.8만원 (17%) · 231만원 (15%)</td>
+              <th class="i18n-en">Max incl. local income tax 10%</th><td class="i18n-en">₩1.87M (17%) · ₩1.65M (15%)</td><td class="i18n-en">₩2.618M (17%) · ₩2.31M (15%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="youth-note i18n-ko" style="margin-top:14px"><strong>청년 17% 특례(2027~2029년 지급분)에 대해:</strong> 법률 제22152호는 2027.1.1.~2029.12.31. 지급하는 월세 중 "대통령령으로 정하는 청년"의 월세에도 17%를 적용하도록 정했습니다. 그러나 청년의 범위(나이·판정 시점, 군 복무 기간 등)를 정하는 시행령은 2026-12-25 기준 아직 공포되지 않았습니다(정부 세제개편안 설명은 만 15~34세). 확인되지 않은 기준을 자동 적용하지 않기 위해 이 계산기는 총급여 5,500만원 초과~8,000만원 이하 구간을 <strong>15%로 계산</strong>합니다. 시행령이 공포되면 국세청 안내를 확인하세요.</p>
+      <p class="youth-note i18n-en" style="margin-top:14px"><strong>About the youth 17% special rule (rent paid 2027–2029):</strong> Act No. 22152 also applies 17% to rent paid from 1 Jan 2027 to 31 Dec 2029 by a "youth defined by Presidential Decree". As of 25 Dec 2026, however, the enforcement decree defining the youth scope (age, reference date, military service) has not yet been promulgated (the government's tax reform plan described ages 15–34). Because unconfirmed criteria must not be applied automatically, this calculator uses <strong>15%</strong> for the ₩55M–₩80M gross salary bracket. Check NTS guidance once the decree is published.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">공제 대상 요건 4가지</h2>
+      <h2 class="i18n-en">Four eligibility requirements</h2>
+      <p class="sub i18n-ko">조세특례제한법 제95조의2 · 같은 법 시행령 제95조 · 국세청 연말정산 안내 기준 (2026-12-25 확인).</p>
+      <p class="sub i18n-en">Based on Art. 95-2 of the Restriction of Special Taxation Act, Art. 95 of its Enforcement Decree, and the NTS year-end settlement guide (checked 25 Dec 2026).</p>
+      <ul class="cards">
+        <li><span class="num">1</span>
+          <strong class="i18n-ko">소득</strong><strong class="i18n-en">Income</strong>
+          <span class="i18n-ko">근로자 본인의 총급여 8,000만원 이하, 합산 종합소득금액 7,000만원 이하. 배우자 급여는 합산하지 않습니다.</span>
+          <span class="i18n-en">Your own gross salary ≤ ₩80M and combined other income ≤ ₩70M. A spouse's salary is not added.</span></li>
+        <li><span class="num">2</span>
+          <strong class="i18n-ko">무주택 세대</strong><strong class="i18n-en">No-home household</strong>
+          <span class="i18n-ko">과세기간 종료일(12.31.) 현재 무주택 세대의 세대주. 세대주가 주택 관련 공제를 받지 않으면 세대원도 가능. 2026년 지급분부터 다른 시·군·구에 사는 배우자도 각자 공제(부부 합산 한도).</span>
+          <span class="i18n-en">Household head of a household owning no home as of 31 Dec. A member can qualify if the head claims no housing credit. From rent paid in 2026, a spouse living in another city/district can also claim (combined cap applies).</span></li>
+        <li><span class="num">3</span>
+          <strong class="i18n-ko">주택</strong><strong class="i18n-en">Home</strong>
+          <span class="i18n-ko">국민주택규모(전용 85㎡ 이하, 수도권·도시지역 외 100㎡) 이하 또는 기준시가 4억원 이하. 주거용 오피스텔·고시원 포함. 기본공제대상 자녀·손자녀가 3명 이상이면 100㎡ 이하도 가능.</span>
+          <span class="i18n-en">National housing size (≤85㎡; ≤100㎡ outside the capital area and urban areas) or published value ≤₩400M, including studio officetels and gosiwon. With 3+ dependent children/grandchildren, ≤100㎡ also qualifies.</span></li>
+        <li><span class="num">4</span>
+          <strong class="i18n-ko">계약 · 주소</strong><strong class="i18n-en">Contract &amp; address</strong>
+          <span class="i18n-ko">본인 또는 기본공제대상자(배우자 등) 명의 계약, 임대차계약서 주소지와 주민등록표등본 주소지 일치(전입신고), 실제 거주.</span>
+          <span class="i18n-en">Lease in your name or a dependent's, lease address equal to your resident registration address (move-in reported), and actual residence.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">필수 증빙 · 준비물 체크리스트</h2>
+      <h2 class="i18n-en">Document checklist</h2>
+      <p class="sub i18n-ko">연말정산 때 회사에 제출하거나, 종합소득세 신고 시 홈택스에서 신청합니다.</p>
+      <p class="sub i18n-en">Submit these to your employer at year-end settlement, or claim them via Hometax when filing global income tax.</p>
+      <ul class="prep">
+        <li><span class="box" aria-hidden="true"></span><span class="i18n-ko"><strong>임대차계약서 사본</strong> — 주소지·계약 기간·월세액 확인</span><span class="i18n-en"><strong>Copy of the lease</strong> — address, term, monthly rent</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="i18n-ko"><strong>주민등록표등본</strong> — 계약서 주소지와 동일 (전입신고 확인)</span><span class="i18n-en"><strong>Resident registration copy</strong> — same address as the lease (move-in reported)</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="i18n-ko"><strong>월세 지급 증빙</strong> — 계좌이체 영수증·무통장입금증 등 (현금영수증 발급분 포함)</span><span class="i18n-en"><strong>Proof of rent payments</strong> — bank transfer receipts, deposit slips, cash receipts</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="i18n-ko"><strong>월세액 세액공제 신청서(명세서)</strong> — 연말정산 때 회사 제출</span><span class="i18n-en"><strong>Rent tax credit application</strong> — filed with your employer at year-end settlement</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="i18n-ko"><strong>월세액은 계약서상 월세만</strong> — 관리비·공과금 제외, 중도 입주·이사 시 실제 거주 기간만</span><span class="i18n-en"><strong>Rent only</strong> — exclude maintenance fees and utilities; count only the actual residence period</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">자주 묻는 질문</h2>
+      <h2 class="i18n-en">Frequently asked questions</h2>
+      <div class="faq i18n-ko">
+        <details open><summary>2026년에 낸 월세는 얼마까지 공제되나요?</summary>
+          <p>연간 월세 1,000만원까지입니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하)이면 17%, 총급여 5,500만원 초과~8,000만원 이하(종합소득금액 7,000만원 이하)이면 15%입니다. 최대 공제액은 170만원(17%) 또는 150만원(15%)이고, 지방소득세 10% 감소분을 포함하면 187만원·165만원입니다.</p></details>
+        <details><summary>2027년부터 무엇이 바뀌나요?</summary>
+          <p>2026. 12. 22. 공포된 조세특례제한법(법률 제22152호, 2027. 1. 1. 시행)으로 2027. 1. 1. 이후 지급하는 월세부터 공제대상 월세 한도가 연 1,000만원에서 1,400만원으로 늘어납니다(최대 238만원 · 17%). 같은 법은 2027. 1. 1.~2029. 12. 31. 지급분 중 '대통령령으로 정하는 청년'에게 17%를 적용하는 특례도 신설했지만, 청년의 범위를 정하는 시행령은 아직 공포되지 않아 이 계산기는 청년 우대를 반영하지 않고 15%로 계산합니다.</p></details>
+        <details><summary>월세 100만원을 내면 얼마를 돌려받나요?</summary>
+          <p>2026년 귀속·총급여 5,500만원 이하이면 1,000만원 한도 × 17% = 170만원(지방소득세 포함 187만원)입니다. 다만 산출세액이 공제액보다 적으면 산출세액까지만 공제되고, 월세 세액공제를 신청하면 표준세액공제 13만원은 적용되지 않습니다.</p></details>
+        <details><summary>전입신고를 안 했는데 받을 수 있나요?</summary>
+          <p>안 됩니다. 임대차계약서 주소지와 주민등록표등본 주소지가 같아야 하고, 실제 거주해야 합니다. 전입신고를 하지 않았거나 다른 곳에 살면 공제 대상이 아닙니다.</p></details>
+        <details><summary>관리비도 공제 대상인가요?</summary>
+          <p>아닙니다. 임대차계약서에 적힌 월세(사글세 포함)만 대상이고 관리비·공과금은 제외됩니다.</p></details>
+        <details><summary>부모 명의로 계약한 집에 살면 받을 수 있나요?</summary>
+          <p>본인 또는 본인의 기본공제대상자(배우자 등) 명의로 계약해야 하고, 본인이 그 주소지로 전입신고를 해야 합니다. 근로자인 부모가 다른 지역에 살면서 자녀 거주용 오피스텔을 임차한 경우처럼 실제 거주하지 않으면 공제 대상이 아닙니다.</p></details>
+        <details><summary>지방소득세도 줄어드나요?</summary>
+          <p>네. 개인지방소득세는 소득세 결정세액의 10%이므로 소득세 세액공제액의 10%만큼 지방소득세도 함께 줄어듭니다(지방세법 제103조의15). 별도 신청은 필요하지 않습니다.</p></details>
+      </div>
+      <div class="faq i18n-en">
+        <details open><summary>How much rent can be credited for tax year 2026?</summary>
+          <p>Up to ₩10,000,000 of annual rent. The rate is 17% if gross salary is ₩55M or less (and other income ₩45M or less), or 15% if gross salary is ₩55M–₩80M (and other income ₩70M or less). Maximum credit: ₩1.70M or ₩1.50M, or ₩1.87M / ₩1.65M including the 10% local income tax reduction.</p></details>
+        <details><summary>What changes for tax year 2027?</summary>
+          <p>Under Act No. 22152 (promulgated 22 Dec 2026, effective 1 Jan 2027), the rent cap for rent paid from 1 Jan 2027 rises from ₩10M to ₩14M per year (up to ₩2.38M at 17%). The same Act adds a 17% rate for "youth defined by Presidential Decree" for rent paid 2027–2029, but the enforcement decree defining youth has not been promulgated, so this calculator does not apply it and uses 15% for the ₩55M–₩80M bracket.</p></details>
+        <details><summary>If my monthly rent is ₩1,000,000, how much do I get back?</summary>
+          <p>For tax year 2026 with gross salary ≤ ₩55M: ₩10M cap × 17% = ₩1.70M (₩1.87M including local income tax). If your computed income tax is smaller than the credit, the credit is capped at your tax. Claiming the rent credit also means the ₩130,000 standard tax credit does not apply.</p></details>
+        <details><summary>Do I need to report a move-in (jeonip singo)?</summary>
+          <p>Yes. Your lease address must match your resident registration address, and you must actually live there. Without move-in registration or actual residence, the credit is not available.</p></details>
+        <details><summary>Are maintenance fees included?</summary>
+          <p>No. Only the monthly rent stated in the lease (including saglse) counts; maintenance fees and utilities are excluded.</p></details>
+        <details><summary>What if the lease is in my parent's name?</summary>
+          <p>The lease must be in your name or a basic-deduction dependent's name, and you must register your address there. If the working parent lives elsewhere and rents a studio for a child, the parent is not eligible.</p></details>
+        <details><summary>Does local income tax go down too?</summary>
+          <p>Yes. Individual local income tax is 10% of the assessed income tax, so it falls by 10% of the rent tax credit automatically — no separate application is needed (Local Tax Act Art. 103-15).</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">공식 출처 · 확인일</h2>
+      <h2 class="i18n-en">Official sources · checked</h2>
+      <ul class="sources">
+        <li class="i18n-ko"><strong>2026-12-25 확인.</strong> 아래 원문을 직접 열어 숫자·시행일을 대조했습니다.</li>
+        <li class="i18n-en"><strong>Checked 25 Dec 2026.</strong> Numbers and effective dates were cross-checked against the primary texts below.</li>
+        <li>국가법령정보센터 — 조세특례제한법 제95조의2 (2027.1.1. 시행, 법률 제22152호 2026.12.22. 공포): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 조세특례제한법 제95조의2 (2026.1.1. 시행, 법률 제21223호): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20260101&amp;joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 조세특례제한법 시행령 제95조 (월세 세액공제): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009500000&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=10" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 조세특례제한법 제·개정이유 (법률 제22152호, 2026.12.22.): <a href="https://www.law.go.kr/lsRvsRsnListP.do?lsId=001584" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국세청 — 연말정산 종합 안내 (월세액 세액공제): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=6645" target="_blank" rel="noopener">nts.go.kr</a></li>
+        <li>국세청 보도참고자료 (2026.12.23.) — 청년의 지갑을 지켜주는 알짜 세금 혜택: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356871" target="_blank" rel="noopener">nts.go.kr</a></li>
+        <li class="i18n-ko">지방세법 제103조의15 (개인지방소득세 10%) · 표준세액공제: 소득세법 제59조의4 제9항 (국세청 상담 Q&amp;A 기준).</li>
+        <li class="i18n-en">Local Tax Act Art. 103-15 (local income tax 10%) · standard tax credit: Income Tax Act Art. 59-4(9).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <div>
+        <h2 class="i18n-ko">연말정산 준비, 서류와 정산을 한 번에</h2>
+        <h2 class="i18n-en">Get your year-end paperwork and settlement in one place</h2>
+        <p class="i18n-ko">월세·카드·인보이스 정산을 한 장으로 관리하는 무료 도구와 맞춤 엑셀 템플릿을 제공합니다. 맞춤 제작 문의는 크몽으로 받습니다.</p>
+        <p class="i18n-en">Free tools and custom Excel templates for rent, card and invoice reconciliation — with custom builds available on Kmong.</p>
+        <div class="btns">
+          <a class="btn btn-gold i18n-ko" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Korea Winter &amp; Jan 2027 가이드 $4.99 →</a>
+          <a class="btn btn-gold i18n-en" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Korea Winter &amp; Jan 2027 Guide $4.99 →</a>
+          <a class="btn btn-outline i18n-ko" href="https://normiv.pages.dev/">무료 도구 더 보기</a>
+          <a class="btn btn-outline i18n-en" href="https://normiv.pages.dev/en/">More free tools</a>
+        </div>
+        <div class="cta-links i18n-ko">
+          <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날 →</a>
+          <a href="https://normiv.pages.dev/tools/powerbank-check/" target="_blank" rel="noopener">보조배터리 판별기 →</a>
+          <a href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽 #958395 엑셀·관리대장 맞춤 제작 →</a>
+          <a href="https://kmong.com/gig/958470" target="_blank" rel="noopener">크몽 #958470 문서 변환 →</a>
+        </div>
+        <div class="cta-links i18n-en">
+          <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day →</a>
+          <a href="https://normiv.pages.dev/tools/powerbank-check/" target="_blank" rel="noopener">Power Bank Checker →</a>
+          <a href="https://kmong.com/gig/958395" target="_blank" rel="noopener">Kmong #958395 custom Excel →</a>
+        </div>
+      </div>
+      <div class="cta-card">
+        <strong class="i18n-ko">노르미브 (Normiv)</strong>
+        <strong class="i18n-en">Normiv (노르미브)</strong>
+        <span class="i18n-ko">업무 자동화 · 데이터 · 문서 도구와 무료 웹 도구를 만드는 디지털 솔루션 스튜디오. 맞춤 엑셀·증빙 관리대장 제작 문의를 받습니다.</span>
+        <span class="i18n-en">A digital solution studio building automation, data, document and free web tools. Custom Excel and evidence-tracking workbooks available.</span>
+        <br><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
+      </div>
+    </div>
+    <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/powerbank-check/">보조배터리 판별기</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+    <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/powerbank-check/">Power Bank Checker</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span class="i18n-ko">무료 도구 · 확정 법령 기준 · 참고용 (세무 상담 아님)</span>
+    <span class="i18n-en">Free tool · based on confirmed statutes · for reference only (not tax advice)</span>
+  </div>
+</footer>
+
+<script>
+var state = { lang: 'ko' };
+
+function setLang(lang){
+  state.lang = (lang === 'en') ? 'en' : 'ko';
+  document.documentElement.lang = state.lang;
+  document.getElementById('btn-ko').classList.toggle('is-current', state.lang === 'ko');
+  document.getElementById('btn-en').classList.toggle('is-current', state.lang === 'en');
+  var yearSel = document.getElementById('sel-year');
+  if (yearSel){
+    for (var i = 0; i < yearSel.options.length; i++){
+      var o = yearSel.options[i];
+      o.textContent = (state.lang === 'en') ? o.getAttribute('data-en') : o.getAttribute('data-ko');
+    }
+  }
+  try { localStorage.setItem('normiv_rent_lang', state.lang); } catch(e){}
+  calc();
+}
+
+function digits(v){ return String(v).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, ''); }
+
+function onNumInput(el, hintId){
+  var d = digits(el.value);
+  el.value = d ? Number(d).toLocaleString('en-US') : '';
+  if (hintId === 'gross-hint'){
+    var g = document.getElementById('gross-hint');
+    var ge = document.getElementById('gross-hint-en');
+    var n = d ? parseInt(d, 10) : NaN;
+    if (isFinite(n) && n > 0){
+      g.textContent = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원 = ' + manLabel(n) + '만원';
+      ge.textContent = '= ' + manLabel(n) + ' million KRW';
+    } else {
+      g.textContent = '예: 40,000,000 (4,000만원) — 원천징수영수증의 \'총급여\' 기준';
+      ge.textContent = 'e.g. 40,000,000 — the \'gross salary\' line on your withholding receipt';
+    }
+  }
+  if (hintId === 'rent-hint'){
+    var r = document.getElementById('rent-hint');
+    var re = document.getElementById('rent-hint-en');
+    var rn = d ? parseInt(d, 10) : NaN;
+    if (isFinite(rn) && rn > 0){
+      r.textContent = manLabel(rn) + '만원 = 월 ' + manLabel(Math.round(rn / 12)) + '만원 (관리비·공과금 제외)';
+      re.textContent = '= about ' + manLabel(Math.round(rn / 12)) + ' million KRW per month (excl. maintenance fees)';
+    } else {
+      r.textContent = '예: 월 50만원 × 12 = 6,000,000 (관리비·공과금 제외)';
+      re.textContent = 'e.g. ₩500,000 × 12 = 6,000,000 (exclude maintenance fees and utilities)';
+    }
+  }
+  calc();
+}
+
+function manLabel(n){
+  var m = n / 10000;
+  if (Math.abs(m - Math.round(m)) < 0.00001) return Number(Math.round(m)).toLocaleString('en-US');
+  return (Math.round(m * 10) / 10).toLocaleString('en-US');
+}
+function fmt(n){ return Math.round(n).toLocaleString(state.lang === 'en' ? 'en-US' : 'ko-KR'); }
+function numVal(id){
+  var el = document.getElementById(id);
+  if (!el) return NaN;
+  var d = digits(el.value);
+  return d ? parseInt(d, 10) : NaN;
+}
+function setGross(man){
+  document.getElementById('in-gross').value = (man * 10000).toLocaleString('en-US');
+  onNumInput(document.getElementById('in-gross'), 'gross-hint');
+}
+function setRentMonth(man){
+  document.getElementById('in-rent').value = (man * 12 * 10000).toLocaleString('en-US');
+  onNumInput(document.getElementById('in-rent'), 'rent-hint');
+}
+
+function calc(){
+  var year = document.getElementById('sel-year').value;
+  var limit = (year === '2027') ? 14000000 : 10000000;
+  var gross = numVal('in-gross');
+  var other = numVal('in-other');
+  var rent = numVal('in-rent');
+  var householdEl = document.querySelector('input[name="household"]:checked');
+  var household = householdEl ? householdEl.value : 'head';
+  var c1 = document.getElementById('c1').checked;
+  var c2 = document.getElementById('c2').checked;
+  var c3 = document.getElementById('c3').checked;
+
+  var outCredit = document.getElementById('out-credit');
+  var subKo = document.getElementById('out-sub-ko');
+  var subEn = document.getElementById('out-sub-en');
+  var vk = document.getElementById('verdict-ko');
+  var ve = document.getElementById('verdict-en');
+  var stepsKo = document.getElementById('steps-ko');
+  var stepsEn = document.getElementById('steps-en');
+  var ynKo = document.getElementById('youth-note-ko');
+  var ynEn = document.getElementById('youth-note-en');
+
+  ynKo.style.display = 'none'; ynEn.style.display = 'none';
+  ynKo.textContent = ''; ynEn.textContent = '';
+  stepsKo.innerHTML = ''; stepsEn.innerHTML = '';
+
+  /* waiting for input */
+  if (!isFinite(gross) || gross <= 0 || !isFinite(rent) || rent <= 0){
+    outCredit.textContent = '–';
+    subKo.textContent = '총급여액과 연간 월세액을 입력하면 결과가 나옵니다.';
+    subEn.textContent = 'Enter gross salary and annual rent to see the result.';
+    vk.className = 'verdict empty i18n-ko'; vk.innerHTML = '대기 중';
+    ve.className = 'verdict empty i18n-en'; ve.innerHTML = 'Waiting for input';
+    return;
+  }
+  if (!isFinite(other)) other = 0;
+
+  var reasonsKo = [], reasonsEn = [];
+  if (gross > 80000000){
+    reasonsKo.push('총급여 8,000만원 초과 — 공제 대상이 아닙니다.');
+    reasonsEn.push('Gross salary over ₩80,000,000 — not eligible.');
+  }
+  if (other > 70000000){
+    reasonsKo.push('합산 종합소득금액 7,000만원 초과 — 공제 대상에서 제외됩니다.');
+    reasonsEn.push('Combined other income over ₩70,000,000 — excluded.');
+  }
+  if (household === 'none'){
+    reasonsKo.push('무주택 세대주·세대원 요건 미충족 — 공제 대상이 아닙니다.');
+    reasonsEn.push('Not a no-home household head/member — not eligible.');
+  }
+
+  /* hard ineligibility */
+  if (reasonsKo.length > 0){
+    outCredit.textContent = '0';
+    subKo.textContent = '공제 대상이 아닙니다.';
+    subEn.textContent = 'Not eligible for the rent tax credit.';
+    vk.className = 'verdict no i18n-ko'; vk.innerHTML = '⛔ 공제 대상 아님<small>' + reasonsKo.join('<br>') + '</small>';
+    ve.className = 'verdict no i18n-en'; ve.innerHTML = '⛔ Not eligible<small>' + reasonsEn.join('<br>') + '</small>';
+    return;
+  }
+
+  /* rate */
+  var lowIncome = (gross <= 55000000) && (other <= 45000000);
+  var rate = lowIncome ? 0.17 : 0.15;
+  var base = Math.min(rent, limit);
+  var excess = Math.max(0, rent - limit);
+  var credit = Math.round(base * rate);
+  var local = Math.round(credit * 0.1);
+  var monthly = Math.round(credit / 12);
+  var monthlyLocal = Math.round((credit + local) / 12);
+
+  outCredit.textContent = fmt(credit);
+
+  var rateWhyKo = lowIncome ? '17% (총급여 5,500만원 이하 · 종합소득금액 4,500만원 이하)' : '15% (총급여 5,500만원 초과~8,000만원 이하 또는 종합소득금액 4,500만원 초과)';
+  var rateWhyEn = lowIncome ? '17% (gross salary ≤ ₩55M and other income ≤ ₩45M)' : '15% (gross salary ₩55M–₩80M or other income over ₩45M)';
+  subKo.textContent = '적용 공제율 ' + rateWhyKo + ' · 공제대상 월세 ' + fmt(base) + '원 (한도 ' + fmt(limit) + '원) · 월 약 ' + fmt(monthly) + '원 경감';
+  subEn.textContent = 'Rate ' + rateWhyEn + ' · eligible rent ' + fmt(base) + ' KRW (cap ' + fmt(limit) + ' KRW) · about ' + fmt(monthly) + ' KRW/month relief';
+
+  if (year === '2027' && gross > 55000000){
+    ynKo.style.display = '';
+    ynEn.style.display = '';
+    ynKo.innerHTML = "ℹ️ <strong>청년 우대 미반영:</strong> 2027년에는 '대통령령으로 정하는 청년'이 총급여 5,500만원 초과~8,000만원 이하 구간에서 낸 월세에도 17%가 적용됩니다(2027~2029년 지급분). 청년의 범위를 정하는 시행령이 아직 공포되지 않아 이 계산기는 15%로 계산했습니다.";
+    ynEn.innerHTML = 'ℹ️ <strong>Youth 17% not applied:</strong> For rent paid in 2027–2029, a "youth defined by Presidential Decree" also gets 17% in the ₩55M–₩80M bracket. Because the enforcement decree defining youth is not yet promulgated, this calculator uses 15%.';
+  }
+
+  /* requirements checkboxes */
+  var missKo = [], missEn = [];
+  if (!c1){ missKo.push('주택 요건(국민주택규모 이하 또는 기준시가 4억원 이하)'); missEn.push('Home requirement (size or value)'); }
+  if (!c2){ missKo.push('주소 요건(계약서 주소지 = 주민등록 주소지 · 전입신고)'); missEn.push('Address requirement (lease address = registered address)'); }
+  if (!c3){ missKo.push('계약 요건(본인 또는 기본공제대상자 명의)'); missEn.push('Contract requirement (in your or a dependent\'s name)'); }
+
+  if (missKo.length > 0){
+    vk.className = 'verdict warn i18n-ko';
+    vk.innerHTML = '⚠️ 주택·계약 요건 미확인 — 아래 ' + missKo.length + '가지 항목을 모두 확인해야 공제됩니다.<small>미확인: ' + missKo.join(' / ') + '</small>';
+    ve.className = 'verdict warn i18n-en';
+    ve.innerHTML = '⚠️ Home/contract checks incomplete — all three must be confirmed.<small>Unchecked: ' + missEn.join(' / ') + '</small>';
+  } else {
+    vk.className = 'verdict ok i18n-ko';
+    vk.innerHTML = '✅ 공제 대상 — 예상 세액공제 ' + fmt(credit) + '원<small>지방소득세 10% 감소 포함 시 연 ' + fmt(credit + local) + '원 · 월 약 ' + fmt(monthlyLocal) + '원</small>';
+    ve.className = 'verdict ok i18n-en';
+    ve.innerHTML = '✅ Eligible — estimated credit ' + fmt(credit) + ' KRW<small>Incl. 10% local income tax: ' + fmt(credit + local) + ' KRW/year · about ' + fmt(monthlyLocal) + ' KRW/month</small>';
+  }
+
+  /* 3-line breakdown */
+  var s1ko, s1en;
+  if (excess > 0){
+    s1ko = '공제대상 월세: 연간 월세 ' + fmt(rent) + '원 − 한도 초과분 ' + fmt(excess) + '원 = ' + fmt(base) + '원 (' + year + '년 한도 ' + fmt(limit) + '원)';
+    s1en = 'Eligible rent: ' + fmt(rent) + ' − excess over cap ' + fmt(excess) + ' = ' + fmt(base) + ' KRW (' + year + ' cap ' + fmt(limit) + ' KRW)';
+  } else {
+    s1ko = '공제대상 월세: 연간 월세 ' + fmt(rent) + '원 ≤ 한도 ' + fmt(limit) + '원 → ' + fmt(base) + '원';
+    s1en = 'Eligible rent: ' + fmt(rent) + ' ≤ cap ' + fmt(limit) + ' → ' + fmt(base) + ' KRW';
+  }
+  var s2ko = '세액공제액: ' + fmt(base) + '원 × ' + (rate * 100) + '% = ' + fmt(credit) + '원';
+  var s2en = 'Tax credit: ' + fmt(base) + ' × ' + (rate * 100) + '% = ' + fmt(credit) + ' KRW';
+  var s3ko = '월 경감액: ' + fmt(credit) + '원 ÷ 12 = ' + fmt(monthly) + '원 (지방소득세 10% 포함 시 연 ' + fmt(credit + local) + '원 · 월 ' + fmt(monthlyLocal) + '원)';
+  var s3en = 'Monthly relief: ' + fmt(credit) + ' ÷ 12 = ' + fmt(monthly) + ' KRW (incl. 10% local tax: ' + fmt(credit + local) + '/yr · ' + fmt(monthlyLocal) + '/mo)';
+
+  stepsKo.innerHTML = '<li><span class="n">1</span><span>' + s1ko + '</span></li><li><span class="n">2</span><span>' + s2ko + '</span></li><li><span class="n">3</span><span>' + s3ko + '</span></li>';
+  stepsEn.innerHTML = '<li><span class="n">1</span><span>' + s1en + '</span></li><li><span class="n">2</span><span>' + s2en + '</span></li><li><span class="n">3</span><span>' + s3en + '</span></li>';
+}
+
+(function init(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('normiv_rent_lang'); } catch(e){}
+  setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
+})();
+</script>
+</body>
+</html>

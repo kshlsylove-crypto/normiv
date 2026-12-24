@@ -58,4 +58,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://normiv.pages.dev/tools/rent-tax-credit/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/rent-tax-credit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/rent-tax-credit/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/rent-tax-credit/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
