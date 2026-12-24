@@ -258,11 +258,11 @@ html[lang="en"] .i18n-ko{display:none}
 
         <div class="chip-row" aria-label="quick gross salary">
           <span class="chip-lab i18n-ko">빠른 선택:</span><span class="chip-lab i18n-en">Quick:</span>
-          <button type="button" class="chip" onclick="setGross(3000)">3,000만원</button>
-          <button type="button" class="chip" onclick="setGross(4000)">4,000만원</button>
-          <button type="button" class="chip" onclick="setGross(5500)">5,500만원</button>
-          <button type="button" class="chip" onclick="setGross(6500)">6,500만원</button>
-          <button type="button" class="chip" onclick="setGross(8000)">8,000만원</button>
+          <button type="button" class="chip" onclick="setGross(3000)" aria-label="gross salary 30 million won"><span class="i18n-ko">3,000만원</span><span class="i18n-en">₩30M</span></button>
+          <button type="button" class="chip" onclick="setGross(4000)" aria-label="gross salary 40 million won"><span class="i18n-ko">4,000만원</span><span class="i18n-en">₩40M</span></button>
+          <button type="button" class="chip" onclick="setGross(5500)" aria-label="gross salary 55 million won"><span class="i18n-ko">5,500만원</span><span class="i18n-en">₩55M</span></button>
+          <button type="button" class="chip" onclick="setGross(6500)" aria-label="gross salary 65 million won"><span class="i18n-ko">6,500만원</span><span class="i18n-en">₩65M</span></button>
+          <button type="button" class="chip" onclick="setGross(8000)" aria-label="gross salary 80 million won"><span class="i18n-ko">8,000만원</span><span class="i18n-en">₩80M</span></button>
         </div>
 
         <div class="field-row">
@@ -569,7 +569,7 @@ function onNumInput(el, hintId){
     var n = d ? parseInt(d, 10) : NaN;
     if (isFinite(n) && n > 0){
       g.textContent = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원 = ' + manLabel(n) + '만원';
-      ge.textContent = '= ' + manLabel(n) + ' million KRW';
+      ge.textContent = '= ' + n.toLocaleString('en-US') + ' KRW gross salary';
     } else {
       g.textContent = '예: 40,000,000 (4,000만원) — 원천징수영수증의 \'총급여\' 기준';
       ge.textContent = 'e.g. 40,000,000 — the \'gross salary\' line on your withholding receipt';
@@ -581,7 +581,7 @@ function onNumInput(el, hintId){
     var rn = d ? parseInt(d, 10) : NaN;
     if (isFinite(rn) && rn > 0){
       r.textContent = manLabel(rn) + '만원 = 월 ' + manLabel(Math.round(rn / 12)) + '만원 (관리비·공과금 제외)';
-      re.textContent = '= about ' + manLabel(Math.round(rn / 12)) + ' million KRW per month (excl. maintenance fees)';
+      re.textContent = '= ' + rn.toLocaleString('en-US') + ' KRW per year · about ' + Math.round(rn / 12).toLocaleString('en-US') + ' KRW per month (excl. maintenance fees)';
     } else {
       r.textContent = '예: 월 50만원 × 12 = 6,000,000 (관리비·공과금 제외)';
       re.textContent = 'e.g. ₩500,000 × 12 = 6,000,000 (exclude maintenance fees and utilities)';
