@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>월세 세액공제 계산기 2026·2027 (확정 기준) | Normiv 노르미브</title>
-<meta name="description" content="2026년·2027년 귀속 월세 세액공제를 조세특례제한법 제95조의2 확정 기준으로 계산하세요. 총급여 8,000만원 이하, 월세 공제 한도 연 1,000만원(2026)·1,400만원(2027), 공제율 17%·15%. 필수 증빙 체크리스트 포함. Normiv 무료 웹 도구.">
+<meta name="description" content="2026년·2027년 귀속 월세 세액공제를 조세특례제한법 제95조의2 확정 기준으로 계산하세요. 총급여 8,000만원 이하, 월세 공제 한도 연 1,000만원(2026)·1,400만원(2027), 공제율 17%·15%. 5년치 경정청구 예상 환급 요약·제출 서류 체크리스트·요약표 복사·인쇄(무료). 맞춤 경정청구 리포트 문의. Normiv 무료 웹 도구.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Normiv">
 <meta name="theme-color" content="#00645E">
@@ -154,6 +154,47 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
 .footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 .site-footer a{color:var(--teal);text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
+/* refund claim report upsell (2026-12-26) */
+.upsell{margin:8px 0 0;background:var(--white);border:1.5px solid var(--gold);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow)}
+.upsell h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 6px}
+.upsell .sub{color:var(--muted);margin:0 0 16px;font-size:.93rem}
+.upsell-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px}
+.upsell-card{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:16px}
+.upsell-card h3{font-size:.98rem;margin:0 0 10px;color:var(--teal-deep)}
+.upsell-card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted)}
+.upsell-card li{margin-bottom:4px}
+.preview-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.preview-tbl th,.preview-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.preview-tbl th{font-weight:600;color:var(--teal-deep)}
+.preview-tbl td{text-align:right;font-weight:700;white-space:nowrap}
+.preview-tbl td.wrap{white-space:normal;font-weight:600;font-size:.76rem;color:var(--muted);line-height:1.5;text-align:left}
+.preview-tbl tr:last-child th,.preview-tbl tr:last-child td{border-bottom:none}
+.prep-list{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.prep-list h4{margin:0 0 6px;font-size:.86rem;color:var(--teal-deep)}
+.prep-list ul{margin:0;padding:0;list-style:none;font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.prep-list .box{display:inline-block;width:11px;height:11px;border:1.4px solid var(--teal);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.copy-btn{font:inherit;font-size:.84rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:6px}
+.copy-btn:hover{background:var(--teal-dark)}
+.copy-btn.btn-print{background:var(--white);color:var(--teal);border:1.5px solid var(--teal)}
+.copy-btn.btn-print:hover{background:var(--teal-tint)}
+.copy-status{font-size:.78rem;color:var(--ok);margin-left:2px}
+.upsell-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.upsell .btn-teal{background:var(--teal);color:#fff}
+.upsell .btn-teal:hover{background:var(--teal-dark)}
+.upsell .btn-mail{border:1.5px solid var(--teal);color:var(--teal);background:var(--white)}
+.upsell .btn-mail:hover{background:var(--teal-tint)}
+.upsell-note{font-size:.76rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:720px){.upsell-grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}
+  .site-header,.site-footer,.cta,.brandline,.lang-switch,.header-cta,.skip,.chip-row,.upsell-btns,.copy-btn,.copy-status,.faq,.sources{display:none!important}
+  .calc,.upsell,.table-wrap{box-shadow:none}
+  .upsell{border-color:var(--teal)}
+  .upsell-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:10px 0 4px}
+  .section{padding:12px 0 2px}
+  a{color:inherit;text-decoration:none}
+}
 /* language visibility */
 html[lang="ko"] .i18n-en{display:none}
 html[lang="en"] .i18n-ko{display:none}
@@ -342,6 +383,80 @@ html[lang="en"] .i18n-ko{display:none}
         <p class="formula i18n-en">Formula: <strong>credit = min(annual rent, cap) × rate</strong> · 2026 cap ₩10M · 2027 cap ₩14M · rate 17% (gross salary ≤ ₩55M and other income ≤ ₩45M) or 15%</p>
         <p class="note i18n-ko">※ 모의 계산 참고용입니다. 산출세액이 공제액보다 적으면 산출세액까지만 공제되며, 월세액 세액공제를 신청하면 표준세액공제(연 13만원)는 적용되지 않습니다. 실제 공제 여부와 금액은 국세청 연말정산·종합소득세 신고 기준과 회사·세무서 판단에 따릅니다.</p>
         <p class="note i18n-en">Note: for reference only. The credit cannot exceed your computed income tax, and claiming the rent credit excludes the standard tax credit (₩130,000). The actual credit depends on the National Tax Service year-end settlement / global income tax filing rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="refund-report">
+    <div class="wrap">
+      <div class="upsell">
+        <p class="eyebrow i18n-ko">NORMIV 월세 세액공제 경정청구 리포트 · 2026 · 2027</p>
+        <p class="eyebrow i18n-en">NORMIV RENT TAX CREDIT REFUND-CLAIM REPORT · 2026 · 2027</p>
+        <h2 class="i18n-ko">맞춤 경정청구·제출용 정리 리포트가 필요하신가요?</h2>
+        <h2 class="i18n-en">Need a personalised refund-claim &amp; filing report?</h2>
+        <p class="sub i18n-ko">위 계산은 <strong>한 해</strong> 기준입니다. 놓친 월세가 있다면 <strong>경정청구</strong>로 최대 5년(2021~2025년 귀속)을 돌려받을 수 있습니다. 지금 입력한 값의 <strong>1년치·5년치 예상 환급 요약</strong>과 제출 서류 체크리스트를 무료로 복사·인쇄해 두고, 내 조건으로 정리한 보고서가 필요하면 크몽·이메일로 문의하세요.</p>
+        <p class="sub i18n-en">The calculator above covers one tax year. Missed rent credit can still be claimed for up to five years (tax years 2021–2025) through a correction claim (경정청구). Copy or print the free summary below — your 1-year and 5-year estimate plus the document checklist — and ask us on Kmong or by email if you want a report prepared with your own figures.</p>
+        <div class="upsell-grid">
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">① 지금 계산 — 1년치 · 5년치 예상 환급 요약</span><span class="i18n-en">① Your result — 1-year · 5-year refund summary</span></h3>
+            <table class="preview-tbl" aria-label="환급 요약표">
+              <tbody>
+                <tr><th><span class="i18n-ko">선택 귀속 연도</span><span class="i18n-en">Selected tax year</span></th><td id="pv-year">–</td></tr>
+                <tr><th><span class="i18n-ko">총급여액 (연)</span><span class="i18n-en">Gross salary (annual)</span></th><td id="pv-gross">–</td></tr>
+                <tr><th><span class="i18n-ko">연간 월세액</span><span class="i18n-en">Annual rent paid</span></th><td id="pv-rent">–</td></tr>
+                <tr><th><span class="i18n-ko">공제대상 월세 (한도 적용)</span><span class="i18n-en">Eligible rent (after cap)</span></th><td id="pv-base">–</td></tr>
+                <tr><th><span class="i18n-ko">적용 공제율</span><span class="i18n-en">Credit rate</span></th><td id="pv-rate">–</td></tr>
+                <tr><th><span class="i18n-ko">1년치 예상 세액공제 (국세)</span><span class="i18n-en">1-year tax credit (national)</span></th><td id="pv-1yr">–</td></tr>
+                <tr><th><span class="i18n-ko">지방소득세 10% 포함</span><span class="i18n-en">Incl. 10% local income tax</span></th><td id="pv-1yr-local">–</td></tr>
+                <tr><th><span class="i18n-ko">5년치(2021~2025) 예상 환급 (국세)</span><span class="i18n-en">5-year refund estimate (2021–2025, national)</span></th><td id="pv-5yr">–</td></tr>
+                <tr><th><span class="i18n-ko">5년치 지방소득세 포함</span><span class="i18n-en">5-year total incl. local tax</span></th><td id="pv-5yr-local">–</td></tr>
+                <tr><th><span class="i18n-ko">연도별 5년치</span><span class="i18n-en">By year (2021–2025)</span></th><td id="pv-5yr-detail" class="wrap">–</td></tr>
+              </tbody>
+            </table>
+            <div class="prep-list">
+              <h4><span class="i18n-ko">제출 서류 체크리스트 (경정청구)</span><span class="i18n-en">Document checklist (correction claim)</span></h4>
+              <ul>
+                <li><span class="box" aria-hidden="true"></span><span class="i18n-ko">임대차계약서 사본 — 주소·기간·월세액</span><span class="i18n-en">Copy of the lease — address, term, monthly rent</span></li>
+                <li><span class="box" aria-hidden="true"></span><span class="i18n-ko">주민등록표 등본 — 계약서 주소와 동일 (전입신고)</span><span class="i18n-en">Resident registration copy — same address as the lease</span></li>
+                <li><span class="box" aria-hidden="true"></span><span class="i18n-ko">월세 지급 증빙 — 계좌이체확인증 · 무통장입금증 · 현금영수증</span><span class="i18n-en">Proof of rent payments — bank transfers, deposit slips, cash receipts</span></li>
+                <li><span class="box" aria-hidden="true"></span><span class="i18n-ko">원천징수영수증 — 그해 결정세액 확인 (0원이면 환급 없음)</span><span class="i18n-en">Withholding receipt — check that year's assessed tax</span></li>
+                <li><span class="box" aria-hidden="true"></span><span class="i18n-ko">월세액 세액공제 명세서 — 홈택스 화면에서 입력</span><span class="i18n-en">Rent credit statement — entered on Hometax</span></li>
+              </ul>
+            </div>
+            <div class="upsell-btns">
+              <button type="button" class="copy-btn" id="btn-copy-summary" onclick="copySummary()"><span class="i18n-ko">요약표 복사</span><span class="i18n-en">Copy summary</span></button>
+              <button type="button" class="copy-btn btn-print" id="btn-print" onclick="printReport()"><span class="i18n-ko">인쇄 / PDF 저장</span><span class="i18n-en">Print / Save as PDF</span></button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="upsell-note i18n-ko">※ 5년치 합계는 지금 입력한 총급여·월세가 2021~2025년에도 그대로였다고 가정한 참고치입니다(연도별 한도·공제율 적용, 그해 결정세액 한도). 2021년 귀속분은 2027-03-10 마감(연말정산 납부기한 기준)입니다.</p>
+            <p class="upsell-note i18n-en">* The 5-year total assumes the same salary and rent in each of 2021–2025 (per-year caps and rates applied; limited to that year's assessed tax). Tax year 2021 closes on 10 Mar 2027 (year-end settlement payment deadline basis).</p>
+          </div>
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">② 내 조건으로 만든 — 경정청구·제출용 정리 리포트 (PDF)</span><span class="i18n-en">② Personalised refund-claim &amp; filing report (PDF)</span></h3>
+            <ul class="i18n-ko">
+              <li>내 총급여·월세 기준 <strong>5년치 경정청구 계산서</strong> (연도별 한도·공제율 자동)</li>
+              <li>대상 요건 자가진단 결과 · 빠진 서류 체크리스트</li>
+              <li>홈택스 입력 순서 10단계 · 2021~2025년 연도별 마감일</li>
+              <li>2026·2027년 한도(1,000만·1,400만 원) · 청년 특례 시행령 미공포 안내</li>
+            </ul>
+            <ul class="i18n-en">
+              <li>A 5-year correction-claim calculation for your own salary and rent</li>
+              <li>Eligibility self-check results and the document checklist</li>
+              <li>The 10 Hometax steps and the 2021–2025 deadlines</li>
+              <li>2026·2027 caps (₩10M·₩14M) and the youth-rule notice (decree not yet issued)</li>
+            </ul>
+            <div class="upsell-btns">
+              <a class="btn btn-teal i18n-ko" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽 #958395 문의 →</a>
+              <a class="btn btn-teal i18n-en" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">Ask on Kmong #958395 →</a>
+              <a class="btn btn-mail i18n-ko" href="https://kmong.com/gig/958470" target="_blank" rel="noopener">크몽 #958470 문서 정리 →</a>
+              <a class="btn btn-mail i18n-en" href="https://kmong.com/gig/958470" target="_blank" rel="noopener">Kmong #958470 documents →</a>
+              <a class="btn btn-mail i18n-ko" href="mailto:globalbriefdaily1@gmail.com?subject=%EC%9B%94%EC%84%B8%20%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%9C%20%EA%B2%BD%EC%A0%95%EC%B2%AD%EA%B5%AC%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%EB%AC%B8%EC%9D%98">이메일 문의 →</a>
+              <a class="btn btn-mail i18n-en" href="mailto:globalbriefdaily1@gmail.com?subject=Rent%20tax%20credit%20refund%20claim%20report%20inquiry">Email us →</a>
+            </div>
+            <p class="upsell-note i18n-ko">※ 이 계산기는 계속 100% 무료·로그인 없이 쓸 수 있습니다. 맞춤 리포트는 별도의 유료 상품입니다. 청년 17% 특례(2027년 지급분)는 시행령 미공포로 자동 적용하지 않습니다.</p>
+            <p class="upsell-note i18n-en">* This calculator stays 100% free with no login. The personalised report is a separate paid product. The 2027 youth 17% rule is not applied automatically — its enforcement decree has not been issued.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -644,6 +759,7 @@ function calc(){
     subEn.textContent = 'Enter gross salary and annual rent to see the result.';
     vk.className = 'verdict empty i18n-ko'; vk.innerHTML = '대기 중';
     ve.className = 'verdict empty i18n-en'; ve.innerHTML = 'Waiting for input';
+    renderPreview();
     return;
   }
   if (!isFinite(other)) other = 0;
@@ -669,6 +785,7 @@ function calc(){
     subEn.textContent = 'Not eligible for the rent tax credit.';
     vk.className = 'verdict no i18n-ko'; vk.innerHTML = '⛔ 공제 대상 아님<small>' + reasonsKo.join('<br>') + '</small>';
     ve.className = 'verdict no i18n-en'; ve.innerHTML = '⛔ Not eligible<small>' + reasonsEn.join('<br>') + '</small>';
+    renderPreview();
     return;
   }
 
@@ -730,6 +847,149 @@ function calc(){
 
   stepsKo.innerHTML = '<li><span class="n">1</span><span>' + s1ko + '</span></li><li><span class="n">2</span><span>' + s2ko + '</span></li><li><span class="n">3</span><span>' + s3ko + '</span></li>';
   stepsEn.innerHTML = '<li><span class="n">1</span><span>' + s1en + '</span></li><li><span class="n">2</span><span>' + s2en + '</span></li><li><span class="n">3</span><span>' + s3en + '</span></li>';
+  renderPreview();
+}
+
+
+/* ---------- refund-claim (경정청구) preview — 2021~2025년 귀속 확정 기준 ---------- */
+var CLAIM_YEARS = [2021, 2022, 2023, 2024, 2025];
+var CLAIM_RULES = {
+  2021: { cap: 7500000, high: 0.12, low: 0.10, gl: 70000000, ol: 60000000 },
+  2022: { cap: 7500000, high: 0.17, low: 0.15, gl: 70000000, ol: 60000000 },
+  2023: { cap: 7500000, high: 0.17, low: 0.15, gl: 70000000, ol: 60000000 },
+  2024: { cap: 10000000, high: 0.17, low: 0.15, gl: 80000000, ol: 70000000 },
+  2025: { cap: 10000000, high: 0.17, low: 0.15, gl: 80000000, ol: 70000000 }
+};
+var refundPreview = null;
+
+function claimCredit(year, gross, other, rent){
+  var r = CLAIM_RULES[year];
+  if (!r) return 0;
+  if (gross > r.gl || other > r.ol) return 0;
+  var rate = (gross <= 55000000 && other <= 45000000) ? r.high : r.low;
+  return Math.round(Math.min(rent, r.cap) * rate);
+}
+
+function renderPreview(){
+  var en = state.lang === 'en';
+  var unit = en ? ' KRW' : '원';
+  var setv = function(id, t){ var el = document.getElementById(id); if (el) el.textContent = t; };
+  var ids = ['pv-year','pv-gross','pv-rent','pv-base','pv-rate','pv-1yr','pv-1yr-local','pv-5yr','pv-5yr-local','pv-5yr-detail'];
+  var yearEl = document.getElementById('sel-year');
+  var year = yearEl ? yearEl.value : '2026';
+  var gross = numVal('in-gross');
+  var other = numVal('in-other');
+  var rent = numVal('in-rent');
+  var householdEl = document.querySelector('input[name="household"]:checked');
+  var household = householdEl ? householdEl.value : 'head';
+
+  if (!isFinite(gross) || gross <= 0 || !isFinite(rent) || rent <= 0){
+    for (var i = 0; i < ids.length; i++) setv(ids[i], '–');
+    refundPreview = null;
+    return;
+  }
+  if (!isFinite(other)) other = 0;
+
+  var limit = (year === '2027') ? 14000000 : 10000000;
+  var hardNo = (gross > 80000000) || (other > 70000000) || (household === 'none');
+  var lowIncome = (gross <= 55000000) && (other <= 45000000);
+  var rate = lowIncome ? 0.17 : 0.15;
+  var base = Math.min(rent, limit);
+  var credit = hardNo ? 0 : Math.round(base * rate);
+  var local = Math.round(credit * 0.1);
+
+  var total = 0;
+  var parts = [];
+  for (var j = 0; j < CLAIM_YEARS.length; j++){
+    var y = CLAIM_YEARS[j];
+    var c = (household === 'none') ? 0 : claimCredit(y, gross, other, rent);
+    total += c;
+    parts.push(y + ' ' + (c > 0 ? fmt(c) : '0'));
+  }
+  var totalAll = Math.round(total * 1.1);
+
+  setv('pv-year', en ? (year + ' tax year') : (year + '년 귀속'));
+  setv('pv-gross', fmt(gross) + unit);
+  setv('pv-rent', fmt(rent) + unit);
+  setv('pv-base', fmt(base) + unit + (en ? ' (cap ' : ' (한도 ') + fmt(limit) + unit + ')');
+  setv('pv-rate', hardNo ? '–' : (Math.round(rate * 100) + '%'));
+  setv('pv-1yr', fmt(credit) + unit);
+  setv('pv-1yr-local', fmt(credit + local) + unit);
+  setv('pv-5yr', fmt(total) + unit);
+  setv('pv-5yr-local', fmt(totalAll) + unit);
+  setv('pv-5yr-detail', total > 0 ? parts.join(en ? ' · ' : ' · ') : (en ? '– (not eligible for 2021–2025)' : '– (2021~2025년 대상 아님)'));
+
+  refundPreview = {
+    en: en, year: year, gross: gross, other: other, rent: rent,
+    limit: limit, rate: rate, base: base, credit: credit, local: local,
+    hardNo: hardNo, total: total, totalAll: totalAll, parts: parts
+  };
+}
+
+function copySummaryFallback(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e){ return false; }
+}
+
+function summaryText(){
+  var p = refundPreview;
+  var en = p.en;
+  var unit = en ? ' KRW' : '원';
+  var num = function(n){ return fmt(n) + unit; };
+  var lines = [];
+  lines.push((en ? '[Normiv Rent Tax Credit Calculator] ' : '[노르미브 월세 세액공제 계산기] ') + p.year + (en ? ' tax year' : '년 귀속'));
+  lines.push((en ? 'Gross salary: ' : '총급여액: ') + num(p.gross));
+  lines.push((en ? 'Annual rent: ' : '연간 월세액: ') + num(p.rent));
+  lines.push((en ? 'Eligible rent (after cap): ' : '공제대상 월세 (한도 적용): ') + num(p.base) + ' / ' + (en ? 'cap ' : '한도 ') + num(p.limit));
+  lines.push((en ? 'Credit rate: ' : '적용 공제율: ') + (p.hardNo ? (en ? '– (not eligible)' : '– (공제 대상 아님)') : (Math.round(p.rate * 100) + '%')));
+  lines.push((en ? '1-year estimated tax credit (national): ' : '1년치 예상 세액공제 (국세): ') + num(p.credit));
+  lines.push((en ? 'Incl. 10% local income tax: ' : '지방소득세 10% 포함: ') + num(p.credit + p.local));
+  lines.push((en ? '5-year refund estimate (2021–2025, national): ' : '5년치(2021~2025) 예상 환급 (국세): ') + num(p.total));
+  lines.push((en ? '5-year total incl. local tax: ' : '5년치 지방소득세 포함: ') + num(p.totalAll));
+  lines.push((en ? 'By year: ' : '연도별: ') + p.parts.join(' · '));
+  lines.push((en ? 'Documents: copy of the lease, resident registration copy, proof of rent payments (bank transfers or cash receipts), withholding receipt, rent credit statement (Hometax).'
+                 : '제출 서류: 임대차계약서 사본 · 주민등록표 등본 · 월세 지급 증빙(계좌이체확인증·무통장입금증·현금영수증) · 원천징수영수증 · 월세액 세액공제 명세서(홈택스).'));
+  lines.push('—');
+  lines.push((en ? 'Personalised refund-claim report inquiry: ' : '맞춤 경정청구·제출용 정리 리포트 문의: ') + 'https://kmong.com/gig/958395');
+  lines.push((en ? 'Documents: ' : '문서 정리: ') + 'https://kmong.com/gig/958470');
+  lines.push((en ? 'Email: ' : '이메일: ') + 'globalbriefdaily1@gmail.com');
+  return lines.join('\n');
+}
+
+function copySummary(){
+  var st = document.getElementById('copy-status');
+  var en = state.lang === 'en';
+  if (!refundPreview){
+    st.style.color = 'var(--danger)';
+    st.textContent = en ? 'Enter gross salary and annual rent first.' : '먼저 위에 총급여액과 연간 월세액을 입력하세요.';
+    return;
+  }
+  var text = summaryText();
+  var okMsg = en ? 'Summary copied to the clipboard.' : '요약표를 클립보드에 복사했습니다.';
+  var failMsg = en ? 'Copy failed — please select the table and copy it.' : '자동 복사가 막혀 있습니다. 표를 선택해 복사해 주세요.';
+  var done = function(ok){
+    st.style.color = ok ? 'var(--ok)' : 'var(--danger)';
+    st.textContent = ok ? okMsg : failMsg;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(copySummaryFallback(text)); });
+  } else {
+    done(copySummaryFallback(text));
+  }
+}
+
+function printReport(){
+  try { window.print(); } catch (e){}
 }
 
 (function init(){
