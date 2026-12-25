@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주휴수당 계산기 2027 (최저임금 10,700원 기준) | Normiv 노르미브</title>
-<meta name="description" content="1주 소정근로시간과 시급을 넣으면 주휴수당을 바로 계산합니다. 4주 평균 15시간·개근·주 40시간 상한, 2026년 10,320원·2027년 10,700원 최저임금 확정 고시 기준. 근로기준법 제55조·시행령 제30조.">
+<meta name="description" content="1주 소정근로시간과 시급을 넣으면 주휴수당을 바로 계산합니다. 4주 평균 15시간·개근·주 40시간 상한, 2026년 10,320원·2027년 10,700원 최저임금 확정 고시 기준. 직원 여러 명 급여대장·급여명세서 엑셀 템플릿 문의.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Normiv">
 <meta name="theme-color" content="#00645E">
@@ -158,6 +158,30 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
 .footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 .site-footer a{color:var(--teal);text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
+/* payroll excel upsell */
+.upsell{margin:8px 0 0;background:var(--white);border:1.5px solid var(--gold);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow)}
+.upsell h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 6px}
+.upsell .sub{color:var(--muted);margin:0 0 16px;font-size:.93rem}
+.upsell-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px}
+.upsell-card{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:16px}
+.upsell-card h3{font-size:.98rem;margin:0 0 10px;color:var(--teal-deep)}
+.upsell-card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted)}
+.upsell-card li{margin-bottom:4px}
+.preview-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.preview-tbl th,.preview-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.preview-tbl th{font-weight:600;color:var(--teal-deep)}
+.preview-tbl td{text-align:right;font-weight:700;white-space:nowrap}
+.preview-tbl tr:last-child th,.preview-tbl tr:last-child td{border-bottom:none}
+.copy-btn{font:inherit;font-size:.84rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:10px}
+.copy-btn:hover{background:var(--teal-dark)}
+.copy-status{font-size:.78rem;color:var(--ok);margin-left:8px}
+.upsell-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.upsell .btn-teal{background:var(--teal);color:#fff}
+.upsell .btn-teal:hover{background:var(--teal-dark)}
+.upsell .btn-mail{border:1.5px solid var(--teal);color:var(--teal);background:var(--white)}
+.upsell .btn-mail:hover{background:var(--teal-tint)}
+.upsell-note{font-size:.76rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:720px){.upsell-grid{grid-template-columns:1fr}}
 /* language visibility */
 html[lang="ko"] .i18n-en{display:none}
 html[lang="en"] .i18n-ko{display:none}
@@ -337,6 +361,62 @@ html[lang="en"] .i18n-ko{display:none}
         <p class="formula i18n-en">Formula: <strong>holiday hours = (weekly scheduled hours ÷ 40) × 8</strong> (capped at 8) · <strong>pay = holiday hours × hourly wage</strong> · ₩0 if the 4-week average is under 15 h or you had an absence</p>
         <p class="note i18n-ko">※ 참고용 계산입니다. 통상임금에 각종 수당이 포함된 경우, 교대제·탄력근로시간제 등은 회사 규정과 노무 전문가 확인이 필요합니다. 일반 정보이며 법률 자문이 아닙니다.</p>
         <p class="note i18n-en">Note: for reference only. If your ordinary wage includes allowances, or you work shifts or flexible hours, check your company rules and a labor professional. General information, not legal advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="payroll-excel">
+    <div class="wrap">
+      <div class="upsell">
+        <p class="eyebrow i18n-ko">NORMIV 알바 급여대장 엑셀 · 주휴수당 자동 계산 (2026 · 2027)</p>
+        <p class="eyebrow i18n-en">NORMIV PART-TIME PAYROLL EXCEL · AUTOMATIC WEEKLY HOLIDAY PAY (2026 · 2027)</p>
+        <h2 class="i18n-ko">여러 알바 급여대장·명세서 엑셀이 필요하신가요?</h2>
+        <h2 class="i18n-en">Need a payroll ledger &amp; payslips for several part-timers?</h2>
+        <p class="sub i18n-ko">위 결과는 직원 1명 기준입니다. 직원이 여러 명이면 매달 반복되는 급여대장·급여명세서가 필요합니다. 지금 입력한 값의 요약표를 무료로 복사해 두고, 주휴수당 자동 급여대장 엑셀은 크몽·이메일로 문의하세요.</p>
+        <p class="sub i18n-en">The result above covers one worker. With several part-timers you need a monthly payroll ledger and payslips. Copy the free summary of your inputs below, and ask us about the automatic weekly-holiday-pay payroll Excel template.</p>
+        <div class="upsell-grid">
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">① 지금 계산 결과 — 무료 1인 미리보기</span><span class="i18n-en">① Your result — free single-worker preview</span></h3>
+            <table class="preview-tbl" aria-label="계산 요약표">
+              <tbody>
+                <tr><th><span class="i18n-ko">적용 연도 · 최저임금</span><span class="i18n-en">Year · minimum wage</span></th><td id="pv-year">–</td></tr>
+                <tr><th><span class="i18n-ko">시급</span><span class="i18n-en">Hourly wage</span></th><td id="pv-wage">–</td></tr>
+                <tr><th><span class="i18n-ko">1주 소정근로시간</span><span class="i18n-en">Scheduled hours per week</span></th><td id="pv-hours">–</td></tr>
+                <tr><th><span class="i18n-ko">4주 평균 1주 소정근로시간</span><span class="i18n-en">4-week average weekly hours</span></th><td id="pv-avg">–</td></tr>
+                <tr><th><span class="i18n-ko">개근 여부</span><span class="i18n-en">Attendance</span></th><td id="pv-attend">–</td></tr>
+                <tr><th><span class="i18n-ko">주휴시간 (1주)</span><span class="i18n-en">Holiday hours (per week)</span></th><td id="pv-hh">–</td></tr>
+                <tr><th><span class="i18n-ko">주휴수당 (1주)</span><span class="i18n-en">Weekly holiday pay (per week)</span></th><td id="pv-weekly">–</td></tr>
+                <tr><th><span class="i18n-ko">월 평균 주휴수당</span><span class="i18n-en">Monthly average holiday pay</span></th><td id="pv-monthly">–</td></tr>
+                <tr><th><span class="i18n-ko">지급 판정</span><span class="i18n-en">Verdict</span></th><td id="pv-verdict">–</td></tr>
+              </tbody>
+            </table>
+            <button type="button" class="copy-btn" id="btn-copy-summary" onclick="copySummary()"><span class="i18n-ko">현재 계산 요약표 복사</span><span class="i18n-en">Copy summary table</span></button>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">② 여러 명이면 — 알바 급여대장 엑셀 (주휴수당 자동)</span><span class="i18n-en">② For several workers — payroll ledger Excel</span></h3>
+            <ul class="i18n-ko">
+              <li>직원 최대 30명 — 기본급·주휴수당·연장근로수당·4대보험·차인지급액 자동 수식</li>
+              <li>4주 평균 15시간·개근·주 40시간 상한 기준 주휴수당 자동 판정</li>
+              <li>직원 이름만 고르면 A4 1장 급여명세서 자동 완성 (인쇄용)</li>
+              <li>2026년 10,320원 · 2027년 10,700원 확정 최저임금 반영</li>
+            </ul>
+            <ul class="i18n-en">
+              <li>Up to 30 workers — base pay, holiday pay, overtime, insurance and net pay formulas</li>
+              <li>Automatic weekly holiday pay check: 15-hour average, attendance, 40-hour cap</li>
+              <li>Pick a name and print a one-page A4 payslip</li>
+              <li>Built on the confirmed 2026 (₩10,320) and 2027 (₩10,700) minimum wages</li>
+            </ul>
+            <div class="upsell-btns">
+              <a class="btn btn-teal i18n-ko" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽에서 급여대장 엑셀 문의 →</a>
+              <a class="btn btn-teal i18n-en" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">Ask on Kmong →</a>
+              <a class="btn btn-mail i18n-ko" href="mailto:globalbriefdaily1@gmail.com?subject=%EC%95%8C%EB%B0%94%20%EA%B8%89%EC%97%AC%EB%8C%80%EC%9E%A5%20%EC%97%91%EC%85%80%20%EB%AC%B8%EC%9D%98">이메일 문의 →</a>
+              <a class="btn btn-mail i18n-en" href="mailto:globalbriefdaily1@gmail.com?subject=Payroll%20Excel%20template%20inquiry">Email us →</a>
+            </div>
+            <p class="upsell-note i18n-ko">※ 이 주휴수당 계산기는 계속 100% 무료·로그인 없이 쓸 수 있습니다. 급여대장 엑셀 템플릿은 별도의 유료 상품입니다.</p>
+            <p class="upsell-note i18n-en">* This calculator stays 100% free with no login. The payroll Excel template is a separate paid product.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -622,6 +702,7 @@ function calc(){
     subEn.textContent = en;
     vk.className = 'verdict no i18n-ko'; vk.innerHTML = '⛔ ' + ko;
     ve.className = 'verdict no i18n-en'; ve.innerHTML = '⛔ ' + en;
+    renderPreview(null);
   }
 
   /* --- validation --- */
@@ -737,6 +818,107 @@ function calc(){
     noteKo.style.display = ''; noteEn.style.display = '';
     noteKo.innerHTML = notesKo.join('<br><br>');
     noteEn.innerHTML = notesEn.join('<br><br>');
+  }
+
+  renderPreview({ year: year, mw: mw, wage: wage, h: h, avg: avg, absent: absent,
+    payable: payable, reason: reason, wh: wh, pay: pay, monthly: monthly,
+    belowMin: belowMin, minRef: minRef });
+}
+
+var previewState = null;
+
+function renderPreview(r){
+  previewState = r;
+  var ids = ['pv-year', 'pv-wage', 'pv-hours', 'pv-avg', 'pv-attend', 'pv-hh', 'pv-weekly', 'pv-monthly', 'pv-verdict'];
+  var i;
+  if (!r){
+    for (i = 0; i < ids.length; i++){ var el0 = document.getElementById(ids[i]); if (el0) el0.textContent = '–'; }
+    return;
+  }
+  var en = state.lang === 'en';
+  var won = function(n){ return en ? ('₩' + fmtN(n)) : (fmtN(n) + '원'); };
+  var hh_ = function(n){ return fmtWh(n) + (en ? ' h' : '시간'); };
+  var setv = function(id, t){ var el = document.getElementById(id); if (el) el.textContent = t; };
+  setv('pv-year', en ? (r.year + ' · ₩' + fmtN(r.mw)) : (r.year + '년 · ' + fmtN(r.mw) + '원'));
+  setv('pv-wage', won(r.wage));
+  setv('pv-hours', hh_(r.h));
+  setv('pv-avg', hh_(r.avg));
+  setv('pv-attend', r.absent ? (en ? 'Had an absence' : '결근 있음') : (en ? 'Attended all scheduled days' : '개근 (결근 없음)'));
+  setv('pv-hh', hh_(r.wh));
+  setv('pv-weekly', won(r.pay));
+  setv('pv-monthly', won(r.monthly));
+  var verdict;
+  if (!r.payable){
+    verdict = (r.reason === 'absent')
+      ? (en ? 'Not payable — absence' : '미지급 — 결근이 있는 주')
+      : (en ? 'Not payable — under 15 h average' : '미지급 — 4주 평균 15시간 미만');
+  } else {
+    verdict = en ? 'Eligible for weekly holiday pay' : '지급 대상 (개근 · 4주 평균 15시간 이상)';
+    if (r.belowMin) verdict += en ? ' · below minimum wage' : ' · 최저임금 미달';
+  }
+  setv('pv-verdict', verdict);
+}
+
+function copySummaryFallback(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e){ return false; }
+}
+
+function copySummary(){
+  var st = document.getElementById('copy-status');
+  var en = state.lang === 'en';
+  if (!previewState){
+    st.style.color = 'var(--danger)';
+    st.textContent = en ? 'Enter a wage and weekly hours first.' : '먼저 위에 시급과 1주 소정근로시간을 입력하세요.';
+    return;
+  }
+  var r = previewState;
+  var num = function(n){ return en ? ('₩' + fmtN(n)) : (fmtN(n) + '원'); };
+  var hh_ = function(n){ return fmtWh(n) + (en ? ' h' : '시간'); };
+  var verdict;
+  if (!r.payable){
+    verdict = (r.reason === 'absent')
+      ? (en ? 'Not payable (absence)' : '미지급 (결근이 있는 주)')
+      : (en ? 'Not payable (4-week average under 15 h)' : '미지급 (4주 평균 15시간 미만)');
+  } else {
+    verdict = en ? 'Eligible for weekly holiday pay' : '지급 대상 (개근 · 4주 평균 15시간 이상)';
+    if (r.belowMin) verdict += en ? ' / below minimum wage' : ' / 최저임금 미달';
+  }
+  var lines = [];
+  lines.push((en ? '[Normiv Weekly Holiday Pay Calculator] ' : '[노르미브 주휴수당 계산기] ')
+    + r.year + (en ? ' · minimum wage ' : '년 · 최저임금 ') + num(r.mw));
+  lines.push((en ? 'Hourly wage: ' : '시급: ') + num(r.wage));
+  lines.push((en ? 'Scheduled hours per week: ' : '1주 소정근로시간: ') + hh_(r.h));
+  lines.push((en ? '4-week average weekly hours: ' : '4주 평균 1주 소정근로시간: ') + hh_(r.avg));
+  lines.push((en ? 'Attendance: ' : '개근 여부: ') + (r.absent ? (en ? 'Had an absence' : '결근 있음') : (en ? 'Attended all scheduled days' : '개근 (결근 없음)')));
+  lines.push((en ? 'Holiday hours per week: ' : '주휴시간 (1주): ') + hh_(r.wh));
+  lines.push((en ? 'Weekly holiday pay (per week): ' : '주휴수당 (1주): ') + num(r.pay));
+  lines.push((en ? 'Monthly average holiday pay: ' : '월 평균 주휴수당: ') + num(r.monthly));
+  lines.push((en ? 'Verdict: ' : '지급 판정: ') + verdict);
+  lines.push('—');
+  lines.push((en ? 'Payroll ledger & payslip Excel (several workers): ' : '여러 직원 급여대장·명세서 엑셀 문의: ') + 'https://kmong.com/gig/958395');
+  lines.push((en ? 'Email: ' : '이메일: ') + 'globalbriefdaily1@gmail.com');
+  var text = lines.join('\n');
+  var okMsg = en ? 'Summary copied to the clipboard.' : '요약표를 클립보드에 복사했습니다.';
+  var failMsg = en ? 'Copy failed — please select the table and copy it.' : '자동 복사가 막혀 있습니다. 표를 선택해 복사해 주세요.';
+  var done = function(ok){
+    st.style.color = ok ? 'var(--ok)' : 'var(--danger)';
+    st.textContent = ok ? okMsg : failMsg;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(copySummaryFallback(text)); });
+  } else {
+    done(copySummaryFallback(text));
   }
 }
 
