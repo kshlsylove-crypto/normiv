@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주휴수당 계산기 2027 (최저임금 10,700원 기준) | Normiv 노르미브</title>
+<meta name="description" content="1주 소정근로시간과 시급을 넣으면 주휴수당을 바로 계산합니다. 4주 평균 15시간·개근·주 40시간 상한, 2026년 10,320원·2027년 10,700원 최저임금 확정 고시 기준. 근로기준법 제55조·시행령 제30조.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/tools/weekly-holiday-pay/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/weekly-holiday-pay/">
+<link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/weekly-holiday-pay/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/weekly-holiday-pay/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="주휴수당 계산기 2027 — 최저임금 10,700원 기준 | Normiv">
+<meta property="og:description" content="1주 소정근로시간과 시급만 넣으면 주휴수당이 바로 나옵니다. 4주 평균 15시간·개근·주 40시간 상한, 2026년 10,320원·2027년 10,700원 최저임금 기준.">
+<meta property="og:url" content="https://normiv.pages.dev/tools/weekly-holiday-pay/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="주휴수당 계산기 2027 | Normiv">
+<meta name="twitter:description" content="근로기준법 제55조·시행령 제30조 기준으로 주휴수당을 바로 계산하세요.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
+<link rel="apple-touch-icon" href="../../normiv_avatar_2_ivory_512.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA; --warn:#7A5B12; --warn-tint:#FBF3DF; --gray-tint:#EEF0F2; --gray-ink:#48525E;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+/* header */
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.lang-switch button{font:inherit;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang-switch button.is-current{background:var(--teal);border-color:var(--teal);color:#fff}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+/* hero */
+.hero{padding:46px 0 18px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
+.hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:1.02rem}
+/* calculator */
+.calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{padding:26px 26px 22px}
+.calc h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;font-weight:600;color:var(--teal-deep)}
+.field input,.field select{font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.field small{color:var(--muted);font-size:.78rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chip-lab{font-size:.78rem;color:var(--muted);align-self:center;margin-right:2px}
+.chip{position:relative;display:inline-flex;align-items:center;font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+.chip:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.q-title{font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px}
+.opt-group{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;cursor:pointer}
+.opt input{margin-top:3px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.opt strong{display:block;font-size:.92rem}
+.opt span{color:var(--muted);font-size:.82rem}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.check:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+details.more{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--ivory);padding:0 14px}
+details.more summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--teal-deep);padding:11px 0;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--teal)}
+details.more[open] summary::before{content:"－ "}
+details.more .field{margin-bottom:10px}
+.result{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid var(--line);background:var(--ivory)}
+.result-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.result-label{font-size:.78rem;letter-spacing:.08em;color:var(--gold-deep);font-weight:700}
+.result-amt{font-family:var(--serif);font-size:2.25rem;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.result-amt .unit{font-family:var(--sans);font-size:.4em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:.04em}
+.result-sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.verdict{font-weight:700;font-size:.98rem;border-radius:10px;padding:10px 14px}
+.verdict.ok{background:var(--ok-tint);color:var(--ok)}
+.verdict.no{background:var(--danger-tint);color:var(--danger)}
+.verdict.gray{background:var(--gray-tint);color:var(--gray-ink)}
+.verdict.warn{background:var(--warn-tint);color:var(--warn)}
+.verdict.empty{background:var(--teal-tint);color:var(--teal-deep)}
+.verdict small{display:block;font-weight:500;font-size:.82rem;margin-top:3px;color:inherit;opacity:.92}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:8px;font-size:.88rem;color:var(--teal-deep);background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.steps .n{font-weight:700;color:var(--teal);flex:none}
+.note{margin:12px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.88rem;color:var(--teal-deep)}
+.formula{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+/* sections */
+.section{padding:34px 0 6px}
+.section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+table.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:.88rem}
+table.cmp th,table.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--teal-deep);color:#fff;font-weight:600}
+table.cmp tbody th{font-weight:600;color:var(--teal-deep);white-space:nowrap;background:var(--ivory)}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.cards .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.cards strong{display:block;font-size:.98rem;margin-bottom:2px}
+.cards span{display:block;color:var(--muted);font-size:.86rem}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;font-size:.94rem;padding:13px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--teal);font-weight:700}
+.faq details p{margin:0 0 14px;font-size:.89rem;color:var(--muted)}
+.sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.sources li{padding:3px 0;word-break:break-all}
+.sources a{color:var(--teal)}
+/* cta */
+.cta{margin:40px 0 10px;background:var(--teal-deep);color:#fff;border-radius:var(--radius);padding:30px 26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta h2{font-family:var(--serif);font-size:1.55rem;margin:0 0 6px;color:#fff}
+.cta p{margin:0 0 12px;color:#CFE0DD;font-size:.95rem}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:999px}
+.btn-gold{background:var(--gold);color:#241B0B}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{border:1.5px solid #8FB5B0;color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+.cta-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;font-size:.86rem;color:#DCE9E6}
+.cta-card strong{display:block;color:#fff;font-size:.98rem;margin-bottom:4px}
+.cta-card a{color:#fff}
+.cta-links{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.86rem}
+.cta-links a{color:#fff;font-weight:600}
+.brandline{margin:22px 0 0;font-size:.86rem;color:var(--muted)}
+.brandline a{font-weight:600}
+/* footer */
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+/* language visibility */
+html[lang="ko"] .i18n-en{display:none}
+html[lang="en"] .i18n-ko{display:none}
+@media (max-width:720px){
+  .header-cta{display:none}
+  .field-row{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .result-top{grid-template-columns:1fr}
+  .calc-body{padding:20px 16px}
+  .hero{padding:30px 0 8px}
+  .result-amt{font-size:1.9rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://normiv.pages.dev/tools/weekly-holiday-pay/#app",
+      "name":"Korea Weekly Holiday Pay Calculator (2026·2027 minimum wage)",
+      "alternateName":"주휴수당 계산기",
+      "url":"https://normiv.pages.dev/tools/weekly-holiday-pay/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "inLanguage":["ko","en"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
+      "description":"Calculate Korea's weekly holiday pay (주휴수당) under the Labor Standards Act Art. 55, Enforcement Decree Art. 30 and Art. 18(3): 15-hour 4-week average threshold, attendance requirement, 8-hour cap, using the confirmed 2026 (10,320 KRW) and 2027 (10,700 KRW) minimum wages."
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://normiv.pages.dev/tools/weekly-holiday-pay/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"주휴수당이 뭐예요?","acceptedAnswer":{"@type":"Answer","text":"근로기준법 제55조 제1항에 따라 사용자가 1주에 평균 1회 이상 보장해야 하는 유급휴일(주휴일)에 대한 수당입니다. 1주 동안의 소정근로일을 개근하고(시행령 제30조 제1항) 4주 평균 1주 소정근로시간이 15시간 이상이면 발생합니다."}},
+        {"@type":"Question","name":"아르바이트·단시간 근로자도 받나요?","acceptedAnswer":{"@type":"Answer","text":"받을 수 있습니다. 4주 평균 1주 소정근로시간이 15시간 이상이고 1주 소정근로일을 개근하면 단시간 근로자도 주휴수당이 발생합니다. 5인 미만 사업장에도 근로기준법 제55조 제1항이 적용됩니다(시행령 제7조·별표 1)."}},
+        {"@type":"Question","name":"결근하면 주휴수당을 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"1주 동안의 소정근로일을 개근하지 않은 주에는 주휴수당이 발생하지 않습니다. 다만 지각·조퇴·휴가·휴업 등은 결근으로 처리할 수 없다는 것이 고용노동부 해석입니다."}},
+        {"@type":"Question","name":"주 40시간 넘게 일하면 주휴수당이 더 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 주휴시간은 1일 소정근로시간, 즉 (1주 소정근로시간 ÷ 40) × 8시간으로 계산할 수 있으며 주 40시간을 넘는 약정 시간은 반영되지 않습니다. 그래서 주휴시간은 8시간이 상한입니다."}},
+        {"@type":"Question","name":"수습 기간이면 주휴수당이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"달라지지 않습니다. 1년 이상의 기간을 정한 근로계약에서 수습 시작 후 3개월 이내인 근로자는 최저임금을 100분의 10 범위에서 감액할 수 있지만(최저임금법 제5조 제2항), 이는 최저임금에만 영향이 있고 주휴수당 발생 여부나 계산에는 영향이 없습니다."}},
+        {"@type":"Question","name":"회사가 주휴수당을 주지 않으면?","acceptedAnswer":{"@type":"Answer","text":"관할 고용노동청에 진정할 수 있습니다. 근로기준법 제55조를 위반한 자는 제110조에 따라 2년 이하의 징역 또는 2천만원 이하의 벌금에 처해집니다. 이 계산기는 일반 정보이며 법률 자문이 아닙니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" class="is-current" onclick="setLang('ko')">KO</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="header-cta i18n-ko" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+      <a class="header-cta i18n-en" href="https://normiv.pages.dev/en/">Normiv hub →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 근로기준법 제55조·시행령 제30조·제18조 제3항 · 2026-12-25 확인</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · LABOR STANDARDS ACT ART. 55 · ENFORCEMENT DECREE ART. 30 · CHECKED 25 DEC 2026</p>
+      <h1 class="i18n-ko">주휴수당 계산기<span class="en">WEEKLY HOLIDAY PAY CALCULATOR · 2026 / 2027</span></h1>
+      <h1 class="i18n-en">Weekly Holiday Pay Calculator<span class="en">주휴수당 계산기 · 2026 / 2027</span></h1>
+      <p class="lead i18n-ko">1주 소정근로시간과 시급을 넣으면 <strong>근로기준법 제55조</strong>·<strong>시행령 제30조</strong>·<strong>제18조 제3항</strong> 기준으로 <strong>주휴수당</strong>을 바로 계산합니다. 4주 평균 15시간 경계, 개근 여부, 주 40시간 상한(주휴 8시간), 2026년 10,320원·2027년 10,700원 확정 최저임금을 반영했습니다.</p>
+      <p class="lead i18n-en">Enter your scheduled hours per week and hourly wage to calculate Korea's <strong>weekly holiday pay (주휴수당)</strong> under Article 55 of the Labor Standards Act, Enforcement Decree Article 30 and Article 18(3): the 15-hour 4-week average threshold, attendance, the 8-hour cap, and the confirmed 2026 (₩10,320) and 2027 (₩10,700) minimum wages.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Weekly holiday pay calculator">
+    <div class="calc" id="calc">
+      <div class="calc-body">
+        <h2 class="i18n-ko">주휴수당 계산</h2>
+        <h2 class="i18n-en">Calculate weekly holiday pay</h2>
+        <p class="hint i18n-ko">숫자를 입력하면 바로 계산됩니다. 모든 금액은 원 단위로 반올림합니다.</p>
+        <p class="hint i18n-en">Results update as you type. Amounts are rounded to the nearest won.</p>
+
+        <h3 class="q-title i18n-ko">① 적용 연도 — 최저임금</h3>
+        <h3 class="q-title i18n-en">① Year — minimum wage</h3>
+        <div class="chip-row" role="radiogroup" aria-label="Year">
+          <label class="chip"><input type="radio" name="year" value="2026" onchange="onYearChange()"><span class="i18n-ko">2026년 · 10,320원</span><span class="i18n-en">2026 · ₩10,320</span></label>
+          <label class="chip"><input type="radio" name="year" value="2027" checked onchange="onYearChange()"><span class="i18n-ko">2027년 · 10,700원</span><span class="i18n-en">2027 · ₩10,700</span></label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="in-wage"><span class="i18n-ko">시급 (원)</span><span class="i18n-en">Hourly wage (KRW)</span></label>
+            <input id="in-wage" type="text" inputmode="numeric" autocomplete="off" value="10,700" oninput="onWageInput()">
+            <small class="i18n-ko" id="wage-hint-ko">2027년 최저임금 10,700원 · 수습 감액 시 9,630원</small>
+            <small class="i18n-en" id="wage-hint-en">2027 minimum wage ₩10,700 · probation rate ₩9,630</small>
+          </div>
+          <div class="field">
+            <label for="in-hours"><span class="i18n-ko">1주 소정근로시간 (시간)</span><span class="i18n-en">Scheduled hours per week (hours)</span></label>
+            <input id="in-hours" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 20" oninput="calc()">
+            <small class="i18n-ko">예: 주 5일 × 하루 4시간 = 20시간 · 주 40시간 초과분은 반영되지 않음</small>
+            <small class="i18n-en">e.g. 5 days × 4 hours = 20 hours · hours over 40 per week are not counted</small>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary><span class="i18n-ko">하루 ○시간 × 주 ○일 보조 계산기 (선택)</span><span class="i18n-en">Daily hours × days per week helper (optional)</span></summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="in-daily"><span class="i18n-ko">하루 근무시간</span><span class="i18n-en">Hours per day</span></label>
+              <input id="in-daily" type="text" inputmode="decimal" autocomplete="off" placeholder="8" oninput="applyDaily()">
+            </div>
+            <div class="field">
+              <label for="in-days"><span class="i18n-ko">주 근무일수</span><span class="i18n-en">Days per week</span></label>
+              <input id="in-days" type="text" inputmode="numeric" autocomplete="off" placeholder="5" oninput="applyDaily()">
+            </div>
+          </div>
+          <p class="hint i18n-ko">합산값이 위 1주 소정근로시간에 자동으로 들어갑니다. (예: 8시간 × 5일 = 40시간)</p>
+          <p class="hint i18n-en">The product fills the weekly scheduled hours field above (e.g. 8 h × 5 days = 40 h).</p>
+        </details>
+
+        <details class="more">
+          <summary><span class="i18n-ko">4주 평균 1주 소정근로시간 (선택 · 불규칙 근로)</span><span class="i18n-en">4-week average weekly hours (optional · irregular work)</span></summary>
+          <div class="field">
+            <label for="in-avg"><span class="i18n-ko">4주 평균 1주 소정근로시간</span><span class="i18n-en">4-week average scheduled hours per week</span></label>
+            <input id="in-avg" type="text" inputmode="decimal" autocomplete="off" placeholder="비워 두면 위 1주 소정근로시간 사용" oninput="calc()">
+            <small class="i18n-ko">비워 두면 위의 1주 소정근로시간을 그대로 사용합니다. 15시간 미만 여부는 이 값으로 판정합니다. (예: 3주 19시간·1주 0시간 → 14.25시간)</small>
+            <small class="i18n-en">If blank, the weekly hours above are used as the average. The 15-hour test uses this value (e.g. 3 weeks × 19 h + 1 week × 0 h = 14.25 h).</small>
+          </div>
+        </details>
+
+        <h3 class="q-title i18n-ko">② 이번 주 결근 여부</h3>
+        <h3 class="q-title i18n-en">② Attended all scheduled days this week?</h3>
+        <div class="opt-group" role="radiogroup" aria-label="Attendance">
+          <label class="opt"><input type="radio" name="attend" value="full" checked onchange="calc()">
+            <span><strong class="i18n-ko">개근 (결근 없음)</strong><strong class="i18n-en">Attended all scheduled days (no absence)</strong>
+            <span class="i18n-ko">1주 동안의 소정근로일에 모두 출근했습니다.</span>
+            <span class="i18n-en">Worked every scheduled day this week.</span></span></label>
+          <label class="opt"><input type="radio" name="attend" value="absent" onchange="calc()">
+            <span><strong class="i18n-ko">결근 있음</strong><strong class="i18n-en">Had an absence</strong>
+            <span class="i18n-ko">소정근로일 중 결근한 날이 있습니다. (지각·조퇴·휴가는 결근이 아님)</span>
+            <span class="i18n-en">Missed a scheduled workday (being late, leaving early or leave is not an absence).</span></span></label>
+        </div>
+
+        <h3 class="q-title i18n-ko">③ 수습 여부 (선택)</h3>
+        <h3 class="q-title i18n-en">③ Probation period (optional)</h3>
+        <label class="check">
+          <input type="checkbox" id="c-probation" onchange="calc()">
+          <span><strong class="i18n-ko">1년 이상 계약 · 수습 시작 후 3개월 이내</strong><strong class="i18n-en">Contract of 1 year or more · within first 3 months of probation</strong>
+          <span class="i18n-ko">켜면 최저임금 90% 감액 시급을 참고로 보여 드립니다. 주휴수당 발생 여부와 계산은 그대로입니다.</span>
+          <span class="i18n-en">Shows the 90% minimum-wage rate for reference. It does not change eligibility or the calculation.</span></span>
+        </label>
+
+        <div class="result" role="status" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <div class="result-label i18n-ko">주휴수당 (1주)</div>
+              <div class="result-label i18n-en">Weekly holiday pay (per week)</div>
+              <div class="result-amt"><span class="i18n-en">₩</span><span id="out-pay">–</span><span class="unit i18n-ko">원</span><span class="unit i18n-en">KRW</span></div>
+              <div class="result-sub i18n-ko" id="out-sub-ko">1주 소정근로시간을 입력하면 결과가 나옵니다.</div>
+              <div class="result-sub i18n-en" id="out-sub-en">Enter your weekly scheduled hours to see the result.</div>
+            </div>
+            <div class="verdict empty i18n-ko" id="verdict-ko">대기 중</div>
+            <div class="verdict empty i18n-en" id="verdict-en">Waiting for input</div>
+          </div>
+          <ol class="steps i18n-ko" id="steps-ko"></ol>
+          <ol class="steps i18n-en" id="steps-en"></ol>
+          <p class="note i18n-ko" id="note-ko" style="display:none"></p>
+          <p class="note i18n-en" id="note-en" style="display:none"></p>
+        </div>
+
+        <p class="formula i18n-ko">계산식: <strong>주휴시간 = (1주 소정근로시간 ÷ 40) × 8</strong>(주 40시간 이상은 8시간) · <strong>주휴수당 = 주휴시간 × 시급</strong> · 4주 평균 15시간 미만 또는 결근 시 0원</p>
+        <p class="formula i18n-en">Formula: <strong>holiday hours = (weekly scheduled hours ÷ 40) × 8</strong> (capped at 8) · <strong>pay = holiday hours × hourly wage</strong> · ₩0 if the 4-week average is under 15 h or you had an absence</p>
+        <p class="note i18n-ko">※ 참고용 계산입니다. 통상임금에 각종 수당이 포함된 경우, 교대제·탄력근로시간제 등은 회사 규정과 노무 전문가 확인이 필요합니다. 일반 정보이며 법률 자문이 아닙니다.</p>
+        <p class="note i18n-en">Note: for reference only. If your ordinary wage includes allowances, or you work shifts or flexible hours, check your company rules and a labor professional. General information, not legal advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">2026년 vs 2027년 — 최저임금 한눈에</h2>
+      <h2 class="i18n-en">2026 vs 2027 — minimum wage at a glance</h2>
+      <p class="sub i18n-ko">고용노동부 고시 제2025-47호(2026년)·제2026-60호(2027년), 2026-12-25 확인.</p>
+      <p class="sub i18n-en">Ministry of Employment and Labor notices No. 2025-47 (2026) and No. 2026-60 (2027), checked 25 Dec 2026.</p>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th class="i18n-ko">구분</th><th class="i18n-ko">2026년</th><th class="i18n-ko">2027년</th>
+              <th class="i18n-en">Item</th><th class="i18n-en">2026</th><th class="i18n-en">2027</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="i18n-ko">시간급 최저임금</th><td class="i18n-ko"><strong>10,320원</strong></td><td class="i18n-ko"><strong>10,700원</strong> (+3.7%)</td>
+              <th class="i18n-en">Hourly minimum wage</th><td class="i18n-en"><strong>₩10,320</strong></td><td class="i18n-en"><strong>₩10,700</strong> (+3.7%)</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">월 환산액 (주 40시간·209시간)</th><td class="i18n-ko">2,156,880원</td><td class="i18n-ko">2,236,300원</td>
+              <th class="i18n-en">Monthly equivalent (40 h/week · 209 h)</th><td class="i18n-en">₩2,156,880</td><td class="i18n-en">₩2,236,300</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">수습 감액 시급 (90%)</th><td class="i18n-ko">9,288원</td><td class="i18n-ko">9,630원</td>
+              <th class="i18n-en">Probation rate (90%)</th><td class="i18n-en">₩9,288</td><td class="i18n-en">₩9,630</td>
+            </tr>
+            <tr>
+              <th class="i18n-ko">고시</th><td class="i18n-ko">제2025-47호 (2025.8.5.)</td><td class="i18n-ko">제2026-60호 (2026.8.5.)</td>
+              <th class="i18n-en">Notice</th><td class="i18n-en">No. 2025-47 (5 Aug 2025)</td><td class="i18n-en">No. 2026-60 (5 Aug 2026)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note i18n-ko">※ 209시간 = (주 40시간 + 주휴 8시간) × 4.345주. 2027년 고시도 &quot;주당 유급주휴 8시간 포함&quot;을 명시하고 있습니다. 수습 감액은 1년 이상 계약·수습 시작 후 3개월 이내 근로자에게 최저임금의 10% 범위에서 가능하며, 단순노무업무 고시 직종은 제외됩니다(최저임금법 제5조 제2항·시행령 제3조).</p>
+      <p class="note i18n-en">* 209 hours = (40 weekly hours + 8 weekly holiday hours) × 4.345 weeks. The 2027 notice also states that the 8 paid holiday hours are included. The 10% probation reduction applies to workers on a contract of 1 year or more within the first 3 months of probation; simple-labour occupations designated by the Minister are excluded (Minimum Wage Act Art. 5(2), Enforcement Decree Art. 3).</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">주휴수당, 이 3가지를 모두 채워야 받습니다</h2>
+      <h2 class="i18n-en">Three conditions for weekly holiday pay</h2>
+      <p class="sub i18n-ko">근로기준법 제55조 제1항 · 시행령 제30조 제1항 · 제18조 제3항 · 시행령 제7조 별표 1 (2026-12-25 확인).</p>
+      <p class="sub i18n-en">Labor Standards Act Art. 55(1), Enforcement Decree Art. 30(1), Art. 18(3) and Art. 7 Annex 1 (checked 25 Dec 2026).</p>
+      <ul class="cards">
+        <li><span class="num">1</span>
+          <strong class="i18n-ko">4주 평균 15시간 이상</strong><strong class="i18n-en">15 hours or more on 4-week average</strong>
+          <span class="i18n-ko">4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 주휴일 규정이 적용되지 않습니다. 정확히 15시간은 지급 대상입니다.</span>
+          <span class="i18n-en">If the average over 4 weeks is under 15 scheduled hours per week, the paid holiday rule does not apply. Exactly 15 hours qualifies.</span></li>
+        <li><span class="num">2</span>
+          <strong class="i18n-ko">1주 소정근로일 개근</strong><strong class="i18n-en">Attend all scheduled days</strong>
+          <span class="i18n-ko">그 주의 소정근로일에 결근하지 않아야 합니다. 지각·조퇴·휴가·휴업은 결근으로 보지 않습니다(고용노동부 해석).</span>
+          <span class="i18n-en">Work every scheduled day that week. Being late, leaving early, leave or a shutdown is not treated as an absence (Ministry guidance).</span></li>
+        <li><span class="num">3</span>
+          <strong class="i18n-ko">1주 = 휴일을 포함한 7일</strong><strong class="i18n-en">One week = 7 days including the holiday</strong>
+          <span class="i18n-ko">1주간 근로관계가 이어지고 개근했다면 8일째 근로가 예정돼 있지 않아도 주휴수당이 발생합니다.</span>
+          <span class="i18n-en">If the employment continues for the week and you attended, pay arises even without a day-8 shift.</span></li>
+        <li><span class="num">4</span>
+          <strong class="i18n-ko">5인 미만 사업장도 적용</strong><strong class="i18n-en">Small workplaces included</strong>
+          <span class="i18n-ko">상시 4명 이하 사업장에도 근로기준법 제55조 제1항(주휴일)이 적용됩니다(시행령 제7조·별표 1).</span>
+          <span class="i18n-en">Art. 55(1) also applies to workplaces with 4 or fewer employees (Enforcement Decree Art. 7, Annex 1).</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">자주 묻는 질문</h2>
+      <h2 class="i18n-en">Frequently asked questions</h2>
+      <div class="faq i18n-ko">
+        <details open><summary>주휴수당이 뭐예요?</summary>
+          <p>근로기준법 제55조 제1항은 사용자가 근로자에게 1주에 평균 1회 이상의 유급휴일을 보장하도록 정하고 있습니다. 그 유급휴일에 대한 수당이 주휴수당입니다. 시행령 제30조 제1항에 따라 1주 동안의 소정근로일을 개근한 자에게 주어야 합니다.</p></details>
+        <details><summary>아르바이트·단시간 근로자도 받나요?</summary>
+          <p>받을 수 있습니다. 4주 평균 1주 소정근로시간이 15시간 이상이고 1주 소정근로일을 개근하면 단시간·아르바이트 근로자도 주휴수당이 발생합니다. 5인 미만 사업장에도 적용됩니다.</p></details>
+        <details><summary>결근하면 못 받나요?</summary>
+          <p>그 주에는 발생하지 않습니다. 다만 소정근로일 중의 지각·조퇴·휴일·휴가·휴업 등은 결근으로 처리할 수 없다는 것이 고용노동부 해석입니다.</p></details>
+        <details><summary>주 40시간 넘게 일하면?</summary>
+          <p>주휴시간은 1일 소정근로시간, 즉 (1주 소정근로시간 ÷ 40) × 8시간으로 계산하며 주 40시간을 넘는 약정 시간은 반영되지 않습니다. 그래서 주휴시간은 8시간이 상한입니다. 입력한 시급도 함께 확인하세요.</p></details>
+        <details><summary>수습이면 주휴수당이 달라지나요?</summary>
+          <p>달라지지 않습니다. 수습은 최저임금을 90%까지 감액할 수 있는지에만 영향을 줍니다(1년 이상 계약, 수습 시작 후 3개월 이내, 단순노무 고시 직종 제외).</p></details>
+        <details><summary>회사가 안 주면?</summary>
+          <p>관할 고용노동청에 진정할 수 있습니다. 근로기준법 제55조를 위반하면 제110조에 따라 2년 이하의 징역 또는 2천만원 이하의 벌금에 처해집니다. 이 페이지는 일반 정보이며 법률 자문이 아닙니다.</p></details>
+      </div>
+      <div class="faq i18n-en">
+        <details open><summary>What is weekly holiday pay (주휴수당)?</summary>
+          <p>Article 55(1) of the Labor Standards Act requires an employer to give a worker at least one paid holiday per week on average. Weekly holiday pay is the pay for that paid holiday, owed to a worker who attended all scheduled workdays that week (Enforcement Decree Art. 30(1)).</p></details>
+        <details><summary>Do part-time and hourly workers get it too?</summary>
+          <p>Yes. If your 4-week average is 15 scheduled hours or more per week and you attended all scheduled days, holiday pay arises for part-time workers as well. Small workplaces with fewer than 5 employees are covered.</p></details>
+        <details><summary>What if I was absent?</summary>
+          <p>No holiday pay arises for that week. Being late, leaving early, a public holiday, leave or a shutdown is not an absence, according to Ministry of Employment and Labor guidance.</p></details>
+        <details><summary>What if I work more than 40 hours a week?</summary>
+          <p>Holiday hours are one day's scheduled hours — (weekly scheduled hours ÷ 40) × 8 — and scheduled hours above 40 per week are not reflected, so holiday hours are capped at 8. Check the hourly wage you entered too.</p></details>
+        <details><summary>Does a probation period change the pay?</summary>
+          <p>No. Probation only affects whether the minimum wage may be reduced by up to 10% (contract of 1 year or more, within the first 3 months, excluding designated simple-labour occupations).</p></details>
+        <details><summary>What if my employer does not pay?</summary>
+          <p>You can file a complaint with the local Ministry of Employment and Labor office. Violating Article 55 is punishable under Article 110 by up to 2 years' imprisonment or a fine of up to 20 million won. This page is general information, not legal advice.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="i18n-ko">공식 출처 · 확인일</h2>
+      <h2 class="i18n-en">Official sources · checked</h2>
+      <ul class="sources">
+        <li class="i18n-ko"><strong>2026-12-25 확인.</strong> 국가법령정보센터 원문과 고용노동부 자료를 직접 열어 숫자·시행일을 대조했습니다.</li>
+        <li class="i18n-en"><strong>Checked 25 Dec 2026.</strong> Numbers and effective dates were cross-checked against the primary texts below.</li>
+        <li>국가법령정보센터 — 근로기준법 제55조: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=005500&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 근로기준법 제18조 제3항: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=001800&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 근로기준법 제2조·제110조: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=011000&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 근로기준법 시행령 제30조 제1항: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=003000&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 근로기준법 시행령 제7조·별표 1 (상시 4명 이하 적용 규정): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=000700&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>국가법령정보센터 — 최저임금법 제5조·시행령 제3조: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261225&amp;joNo=000500&amp;lsNm=%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>고용노동부 보도자료 「2027년도 적용 최저임금 시간급 10,700원」(2026-08-05): <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">moel.go.kr</a></li>
+        <li>고용노동부 빠른인터넷상담 — 발생 요건(2024-08-26): <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202408261129180740838" target="_blank" rel="noopener">moel.go.kr</a> · 계산식(2023-03-24): <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202303241150116601000" target="_blank" rel="noopener">moel.go.kr</a> · 개근의 의미(2024-03-22): <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202403221010432241000" target="_blank" rel="noopener">moel.go.kr</a></li>
+        <li>고용노동부 1350 고객상담센터 FAQ: <a href="https://1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000000822" target="_blank" rel="noopener">1350.moel.go.kr</a> · 국가법령정보센터 중앙부처 1차 해석(근로기준정책과-5106, 2016-08-17): <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=15104&amp;mode=2&amp;ofiClsCd=350101" target="_blank" rel="noopener">law.go.kr</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <div>
+        <h2 class="i18n-ko">급여·정산 계산, 한 번에 정리하세요</h2>
+        <h2 class="i18n-en">Get your pay and settlement tools in one place</h2>
+        <p class="i18n-ko">무료 계산 도구와 맞춤 엑셀 템플릿 — 연말정산·월세 세액공제·보조배터리 규정까지.</p>
+        <p class="i18n-en">Free calculators and custom Excel templates — year-end tax, rent credit and power bank rules.</p>
+        <div class="btns">
+          <a class="btn btn-gold i18n-ko" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Korea Winter &amp; Jan 2027 가이드 $4.99 →</a>
+          <a class="btn btn-gold i18n-en" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Korea Winter &amp; Jan 2027 Guide $4.99 →</a>
+          <a class="btn btn-outline i18n-ko" href="https://normiv.pages.dev/">무료 도구 더 보기</a>
+          <a class="btn btn-outline i18n-en" href="https://normiv.pages.dev/en/">More free tools</a>
+        </div>
+        <div class="cta-links i18n-ko">
+          <a href="https://normiv.pages.dev/tools/rent-tax-credit/" target="_blank" rel="noopener">월세 세액공제 계산기 →</a>
+          <a href="https://normiv.pages.dev/tools/year-end-deduction-check/" target="_blank" rel="noopener">연말정산 공제 누락 점검 →</a>
+          <a href="https://normiv.pages.dev/tools/powerbank-check/" target="_blank" rel="noopener">보조배터리 판별기 →</a>
+          <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날 →</a>
+          <a href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽 #958395 엑셀·관리대장 맞춤 제작 →</a>
+          <a href="https://kmong.com/gig/958470" target="_blank" rel="noopener">크몽 #958470 문서 변환 →</a>
+        </div>
+        <div class="cta-links i18n-en">
+          <a href="https://normiv.pages.dev/tools/rent-tax-credit/" target="_blank" rel="noopener">Rent Tax Credit Calculator →</a>
+          <a href="https://normiv.pages.dev/tools/year-end-deduction-check/" target="_blank" rel="noopener">Year-End Deduction Checklist →</a>
+          <a href="https://normiv.pages.dev/tools/powerbank-check/" target="_blank" rel="noopener">Power Bank Checker →</a>
+          <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day →</a>
+          <a href="https://kmong.com/gig/958395" target="_blank" rel="noopener">Kmong #958395 custom Excel →</a>
+        </div>
+      </div>
+      <div class="cta-card">
+        <strong class="i18n-ko">노르미브 (Normiv)</strong>
+        <strong class="i18n-en">Normiv (노르미브)</strong>
+        <span class="i18n-ko">업무 자동화 · 데이터 · 문서 도구와 무료 웹 도구를 만드는 디지털 솔루션 스튜디오. 맞춤 엑셀·증빙 관리대장 제작 문의를 받습니다.</span>
+        <span class="i18n-en">A digital solution studio building automation, data, document and free web tools. Custom Excel and evidence-tracking workbooks available.</span>
+        <br><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
+      </div>
+    </div>
+    <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/powerbank-check/">보조배터리 판별기</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+    <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/powerbank-check/">Power Bank Checker</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span class="i18n-ko">무료 도구 · 확정 법령·고시 기준 · 참고용 (법률 자문 아님)</span>
+    <span class="i18n-en">Free tool · based on confirmed statutes and notices · for reference only (not legal advice)</span>
+  </div>
+</footer>
+
+<script>
+var state = { lang: 'ko', autoWage: '10700', autoYear: '2027' };
+
+function setLang(lang){
+  state.lang = (lang === 'en') ? 'en' : 'ko';
+  document.documentElement.lang = state.lang;
+  document.getElementById('btn-ko').classList.toggle('is-current', state.lang === 'ko');
+  document.getElementById('btn-en').classList.toggle('is-current', state.lang === 'en');
+  try { localStorage.setItem('normiv_wh_lang', state.lang); } catch(e){}
+  calc();
+}
+
+function onlyDigits(v){ return String(v).replace(/[^0-9]/g, ''); }
+function cleanDigits(v){ return onlyDigits(v).replace(/^0+(?=\d)/, ''); }
+function cleanDec(v){
+  var s = String(v).replace(/[^0-9.]/g, '');
+  var p = s.split('.');
+  if (p.length > 2) s = p[0] + '.' + p.slice(1).join('');
+  return s;
+}
+function fmtN(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtWh(n){
+  var r = Math.round(n * 100) / 100;
+  return String(r);
+}
+function roundHalfUp(x){ return Math.floor(x + 0.5 + 1e-9); }
+function getYear(){
+  var el = document.querySelector('input[name="year"]:checked');
+  return el ? el.value : '2027';
+}
+function minWageOf(y){ return (y === '2026') ? 10320 : 10700; }
+function toNum(s){
+  var t = String(s).replace(/,/g, '').trim();
+  if (t === '') return NaN;
+  var v = parseFloat(t);
+  return isFinite(v) ? v : NaN;
+}
+
+function onYearChange(){
+  var y = getYear();
+  var mw = minWageOf(y);
+  var wEl = document.getElementById('in-wage');
+  var cur = cleanDigits(wEl.value);
+  if (cur === '' || cur === state.autoWage){
+    wEl.value = fmtN(mw);
+  }
+  state.autoWage = String(mw);
+  state.autoYear = y;
+  calc();
+}
+
+function onWageInput(){
+  var wEl = document.getElementById('in-wage');
+  var d = cleanDigits(wEl.value);
+  wEl.value = d ? Number(d).toLocaleString('en-US') : '';
+  calc();
+}
+
+function applyDaily(){
+  var d = toNum(cleanDec(document.getElementById('in-daily').value));
+  var n = toNum(cleanDec(document.getElementById('in-days').value));
+  if (isFinite(d) && d > 0 && isFinite(n) && n > 0){
+    var total = Math.round(d * n * 100) / 100;
+    document.getElementById('in-hours').value = String(total);
+    calc();
+  }
+}
+
+function calc(){
+  var year = getYear();
+  var mw = minWageOf(year);
+  var wEl = document.getElementById('in-wage');
+  var wageStr = cleanDigits(wEl.value);
+  var wage = wageStr === '' ? NaN : parseInt(wageStr, 10);
+  var hStr = cleanDec(document.getElementById('in-hours').value).trim();
+  var h = hStr === '' ? NaN : parseFloat(hStr);
+  var avgStr = cleanDec(document.getElementById('in-avg').value).trim();
+  var avg4 = avgStr === '' ? NaN : parseFloat(avgStr);
+  var attEl = document.querySelector('input[name="attend"]:checked');
+  var absent = attEl ? attEl.value === 'absent' : false;
+  var prob = document.getElementById('c-probation').checked;
+
+  var outPay = document.getElementById('out-pay');
+  var subKo = document.getElementById('out-sub-ko');
+  var subEn = document.getElementById('out-sub-en');
+  var vk = document.getElementById('verdict-ko');
+  var ve = document.getElementById('verdict-en');
+  var stepsKo = document.getElementById('steps-ko');
+  var stepsEn = document.getElementById('steps-en');
+  var noteKo = document.getElementById('note-ko');
+  var noteEn = document.getElementById('note-en');
+  var whk = document.getElementById('wage-hint-ko');
+  var whe = document.getElementById('wage-hint-en');
+
+  var minRef = prob ? Math.round(mw * 0.9) : mw;
+  whk.textContent = year + '년 최저임금 ' + fmtN(mw) + '원' + (prob ? ' · 수습 감액 시급 ' + fmtN(minRef) + '원' : ' · 수습 감액 시 ' + fmtN(Math.round(mw * 0.9)) + '원');
+  whe.textContent = year + ' minimum wage ₩' + fmtN(mw) + (prob ? ' · probation rate ₩' + fmtN(minRef) : ' · probation rate ₩' + fmtN(Math.round(mw * 0.9)));
+
+  stepsKo.innerHTML = '';
+  stepsEn.innerHTML = '';
+  noteKo.style.display = 'none'; noteEn.style.display = 'none';
+  noteKo.innerHTML = ''; noteEn.innerHTML = '';
+
+  function showError(ko, en){
+    outPay.textContent = '–';
+    subKo.textContent = ko;
+    subEn.textContent = en;
+    vk.className = 'verdict no i18n-ko'; vk.innerHTML = '⛔ ' + ko;
+    ve.className = 'verdict no i18n-en'; ve.innerHTML = '⛔ ' + en;
+  }
+
+  /* --- validation --- */
+  if (!isFinite(wage) || wage < 1){
+    showError('시급을 1원 이상의 숫자로 입력하세요.', 'Enter an hourly wage of 1 KRW or more.');
+    return;
+  }
+  if (!isFinite(h) || h <= 0 || h > 168){
+    showError('1주 소정근로시간을 1~168시간 사이로 입력하세요.', 'Enter weekly scheduled hours between 1 and 168.');
+    return;
+  }
+  if (avgStr !== '' && (!isFinite(avg4) || avg4 < 0 || avg4 > 168)){
+    showError('4주 평균 1주 소정근로시간을 0~168시간 사이로 입력하세요.', 'Enter the 4-week average between 0 and 168 hours.');
+    return;
+  }
+
+  var avg = isFinite(avg4) ? avg4 : h;
+  var payable = true;
+  var reason = '';
+  if (absent){ payable = false; reason = 'absent'; }
+  else if (avg < 15){ payable = false; reason = 'under15'; }
+
+  var wh = 0, pay = 0, monthly = 0, monthlyHours = 0, monthlySalary = 0;
+  if (payable){
+    wh = (h >= 40) ? 8 : (h / 40 * 8);
+    pay = roundHalfUp(wh * wage);
+    monthly = roundHalfUp(pay * 365 / 7 / 12);
+    monthlyHours = Math.round((Math.min(h, 40) + wh) * 365 / 7 / 12);
+    monthlySalary = monthlyHours * wage;
+  }
+  var belowMin = wage < minRef;
+
+  outPay.textContent = fmtN(pay);
+
+  var notesKo = [], notesEn = [];
+
+  if (!payable){
+    if (reason === 'absent'){
+      vk.className = 'verdict gray i18n-ko';
+      vk.innerHTML = '⛔ 미지급 — 소정근로일 개근하지 않음(시행령 제30조 제1항)';
+      ve.className = 'verdict gray i18n-en';
+      ve.innerHTML = '⛔ Not payable — did not attend all scheduled days (Enforcement Decree Art. 30(1))';
+      subKo.textContent = '주휴시간 0시간 · 시급 ' + fmtN(wage) + '원 · 주휴수당 0원';
+      subEn.textContent = '0 holiday hours · wage ₩' + fmtN(wage) + ' · ₩0 weekly holiday pay';
+      notesKo.push('1주 동안의 소정근로일을 개근하지 않으면 그 주의 주휴수당은 발생하지 않습니다. 다만 지각·조퇴·휴가·휴업은 결근으로 보지 않습니다(고용노동부 해석).');
+      notesEn.push('Weekly holiday pay requires attending all scheduled days that week. Being late, leaving early, leave or a shutdown is not treated as an absence (Ministry of Employment and Labor guidance).');
+    } else {
+      vk.className = 'verdict gray i18n-ko';
+      vk.innerHTML = '⛔ 미지급 — 4주 평균 1주 소정근로시간 15시간 미만(제18조 제3항)';
+      ve.className = 'verdict gray i18n-en';
+      ve.innerHTML = '⛔ Not payable — 4-week average under 15 hours per week (Act Art. 18(3))';
+      subKo.textContent = '4주 평균 ' + fmtWh(avg) + '시간 < 15시간 · 주휴시간 0시간 · 주휴수당 0원';
+      subEn.textContent = '4-week average ' + fmtWh(avg) + ' h < 15 h · 0 holiday hours · ₩0 weekly holiday pay';
+      notesKo.push('4주 평균 1주 소정근로시간이 15시간 미만이면 근로기준법 제55조(주휴일)가 적용되지 않아 주휴수당이 발생하지 않습니다.');
+      notesEn.push('If your 4-week average is under 15 scheduled hours per week, the weekly paid holiday rule (Labor Standards Act Art. 55) does not apply.');
+    }
+  } else {
+    var verdictKo = '✅ 지급 대상<small>1주 소정근로일 개근 · 4주 평균 1주 소정근로시간 15시간 이상</small>';
+    var verdictEn = '✅ Eligible for weekly holiday pay<small>Attended all scheduled days · 4-week average 15 hours or more</small>';
+    if (belowMin){
+      vk.className = 'verdict warn i18n-ko';
+      vk.innerHTML = '⚠️ 최저임금(' + fmtN(mw) + '원) 미달<small>' + (prob ? '수습 감액 시급 ' + fmtN(minRef) + '원보다 낮습니다' : '입력한 시급이 ' + year + '년 최저임금 ' + fmtN(mw) + '원보다 낮습니다') + '</small>';
+      ve.className = 'verdict warn i18n-en';
+      ve.innerHTML = '⚠️ Below the minimum wage (₩' + fmtN(mw) + ')<small>The hourly rate entered is below the ' + year + ' minimum wage of ₩' + fmtN(mw) + '.</small>';
+      notesKo.push('입력한 시급이 ' + year + '년 최저임금 ' + fmtN(mw) + '원보다 낮습니다. 근로계약의 시급이 최저임금 미달이면 최저임금법 위반에 해당할 수 있으니 확인이 필요합니다.');
+      notesEn.push('The hourly rate entered is below the ' + year + ' minimum wage of ' + fmtN(mw) + ' KRW.');
+    } else {
+      vk.className = 'verdict ok i18n-ko'; vk.innerHTML = verdictKo;
+      ve.className = 'verdict ok i18n-en'; ve.innerHTML = verdictEn;
+    }
+
+    var capNoteKo = '1주 소정근로일을 개근했고 4주 평균 1주 소정근로시간이 15시간 이상이어서 주휴수당이 발생합니다. 주휴시간은 (1주 소정근로시간 ÷ 40) × 8시간으로 계산했습니다.';
+    var capNoteEn = 'You worked all scheduled days and your 4-week average is 15 hours or more per week, so weekly holiday pay applies. Holiday hours = (weekly scheduled hours ÷ 40) × 8.';
+    if (h > 40){
+      capNoteKo = '주 40시간을 넘는 약정 시간은 주휴수당 계산에 반영되지 않아 주휴시간은 8시간이 상한입니다. 주 40시간 초과분은 주휴수당에 반영되지 않음.';
+      capNoteEn = 'Scheduled hours above 40 per week do not increase weekly holiday pay; holiday hours are capped at 8. Hours over 40 per week are not counted.';
+    }
+    notesKo.push(capNoteKo);
+    notesEn.push(capNoteEn);
+
+    var extraKo = (h > 40) ? ' · 주 40시간 초과분은 주휴수당에 반영되지 않음' : '';
+    var extraEn = (h > 40) ? ' · hours over 40/week are not counted' : '';
+    if (isFinite(avg4) && avgStr !== ''){
+      extraKo += ' · 4주 평균 ' + fmtWh(avg) + '시간 기준';
+      extraEn += ' · 4-week average ' + fmtWh(avg) + ' h';
+    }
+    subKo.textContent = '주휴시간 ' + fmtWh(wh) + '시간 × 시급 ' + fmtN(wage) + '원 · 월 평균 약 ' + fmtN(monthly) + '원(4.345주 기준)' + extraKo;
+    subEn.textContent = 'Holiday hours ' + fmtWh(wh) + ' h × wage ₩' + fmtN(wage) + ' · about ₩' + fmtN(monthly) + '/month average (4.345 weeks)' + extraEn;
+
+    var s1ko, s1en;
+    if (h >= 40){
+      s1ko = '주휴시간: 1주 소정근로시간 ' + fmtWh(h) + '시간 ≥ 40시간 → 상한 8시간';
+      s1en = 'Holiday hours: weekly hours ' + fmtWh(h) + ' ≥ 40 → capped at 8 h';
+    } else {
+      s1ko = '주휴시간: (' + fmtWh(h) + '시간 ÷ 40) × 8 = ' + fmtWh(wh) + '시간';
+      s1en = 'Holiday hours: (' + fmtWh(h) + ' ÷ 40) × 8 = ' + fmtWh(wh) + ' h';
+    }
+    var s2ko = '주휴수당: ' + fmtWh(wh) + '시간 × 시급 ' + fmtN(wage) + '원 = ' + fmtN(pay) + '원';
+    var s2en = 'Holiday pay: ' + fmtWh(wh) + ' h × wage ₩' + fmtN(wage) + ' = ₩' + fmtN(pay);
+    var s3ko = '월 평균: ' + fmtN(pay) + '원 × 365 ÷ 7 ÷ 12 = ' + fmtN(monthly) + '원 · 월 환산 급여 참고 ' + fmtN(monthlySalary) + '원';
+    var s3en = 'Monthly average: ₩' + fmtN(pay) + ' × 365 ÷ 7 ÷ 12 = ₩' + fmtN(monthly) + ' · monthly equivalent for reference ₩' + fmtN(monthlySalary);
+
+    stepsKo.innerHTML = '<li><span class="n">1</span><span>' + s1ko + '</span></li><li><span class="n">2</span><span>' + s2ko + '</span></li><li><span class="n">3</span><span>' + s3ko + '</span></li>';
+    stepsEn.innerHTML = '<li><span class="n">1</span><span>' + s1en + '</span></li><li><span class="n">2</span><span>' + s2en + '</span></li><li><span class="n">3</span><span>' + s3en + '</span></li>';
+  }
+
+  if (prob){
+    notesKo.push('수습(1년 이상 계약, 수습 시작 후 3개월 이내)은 최저임금을 10% 감액할 수 있다는 뜻이며, 주휴수당 발생 여부는 달라지지 않습니다. 단순노무 고시 직종은 감액 대상이 아닙니다. 최저임금 90% 적용 시 시급 ' + fmtN(minRef) + '원.');
+    notesEn.push('A probation period (contract of 1 year or more, first 3 months) may lower the minimum wage by 10%; it does not change whether weekly holiday pay applies. Designated simple-labour occupations are excluded. 90% rate: ' + fmtN(minRef) + ' KRW.');
+  }
+
+  if (notesKo.length){
+    noteKo.style.display = ''; noteEn.style.display = '';
+    noteKo.innerHTML = notesKo.join('<br><br>');
+    noteEn.innerHTML = notesEn.join('<br><br>');
+  }
+}
+
+(function init(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('normiv_wh_lang'); } catch(e){}
+  setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
+})();
+</script>
+</body>
+</html>

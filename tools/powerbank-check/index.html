@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>보조배터리 Wh·기내반입 판별기 (2027.1.1 IATA 기준) | Normiv 노르미브</title>
-<meta name="description" content="보조배터리의 mAh와 전압(V)으로 Wh를 계산하고, 2027년 1월 1일 탑승분부터 적용되는 IATA DGR 68판 기준(100Wh 이하 기내 휴대 최대 2개 · 초과 시 휴대·위탁 모두 불가)으로 기내 반입 가능 여부를 바로 확인하세요. Normiv 무료 웹 도구.">
+<title>보조배터리 Wh·기내반입 판별기 — 한국·미국·일본·EU 국가별 규정 | Normiv 노르미브</title>
+<meta name="description" content="보조배터리의 mAh와 전압(V)으로 Wh를 계산하고, 국가/지역별(한국 국토교통부·미국 TSA/FAA·일본 MLIT·EU EASA) 공식 기관 기준으로 기내 반입 가능 여부를 바로 확인하세요. 한국은 2027년 1월 1일부터 IATA DGR 68판(100Wh 이하 기내 휴대 최대 2개). Normiv 무료 웹 도구.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Normiv">
 <meta name="theme-color" content="#00645E">
@@ -15,13 +15,13 @@
 <link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Normiv · 노르미브">
-<meta property="og:title" content="보조배터리 Wh·기내반입 판별기 — 2027년 1월 1일 IATA 기준">
-<meta property="og:description" content="mAh × 전압 ÷ 1000 = Wh. 100Wh 이하만 기내 휴대(최대 2개), 초과하면 휴대·위탁 모두 불가. 무료 계산기.">
+<meta property="og:title" content="보조배터리 Wh·기내반입 판별기 — 한국·미국·일본·EU 국가별 규정">
+<meta property="og:description" content="mAh × 전압 ÷ 1000 = Wh. 국가를 고르면 그 나라 공식 기관 기준으로 기내 반입 가능 여부를 바로 확인. 무료 계산기.">
 <meta property="og:url" content="https://normiv.pages.dev/tools/powerbank-check/">
 <meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="보조배터리 Wh·기내반입 판별기 | Normiv">
-<meta name="twitter:description" content="mAh와 전압으로 Wh를 계산해 2027.1.1 IATA 새 기준으로 기내 반입 가능 여부를 확인하세요.">
+<meta name="twitter:description" content="mAh와 전압으로 Wh를 계산해 한국·미국·일본·EU 국가별 규정으로 기내 반입 가능 여부를 확인하세요.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
 <link rel="apple-touch-icon" href="../../normiv_avatar_2_ivory_512.png">
@@ -30,7 +30,7 @@
   --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
   --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
   --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
-  --ok:#0B6E4F; --ok-tint:#E3F1EA;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA; --warn:#7A5B12; --warn-tint:#FBF3DF;
   --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
   --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
   --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
@@ -60,7 +60,7 @@ a{color:var(--teal)}
 .eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
 .hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
 .hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
-.lead{margin:0;max-width:720px;color:var(--muted);font-size:1.02rem}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:1.02rem}
 /* calculator */
 .calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .calc-body{padding:26px 26px 22px}
@@ -73,9 +73,12 @@ a{color:var(--teal)}
 .field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
 .field small{color:var(--muted);font-size:.78rem}
 .mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
-.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip{position:relative;display:inline-flex;align-items:center;font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .chip:hover{border-color:var(--teal);color:var(--teal-dark)}
 .chip.is-active{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.q-title{font-family:var(--serif);font-size:1.05rem;margin:16px 0 6px}
 .result{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid var(--line);background:var(--ivory);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
 .result-wh{font-family:var(--serif);font-size:2.1rem;font-weight:700;line-height:1.1}
 .result-wh span{font-size:.42em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:.04em}
@@ -83,6 +86,7 @@ a{color:var(--teal)}
 .verdict{grid-column:1/-1;font-weight:700;font-size:1.02rem;border-radius:10px;padding:10px 14px}
 .verdict.ok{background:var(--ok-tint);color:var(--ok)}
 .verdict.no{background:var(--danger-tint);color:var(--danger)}
+.verdict.warn{background:var(--warn-tint);color:var(--warn)}
 .verdict.empty{background:var(--teal-tint);color:var(--teal-deep)}
 .verdict small{display:block;font-weight:500;font-size:.82rem;margin-top:3px;color:inherit;opacity:.9}
 .formula{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
@@ -90,6 +94,10 @@ a{color:var(--teal)}
 .section{padding:34px 0 6px}
 .section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
 .section .sub{color:var(--muted);margin:0 0 18px}
+.cty-block{display:none}
+.cty-block.is-shown{display:block}
+.cty-block h3{font-family:var(--serif);font-size:1.2rem;margin:6px 0 4px}
+.cty-block .src-line{color:var(--muted);font-size:.84rem;margin:0 0 14px}
 .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .rules li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
 .rules .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
@@ -97,7 +105,8 @@ a{color:var(--teal)}
 .rules span{display:block;color:var(--muted);font-size:.86rem}
 .note{margin:16px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.88rem;color:var(--teal-deep)}
 .sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
-.sources li{padding:3px 0}
+.sources li{padding:3px 0;word-break:break-all}
+.sources a{color:var(--teal)}
 /* cta */
 .cta{margin:40px 0 10px;background:var(--teal-deep);color:#fff;border-radius:var(--radius);padding:30px 26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
 .cta h2{font-family:var(--serif);font-size:1.55rem;margin:0 0 6px;color:#fff}
@@ -137,7 +146,7 @@ html[lang="en"] .i18n-ko{display:none}
     {
       "@type":"WebApplication",
       "@id":"https://normiv.pages.dev/tools/powerbank-check/#app",
-      "name":"Power Bank Wh & Cabin Rules Checker (2027 IATA DGR)",
+      "name":"Power Bank Wh & Cabin Rules Checker (Korea · US · Japan · EU)",
       "alternateName":"보조배터리 Wh·기내반입 판별기",
       "url":"https://normiv.pages.dev/tools/powerbank-check/",
       "applicationCategory":"TravelApplication",
@@ -146,14 +155,17 @@ html[lang="en"] .i18n-ko{display:none}
       "isAccessibleForFree":true,
       "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
       "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
-      "description":"Calculate watt-hours (Wh) from mAh and voltage and check cabin carry-on eligibility under IATA DGR 68th edition rules effective 1 January 2027."
+      "description":"Calculate watt-hours (Wh) from mAh and voltage and check cabin carry-on eligibility under the official rules of Korea (MOLIT / IATA DGR 68th edition from 1 Jan 2027), the United States (TSA / FAA), Japan (MLIT) and the EU (EASA)."
     },
     {
       "@type":"FAQPage",
       "@id":"https://normiv.pages.dev/tools/powerbank-check/#faq",
       "mainEntity":[
         {"@type":"Question","name":"How do I calculate Wh from mAh?","acceptedAnswer":{"@type":"Answer","text":"Wh = mAh × voltage (V) ÷ 1000. For example, 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh."}},
-        {"@type":"Question","name":"What changes on 1 January 2027?","acceptedAnswer":{"@type":"Answer","text":"From flights on or after 1 January 2027, IATA DGR 68th edition rules apply: power banks of 100 Wh or less may be carried in the cabin only, up to two per passenger; power banks over 100 Wh cannot be carried in the cabin or in checked baggage. Terminals must be insulated, in-flight charging/use is prohibited, and power banks must not be stored in overhead bins."}}
+        {"@type":"Question","name":"What changes in Korea on 1 January 2027?","acceptedAnswer":{"@type":"Answer","text":"From flights on or after 1 January 2027, IATA DGR 68th edition rules apply: power banks of 100 Wh or less may be carried in the cabin only, up to two per passenger; power banks over 100 Wh cannot be carried in the cabin or in checked baggage. Terminals must be insulated, in-flight charging and use is prohibited, and power banks must not be stored in overhead bins."}},
+        {"@type":"Question","name":"What are the rules in the United States (TSA / FAA)?","acceptedAnswer":{"@type":"Answer","text":"Power banks are spare lithium batteries and must go in carry-on baggage only. With 100 Wh or less they are allowed in carry-on (FAA: no count limit for personal use); 101–160 Wh requires air carrier approval and is limited to two spare batteries per person; over 160 Wh is forbidden. Many airlines impose stricter limits, so check with your airline."}},
+        {"@type":"Question","name":"What are the rules in Japan (MLIT)?","acceptedAnswer":{"@type":"Answer","text":"Since 24 April 2026, passengers may carry up to two mobile batteries (power banks) of 160 Wh or less in the cabin, with charging and use in the cabin prohibited and no overhead-bin storage. From 1 January 2027 some airlines limit power banks to 100 Wh or less, so check with your airline."}},
+        {"@type":"Question","name":"What are the rules in the EU (EASA)?","acceptedAnswer":{"@type":"Answer","text":"Power banks are spare batteries: carry-on only, individually protected against short circuit, and a maximum of two per person in total. Up to 100 Wh needs no approval; 100–160 Wh requires operator approval; over 160 Wh is forbidden. Do not recharge or use power banks onboard."}}
       ]
     }
   ]
@@ -183,22 +195,31 @@ html[lang="en"] .i18n-ko{display:none}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 2027. 1. 1. 탑승분부터 적용</p>
-      <p class="eyebrow i18n-en">NORMIV FREE TOOL · APPLIES TO FLIGHTS FROM 1 JAN 2027</p>
-      <h1 class="i18n-ko">보조배터리 Wh · 기내반입 판별기<span class="en">POWER BANK WH &amp; CABIN RULES CHECKER</span></h1>
-      <h1 class="i18n-en">Power Bank Wh &amp; Cabin Rules Checker<span class="en">보조배터리 Wh · 기내반입 판별기</span></h1>
-      <p class="lead i18n-ko">보조배터리에 적힌 <strong>mAh(용량)</strong>와 <strong>V(전압)</strong>로 <strong>Wh(와트시)</strong>를 계산하고, 2027년 1월 1일 탑승분부터 국내 전 항공사에 적용되는 <strong>IATA DGR 68판</strong> 기준으로 기내 반입 가능 여부를 바로 확인하세요.</p>
-      <p class="lead i18n-en">Enter the <strong>mAh</strong> and <strong>voltage (V)</strong> printed on your power bank to convert them to <strong>watt-hours (Wh)</strong>, and see instantly whether it can go in the cabin under the <strong>IATA DGR 68th edition</strong> rules that apply to flights departing from 1 January 2027.</p>
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 한국 국토교통부 · 미국 TSA/FAA · 일본 MLIT · EU EASA 공식 자료 · 2026-12-25 확인</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · KOREA MOLIT · US TSA/FAA · JAPAN MLIT · EU EASA · CHECKED 25 DEC 2026</p>
+      <h1 class="i18n-ko">보조배터리 Wh · 기내반입 판별기<span class="en">POWER BANK WH &amp; CABIN RULES CHECKER · KR / US / JP / EU</span></h1>
+      <h1 class="i18n-en">Power Bank Wh &amp; Cabin Rules Checker<span class="en">보조배터리 Wh · 기내반입 판별기 · KR / US / JP / EU</span></h1>
+      <p class="lead i18n-ko">보조배터리에 적힌 <strong>mAh(용량)</strong>와 <strong>V(전압)</strong>로 <strong>Wh(와트시)</strong>를 계산하고, <strong>국가/지역별 공식 기관 규정</strong>(한국 국토교통부·미국 TSA/FAA·일본 MLIT·EU EASA)으로 기내 반입 가능 여부를 바로 확인하세요. 규정은 나라마다 다르므로 탑승할 항공사의 출발국 기준을 선택하세요.</p>
+      <p class="lead i18n-en">Enter the <strong>mAh</strong> and <strong>voltage (V)</strong> printed on your power bank to convert them to <strong>watt-hours (Wh)</strong>, then pick a <strong>country/region</strong> (Korea MOLIT · US TSA/FAA · Japan MLIT · EU EASA) to see the official rule for cabin carry-on. Rules differ by country, so choose the departure country of your airline.</p>
     </div>
   </section>
 
   <section class="wrap" aria-label="Wh calculator">
     <div class="calc" id="calc">
       <div class="calc-body">
-        <h2 class="i18n-ko">Wh 계산기</h2>
-        <h2 class="i18n-en">Wh calculator</h2>
+        <h2 class="i18n-ko">Wh 계산기 · 국가별 판정</h2>
+        <h2 class="i18n-en">Wh calculator · country rules</h2>
         <p class="hint i18n-ko">보조배터리 본체에 적힌 숫자를 그대로 입력하세요. 보통 <strong>3.7V</strong>가 가장 흔합니다.</p>
         <p class="hint i18n-en">Type the numbers printed on the power bank. <strong>3.7 V</strong> is the most common cell voltage.</p>
+
+        <h3 class="q-title i18n-ko">국가/지역 선택</h3>
+        <h3 class="q-title i18n-en">Country / region</h3>
+        <div class="mode-row" role="radiogroup" aria-label="Country / region">
+          <label class="chip"><input type="radio" name="country" value="kr" checked onchange="setCountry('kr')"><span class="i18n-ko">🇰🇷 한국 (국토교통부)</span><span class="i18n-en">🇰🇷 Korea (MOLIT)</span></label>
+          <label class="chip"><input type="radio" name="country" value="us" onchange="setCountry('us')"><span class="i18n-ko">🇺🇸 미국 (TSA·FAA)</span><span class="i18n-en">🇺🇸 US (TSA·FAA)</span></label>
+          <label class="chip"><input type="radio" name="country" value="jp" onchange="setCountry('jp')"><span class="i18n-ko">🇯🇵 일본 (MLIT)</span><span class="i18n-en">🇯🇵 Japan (MLIT)</span></label>
+          <label class="chip"><input type="radio" name="country" value="eu" onchange="setCountry('eu')"><span class="i18n-ko">🇪🇺 EU (EASA)</span><span class="i18n-en">🇪🇺 EU (EASA)</span></label>
+        </div>
 
         <div class="mode-row">
           <button type="button" class="chip is-active" id="mode-mah" onclick="setMode('mah')">
@@ -256,43 +277,123 @@ html[lang="en"] .i18n-ko{display:none}
           <div class="verdict empty i18n-en" id="verdict-en">Waiting for input</div>
         </div>
 
-        <p class="formula i18n-ko">계산식: <strong>Wh = mAh × 전압(V) ÷ 1000</strong> · 예: 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100Wh ≈ 27,000 mAh(3.7V 기준)</p>
-        <p class="formula i18n-en">Formula: <strong>Wh = mAh × voltage (V) ÷ 1000</strong> · e.g. 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100 Wh ≈ 27,000 mAh at 3.7 V</p>
+        <p class="formula i18n-ko">계산식: <strong>Wh = mAh × 전압(V) ÷ 1000</strong> · 예: 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100Wh ≈ 27,000 mAh(3.7V 기준) · 160Wh ≈ 43,000 mAh(3.7V 기준)</p>
+        <p class="formula i18n-en">Formula: <strong>Wh = mAh × voltage (V) ÷ 1000</strong> · e.g. 20,000 mAh × 3.7 V ÷ 1000 = 74 Wh · 100 Wh ≈ 27,000 mAh at 3.7 V · 160 Wh ≈ 43,000 mAh at 3.7 V</p>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="rules">
     <div class="wrap">
-      <h2 class="i18n-ko">2027년 1월 1일부터 — 꼭 지킬 5가지</h2>
-      <h2 class="i18n-en">From 1 January 2027 — 5 rules to follow</h2>
-      <p class="sub i18n-ko">IATA DGR 68판(2027.1.1 시행) 기준, 국내 전 항공사 적용. 진에어·제주항공·항공보안365·인천공항 공지 교차 확인.</p>
-      <p class="sub i18n-en">Based on IATA DGR 68th edition (effective 1 Jan 2027), applied across Korean airlines; cross-checked with Jin Air, Jeju Air, Aviation Security 365 and Incheon Airport notices.</p>
+      <h2 class="i18n-ko">국가별 보조배터리 기내 반입 규정</h2>
+      <h2 class="i18n-en">Power bank cabin rules by country</h2>
+      <p class="sub i18n-ko">공식 기관 원문 기준 (2026-12-25 확인). 나라·항공사마다 더 엄격할 수 있으므로 최종 기준은 탑승 항공사·공항 안내를 확인하세요.</p>
+      <p class="sub i18n-en">Based on official agency sources (checked 25 Dec 2026). Countries and airlines may be stricter — confirm with your airline and airport.</p>
 
-      <ul class="rules">
-        <li><span class="num">1</span>
-          <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">보조배터리는 위탁 수하물에 넣을 수 없습니다.</span>
-          <strong class="i18n-en">Cabin only</strong><span class="i18n-en">Power banks are not allowed in checked baggage.</span></li>
-        <li><span class="num">2</span>
-          <strong class="i18n-ko">100Wh 이하 · 1인 최대 2개</strong><span class="i18n-ko">100Wh를 넘으면 기내 휴대와 위탁 모두 불가입니다.</span>
-          <strong class="i18n-en">100 Wh or less · up to 2 per person</strong><span class="i18n-en">Over 100 Wh: allowed neither in the cabin nor in checked baggage.</span></li>
-        <li><span class="num">3</span>
-          <strong class="i18n-ko">단자 절연</strong><span class="i18n-ko">테이프를 붙이거나 비닐봉투에 넣어 단자를 가리세요.</span>
-          <strong class="i18n-en">Insulate the terminals</strong><span class="i18n-en">Cover the ports with tape or put the power bank in a plastic bag.</span></li>
-        <li><span class="num">4</span>
-          <strong class="i18n-ko">기내에서 충전·사용 금지</strong><span class="i18n-ko">비행 중 보조배터리로 충전하거나 사용할 수 없습니다.</span>
-          <strong class="i18n-en">No in-flight charging or use</strong><span class="i18n-en">Do not charge devices or use the power bank during the flight.</span></li>
-        <li><span class="num">5</span>
-          <strong class="i18n-ko">선반 보관 금지</strong><span class="i18n-ko">머리 위 선반 대신 좌석 앞 등 몸에 가까운 곳에 보관하세요.</span>
-          <strong class="i18n-en">No overhead bins</strong><span class="i18n-en">Keep it near you (e.g. seat pocket), not in the overhead bin.</span></li>
-      </ul>
+      <div class="cty-block is-shown" data-cty="kr">
+        <h3 class="i18n-ko">🇰🇷 한국 — 국토교통부 · 국내 전 항공사</h3>
+        <h3 class="i18n-en">🇰🇷 Korea — Ministry of Land, Infrastructure and Transport (MOLIT)</h3>
+        <p class="src-line i18n-ko">2027년 1월 1일 탑승분부터 IATA DGR 68판 적용 · 국토교통부 2026-04-20 시행(ICAO 기준) · 진에어·제주항공·항공보안365·인천공항 공지 교차 확인</p>
+        <p class="src-line i18n-en">IATA DGR 68th edition for flights from 1 Jan 2027 · MOLIT rules in effect 20 Apr 2026 (ICAO standard) · cross-checked with Jin Air, Jeju Air, Aviation Security 365 and Incheon Airport notices</p>
+        <ul class="rules">
+          <li><span class="num">1</span>
+            <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">보조배터리는 위탁 수하물에 넣을 수 없습니다.</span>
+            <strong class="i18n-en">Cabin only</strong><span class="i18n-en">Power banks are not allowed in checked baggage.</span></li>
+          <li><span class="num">2</span>
+            <strong class="i18n-ko">100Wh 이하 · 1인 최대 2개</strong><span class="i18n-ko">2027년 1월 1일 탑승분부터 100Wh를 넘으면 기내 휴대와 위탁 모두 불가입니다. (2026년 12월 31일 이전 탑승분은 160Wh 이하 2개까지)</span>
+            <strong class="i18n-en">100 Wh or less · up to 2 per person</strong><span class="i18n-en">For flights from 1 Jan 2027, power banks over 100 Wh are allowed neither in the cabin nor in checked baggage. (Before that date: up to 2 units of 160 Wh or less.)</span></li>
+          <li><span class="num">3</span>
+            <strong class="i18n-ko">단자 절연</strong><span class="i18n-ko">테이프를 붙이거나 보호 파우치·케이스에 넣어 단자를 가리세요.</span>
+            <strong class="i18n-en">Insulate the terminals</strong><span class="i18n-en">Cover the ports with tape or keep the power bank in a pouch or case.</span></li>
+          <li><span class="num">4</span>
+            <strong class="i18n-ko">기내에서 충전·사용 금지</strong><span class="i18n-ko">비행 중 보조배터리로 충전하거나 사용할 수 없습니다.</span>
+            <strong class="i18n-en">No in-flight charging or use</strong><span class="i18n-en">Do not charge devices or use the power bank during the flight.</span></li>
+          <li><span class="num">5</span>
+            <strong class="i18n-ko">선반 보관 금지</strong><span class="i18n-ko">머리 위 선반 대신 좌석 앞 등 몸에 가까운 곳에 보관하세요.</span>
+            <strong class="i18n-en">No overhead bins</strong><span class="i18n-en">Keep it near you (e.g. seat pocket), not in the overhead bin.</span></li>
+        </ul>
+      </div>
 
-      <p class="note i18n-ko">※ 이 계산기는 참고용입니다. 제조사가 표기한 Wh가 있으면 그 값을 우선하고, 최종 기준은 항공사·공항 안내를 확인하세요. 2027. 1. 1. 이전 탑승분은 종전 규정이 적용될 수 있습니다.</p>
-      <p class="note i18n-en">Note: this calculator is for reference only. If the manufacturer prints Wh, use that value first, and confirm the final rule with your airline or airport. Flights before 1 January 2027 may follow the previous rules.</p>
+      <div class="cty-block" data-cty="us">
+        <h3 class="i18n-ko">🇺🇸 미국 — FAA · TSA</h3>
+        <h3 class="i18n-en">🇺🇸 United States — FAA · TSA</h3>
+        <p class="src-line i18n-ko">FAA 「Airline Passengers and Batteries」(2026-10-02 갱신) · TSA 「Power Banks」(2025-05-14) · 49 CFR 175.10</p>
+        <p class="src-line i18n-en">FAA “Airline Passengers and Batteries” (updated 2 Oct 2026) · TSA “Power Banks” (14 May 2025) · 49 CFR 175.10</p>
+        <ul class="rules">
+          <li><span class="num">1</span>
+            <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">보조배터리·예비 배터리는 위탁 수하물 금지입니다.</span>
+            <strong class="i18n-en">Carry-on only</strong><span class="i18n-en">Power banks and spare batteries are not allowed in checked baggage.</span></li>
+          <li><span class="num">2</span>
+            <strong class="i18n-ko">100Wh 이하 허용</strong><span class="i18n-ko">개인용은 개수 제한이 없습니다(FAA FAQ). 단, 판매·배포 목적은 금지.</span>
+            <strong class="i18n-en">100 Wh or less allowed</strong><span class="i18n-en">No count limit for personal use (FAA FAQ). Carrying for sale or distribution is prohibited.</span></li>
+          <li><span class="num">3</span>
+            <strong class="i18n-ko">101~160Wh · 항공사 승인 시 2개</strong><span class="i18n-ko">항공사 승인이 있어야 하고, 1인당 예비 배터리(보조배터리 포함) 2개까지입니다.</span>
+            <strong class="i18n-en">101–160 Wh · 2 with airline approval</strong><span class="i18n-en">Requires air carrier approval; limited to two spare batteries (including power banks) per person.</span></li>
+          <li><span class="num">4</span>
+            <strong class="i18n-ko">160Wh 초과 금지</strong><span class="i18n-ko">기내·위탁 모두 반입할 수 없습니다.</span>
+            <strong class="i18n-en">Over 160 Wh forbidden</strong><span class="i18n-en">Not allowed in the cabin or in checked baggage.</span></li>
+          <li><span class="num">5</span>
+            <strong class="i18n-ko">단락·손상 방지 · 항공사별 추가 확인 필요</strong><span class="i18n-ko">단자 보호가 필요하고, 미국 항공사는 Wh·개수 기준을 더 엄격하게 둘 수 있습니다.</span>
+            <strong class="i18n-en">Protect from short circuit · check your airline</strong><span class="i18n-en">Terminals must be protected; many US and international airlines set stricter Wh or quantity limits.</span></li>
+        </ul>
+      </div>
+
+      <div class="cty-block" data-cty="jp">
+        <h3 class="i18n-ko">🇯🇵 일본 — 국토교통성(MLIT)</h3>
+        <h3 class="i18n-en">🇯🇵 Japan — Ministry of Land, Infrastructure, Transport and Tourism (MLIT)</h3>
+        <p class="src-line i18n-ko">MLIT 「モバイルバッテリーの機内持込みの新たなルールについて」(2026-04-14 발표 · 2026-04-24 시행) · MLIT 「機内への持込み、お預け手荷物に制限がある品目について」 · 정부홍보 2026-12-18</p>
+        <p class="src-line i18n-en">MLIT “New rules for carrying mobile batteries in the cabin” (announced 14 Apr 2026 · in effect 24 Apr 2026) · MLIT restricted-items page · Government Online (18 Dec 2026)</p>
+        <ul class="rules">
+          <li><span class="num">1</span>
+            <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">위탁(수하물)에 넣을 수 없습니다.</span>
+            <strong class="i18n-en">Cabin only</strong><span class="i18n-en">Not allowed in checked baggage.</span></li>
+          <li><span class="num">2</span>
+            <strong class="i18n-ko">모바일 배터리 1인 2개까지 · 160Wh 이하</strong><span class="i18n-ko">2026년 4월 24일부터 100Wh 이하도 2개까지입니다(100Wh 이하+100Wh 초과 각 1개도 2개까지).</span>
+            <strong class="i18n-en">Up to 2 mobile batteries per person · 160 Wh or less</strong><span class="i18n-en">Since 24 Apr 2026, even batteries of 100 Wh or less count toward the limit of two (e.g. one of 100 Wh or less + one of 100–160 Wh).</span></li>
+          <li><span class="num">3</span>
+            <strong class="i18n-ko">160Wh 초과 반입 불가</strong><span class="i18n-ko">160Wh를 넘는 모바일 배터리는 기내에 반입할 수 없습니다.</span>
+            <strong class="i18n-en">Over 160 Wh not allowed</strong><span class="i18n-en">Mobile batteries over 160 Wh cannot be brought into the cabin.</span></li>
+          <li><span class="num">4</span>
+            <strong class="i18n-ko">기내 충전·사용 금지</strong><span class="i18n-ko">기내에서 모바일 배터리를 충전하거나, 모바일 배터리로 다른 전자기기를 충전할 수 없습니다.</span>
+            <strong class="i18n-en">No charging or use in the cabin</strong><span class="i18n-en">Do not recharge the power bank in the cabin or use it to charge other devices.</span></li>
+          <li><span class="num">5</span>
+            <strong class="i18n-ko">단락 방지 · 선반 보관 금지 · 항공사별 추가 확인 필요</strong><span class="i18n-ko">2027년 1월 1일 이후 100Wh 이하로 제한하는 항공사가 있으므로 탑승 전 항공사에 확인하세요.</span>
+            <strong class="i18n-en">Protect from short circuit · no overhead bin · check your airline</strong><span class="i18n-en">From 1 Jan 2027 some airlines limit power banks to 100 Wh or less — confirm before you fly.</span></li>
+        </ul>
+      </div>
+
+      <div class="cty-block" data-cty="eu">
+        <h3 class="i18n-ko">🇪🇺 EU — EASA</h3>
+        <h3 class="i18n-en">🇪🇺 European Union — EASA</h3>
+        <p class="src-line i18n-ko">EASA SIB 2025-03 (2025-05-27) · EASA 「Lithium Batteries in Aviation」(2025-07-01) · EASA Dangerous goods when flying</p>
+        <p class="src-line i18n-en">EASA SIB 2025-03 (27 May 2025) · EASA “Lithium Batteries in Aviation” (1 Jul 2025) · EASA Dangerous goods when flying</p>
+        <ul class="rules">
+          <li><span class="num">1</span>
+            <strong class="i18n-ko">기내 휴대만 가능</strong><span class="i18n-ko">보조배터리는 예비 배터리로 분류되어 위탁 수하물에 넣을 수 없습니다.</span>
+            <strong class="i18n-en">Cabin only</strong><span class="i18n-en">Power banks are spare batteries and must not go in checked baggage.</span></li>
+          <li><span class="num">2</span>
+            <strong class="i18n-ko">100Wh 이하 허용 · 100~160Wh는 운항사 승인 · 160Wh 초과 금지</strong><span class="i18n-ko">100Wh 초과~160Wh 이하는 운항사(항공사) 승인이 있어야 반입할 수 있습니다.</span>
+            <strong class="i18n-en">Up to 100 Wh allowed · 100–160 Wh with operator approval · over 160 Wh forbidden</strong><span class="i18n-en">Batteries above 100 Wh and up to 160 Wh need the operator's approval.</span></li>
+          <li><span class="num">3</span>
+            <strong class="i18n-ko">1인 최대 2개</strong><span class="i18n-ko">예비 배터리(보조배터리 포함)는 1인당 총 2개까지입니다(EASA).</span>
+            <strong class="i18n-en">Maximum two per person</strong><span class="i18n-en">Spare batteries, including power banks, are limited to two per person in total.</span></li>
+          <li><span class="num">4</span>
+            <strong class="i18n-ko">단락 방지 · 기내 충전·사용 자제</strong><span class="i18n-ko">단자를 절연하고, 기내에서 보조배터리를 충전하거나 다른 기기를 충전하지 마세요(EASA 권고).</span>
+            <strong class="i18n-en">Protect from short circuit · do not charge or use on board</strong><span class="i18n-en">Insulate terminals; do not recharge the power bank or use it to charge devices onboard (EASA guidance).</span></li>
+          <li><span class="num">5</span>
+            <strong class="i18n-ko">항공사별 추가 확인 필요</strong><span class="i18n-ko">항공사별로 개수·Wh 기준이 더 엄격할 수 있습니다.</span>
+            <strong class="i18n-en">Check your airline</strong><span class="i18n-en">Airlines may apply stricter quantity or Wh limits.</span></li>
+        </ul>
+      </div>
+
+      <p class="note i18n-ko">※ 이 계산기는 참고용입니다. 제조사가 표기한 Wh가 있으면 그 값을 우선하고, 최종 기준은 항공사·공항 안내를 확인하세요. 항공사별 세부 예외는 '항공사별 추가 확인 필요'로 표기했습니다.</p>
+      <p class="note i18n-en">Note: this calculator is for reference only. If the manufacturer prints Wh, use that value first, and confirm the final rule with your airline or airport. Airline-specific exceptions are marked “check your airline”.</p>
 
       <ul class="sources">
-        <li class="i18n-ko"><strong>공식 출처:</strong> IATA Dangerous Goods Regulations 68판 (iata.org) · 진에어 (jinair.com) · 제주항공 (jejuair.net) · 항공보안365 (avsec365.or.kr) · 인천공항 (airport.kr) — 2026-12-24 확인</li>
-        <li class="i18n-en"><strong>Official sources:</strong> IATA Dangerous Goods Regulations 68th edition (iata.org) · Jin Air (jinair.com) · Jeju Air (jejuair.net) · Aviation Security 365 (avsec365.or.kr) · Incheon Airport (airport.kr) — checked 24 Dec 2026</li>
+        <li class="i18n-ko"><strong>공식 출처 (2026-12-25 확인):</strong> 국토교통부 보도자료(2026-04-08 · 2025-08-27) · IATA DGR 68판(2027-01-01) · FAA 「Airline Passengers and Batteries」 · TSA 「Power Banks」 · 일본 국토교통성 「モバイルバッテリーの機内持込みの新たなルールについて」 · EASA SIB 2025-03 · 진에어·제주항공·항공보안365·인천공항 공지</li>
+        <li class="i18n-en"><strong>Official sources (checked 25 Dec 2026):</strong> MOLIT releases (8 Apr 2026 · 27 Aug 2025) · IATA DGR 68th edition (1 Jan 2027) · FAA “Airline Passengers and Batteries” · TSA “Power Banks” · MLIT Japan “New rules for mobile batteries” · EASA SIB 2025-03 · Jin Air, Jeju Air, Aviation Security 365 and Incheon Airport notices</li>
+        <li>국토교통부 보도자료: <a href="https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95091874" target="_blank" rel="noopener">molit.go.kr</a> · FAA: <a href="https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries" target="_blank" rel="noopener">faa.gov</a> · TSA: <a href="https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks" target="_blank" rel="noopener">tsa.gov</a></li>
+        <li>MLIT: <a href="https://www.mlit.go.jp/koku/koku_fr2_000007.html" target="_blank" rel="noopener">mlit.go.jp</a> · MLIT (2026-04-14): <a href="https://www.mlit.go.jp/report/press/content/001995959.pdf" target="_blank" rel="noopener">mlit.go.jp PDF</a> · EASA: <a href="https://www.easa.europa.eu/en/light/topics/lithium-batteries-aviation-powering-future-and-managing-risks" target="_blank" rel="noopener">easa.europa.eu</a></li>
       </ul>
     </div>
   </section>
@@ -319,8 +420,8 @@ html[lang="en"] .i18n-ko{display:none}
         <br><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
       </div>
     </div>
-    <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
-    <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+    <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/weekly-holiday-pay/">주휴수당 계산기</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+    <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/weekly-holiday-pay/">Weekly Holiday Pay Calculator</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
   </section>
 </main>
 
@@ -334,12 +435,22 @@ html[lang="en"] .i18n-ko{display:none}
 </footer>
 
 <script>
-var state = { mode: 'mah' };
+var state = { mode: 'mah', country: 'kr', lang: 'ko' };
+
 function setLang(lang){
-  document.documentElement.lang = (lang === 'en') ? 'en' : 'ko';
-  document.getElementById('btn-ko').classList.toggle('is-current', lang !== 'en');
-  document.getElementById('btn-en').classList.toggle('is-current', lang === 'en');
-  try { localStorage.setItem('normiv_pb_lang', lang); } catch(e){}
+  state.lang = (lang === 'en') ? 'en' : 'ko';
+  document.documentElement.lang = state.lang;
+  document.getElementById('btn-ko').classList.toggle('is-current', state.lang !== 'en');
+  document.getElementById('btn-en').classList.toggle('is-current', state.lang === 'en');
+  try { localStorage.setItem('normiv_pb_lang', state.lang); } catch(e){}
+}
+function setCountry(c){
+  state.country = (c === 'us' || c === 'jp' || c === 'eu') ? c : 'kr';
+  var blocks = document.querySelectorAll('.cty-block');
+  for (var i = 0; i < blocks.length; i++){
+    blocks[i].classList.toggle('is-shown', blocks[i].getAttribute('data-cty') === state.country);
+  }
+  calc();
 }
 function setMode(m){
   state.mode = m;
@@ -387,26 +498,110 @@ function calc(){
   }
   outEl.textContent = fmt(wh);
   var maxMah = Math.round(100 * 1000 / 3.7);
-  sk.textContent = '100Wh 기준까지 여유: ' + fmt(Math.max(0, 100 - wh)) + 'Wh' + (wh <= 100 ? ' · 3.7V 기준 약 ' + maxMah.toLocaleString('ko-KR') + 'mAh까지' : '');
-  se.textContent = 'Headroom to the 100 Wh limit: ' + fmt(Math.max(0, 100 - wh)) + ' Wh' + (wh <= 100 ? ' · up to about ' + maxMah.toLocaleString('en-US') + ' mAh at 3.7 V' : '');
-  if (wh <= 100){
-    vk.className = 'verdict ok i18n-ko';
-    vk.innerHTML = '✅ 기내 휴대 가능 — 100Wh 이하 · 1인 최대 2개<small>위탁 불가 · 단자 절연 · 기내 충전·사용 금지 · 선반 보관 금지</small>';
-    ve.className = 'verdict ok i18n-en';
-    ve.innerHTML = '✅ Cabin carry-on OK — 100 Wh or less · up to 2 per person<small>No checked baggage · insulate terminals · no in-flight charging or use · no overhead bins</small>';
+  var headKo = '100Wh 기준까지 여유: ' + fmt(Math.max(0, 100 - wh)) + 'Wh' + (wh <= 100 ? ' · 3.7V 기준 약 ' + maxMah.toLocaleString('ko-KR') + 'mAh까지' : '');
+  var headEn = 'Headroom to the 100 Wh limit: ' + fmt(Math.max(0, 100 - wh)) + ' Wh' + (wh <= 100 ? ' · up to about ' + maxMah.toLocaleString('en-US') + ' mAh at 3.7 V' : '');
+  sk.textContent = headKo;
+  se.textContent = headEn;
+
+  var c = state.country;
+  var tier = (wh <= 100) ? 'low' : ((wh <= 160) ? 'mid' : 'high');
+
+  var ko = '', en = '', cls = 'ok';
+  var smallKo = '', smallEn = '';
+
+  if (c === 'kr'){
+    if (tier === 'low'){
+      cls = 'ok';
+      ko = '✅ 기내 휴대 가능 — 100Wh 이하 · 1인 최대 2개';
+      en = '✅ Cabin carry-on OK — 100 Wh or less · up to 2 per person';
+      smallKo = '한국(국토교통부·2027.1.1 IATA DGR 68판) · 위탁 불가 · 단자 절연 · 기내 충전·사용 금지 · 선반 보관 금지 · 2026-12-31 이전 탑승분은 160Wh 이하 2개까지';
+      smallEn = 'Korea (MOLIT · IATA DGR 68th ed. from 1 Jan 2027) · no checked baggage · insulate terminals · no in-flight charging or use · no overhead bins · before 1 Jan 2027: up to 2 units of 160 Wh or less';
+    } else if (tier === 'mid'){
+      cls = 'no';
+      ko = '⛔ 2027년 1월 1일부터 기내·위탁 모두 불가 — 100Wh 초과';
+      en = '⛔ Not allowed (cabin or checked) from 1 Jan 2027 — over 100 Wh';
+      smallKo = '한국(IATA DGR 68판) · 2026-12-31 이전 탑승분은 국토교통부 기준 160Wh 이하 2개까지 가능 · 항공사별 추가 확인 필요';
+      smallEn = 'Korea (IATA DGR 68th ed.) · flights before 1 Jan 2027: up to 2 units of 160 Wh or less under MOLIT rules · check your airline';
+    } else {
+      cls = 'no';
+      ko = '⛔ 기내·위탁 모두 불가 — 160Wh 초과';
+      en = '⛔ Not allowed in the cabin or checked baggage — over 160 Wh';
+      smallKo = '한국(국토교통부·IATA DGR 68판)';
+      smallEn = 'Korea (MOLIT · IATA DGR 68th ed.)';
+    }
+  } else if (c === 'us'){
+    if (tier === 'low'){
+      cls = 'ok';
+      ko = '✅ 기내 휴대 가능 — 100Wh 이하 · 개수 제한 없음(개인용)';
+      en = '✅ Cabin carry-on OK — 100 Wh or less · no count limit (personal use)';
+      smallKo = '미국(TSA·FAA) · 위탁 불가 · 단락·손상 방지 · 항공사별 추가 확인 필요';
+      smallEn = 'US (TSA · FAA) · no checked baggage · protect from short circuit and damage · check your airline';
+    } else if (tier === 'mid'){
+      cls = 'warn';
+      ko = '⚠️ 항공사 승인 시 기내 휴대 가능 — 101~160Wh · 1인 2개까지';
+      en = '⚠️ Cabin carry-on with airline approval — 101–160 Wh · up to 2 per person';
+      smallKo = '미국(TSA·FAA) · 위탁 불가 · 항공사별 추가 확인 필요';
+      smallEn = 'US (TSA · FAA) · no checked baggage · check your airline';
+    } else {
+      cls = 'no';
+      ko = '⛔ 기내·위탁 모두 불가 — 160Wh 초과';
+      en = '⛔ Not allowed in the cabin or checked baggage — over 160 Wh';
+      smallKo = '미국(TSA·FAA)';
+      smallEn = 'US (TSA · FAA)';
+    }
+  } else if (c === 'jp'){
+    if (tier === 'low'){
+      cls = 'ok';
+      ko = '✅ 기내 휴대 가능 — 100Wh 이하 · 1인 최대 2개';
+      en = '✅ Cabin carry-on OK — 100 Wh or less · up to 2 per person';
+      smallKo = '일본(MLIT · 2026.4.24 시행) · 위탁 불가 · 단자 절연 · 기내 충전·사용 금지 · 선반 보관 금지 · 2027.1.1부터 100Wh 제한 항공사 있음 → 항공사별 추가 확인 필요';
+      smallEn = 'Japan (MLIT · in effect 24 Apr 2026) · no checked baggage · insulate terminals · no in-flight charging or use · no overhead bins · some airlines limit to 100 Wh from 1 Jan 2027 → check your airline';
+    } else if (tier === 'mid'){
+      cls = 'warn';
+      ko = '⚠️ 기내 휴대 가능(100~160Wh) · 1인 2개까지 — 2027년 1월 1일부터 항공사별 100Wh 제한 가능';
+      en = '⚠️ Cabin carry-on allowed (100–160 Wh) · up to 2 per person — some airlines limit to 100 Wh from 1 Jan 2027';
+      smallKo = '일본(MLIT · 2026.4.24 시행) · 위탁 불가 · 항공사별 추가 확인 필요';
+      smallEn = 'Japan (MLIT · in effect 24 Apr 2026) · no checked baggage · check your airline';
+    } else {
+      cls = 'no';
+      ko = '⛔ 기내·위탁 모두 불가 — 160Wh 초과';
+      en = '⛔ Not allowed in the cabin or checked baggage — over 160 Wh';
+      smallKo = '일본(MLIT)';
+      smallEn = 'Japan (MLIT)';
+    }
   } else {
-    vk.className = 'verdict no i18n-ko';
-    vk.innerHTML = '⛔ 기내 · 위탁 모두 불가 — 100Wh 초과<small>2027. 1. 1. 탑승분부터 IATA DGR 68판 적용</small>';
-    ve.className = 'verdict no i18n-en';
-    ve.innerHTML = '⛔ Not allowed — over 100 Wh (cabin or checked)<small>Applies to flights from 1 Jan 2027 under IATA DGR 68th edition</small>';
+    if (tier === 'low'){
+      cls = 'ok';
+      ko = '✅ 기내 휴대 가능 — 100Wh 이하 · 1인 최대 2개';
+      en = '✅ Cabin carry-on OK — 100 Wh or less · up to 2 per person';
+      smallKo = 'EU(EASA) · 위탁 불가 · 단자 절연 · 기내 충전·사용 자제 · 항공사별 추가 확인 필요';
+      smallEn = 'EU (EASA) · no checked baggage · insulate terminals · do not charge or use onboard · check your airline';
+    } else if (tier === 'mid'){
+      cls = 'warn';
+      ko = '⚠️ 운항사 승인 시 기내 휴대 가능 — 100~160Wh · 1인 최대 2개';
+      en = '⚠️ Cabin carry-on with operator approval — 100–160 Wh · max 2 per person';
+      smallKo = 'EU(EASA) · 위탁 불가 · 항공사별 추가 확인 필요';
+      smallEn = 'EU (EASA) · no checked baggage · check your airline';
+    } else {
+      cls = 'no';
+      ko = '⛔ 기내·위탁 모두 불가 — 160Wh 초과';
+      en = '⛔ Not allowed in the cabin or checked baggage — over 160 Wh';
+      smallKo = 'EU(EASA)';
+      smallEn = 'EU (EASA)';
+    }
   }
+
+  vk.className = 'verdict ' + cls + ' i18n-ko';
+  vk.innerHTML = ko + '<small>' + smallKo + '</small>';
+  ve.className = 'verdict ' + cls + ' i18n-en';
+  ve.innerHTML = en + '<small>' + smallEn + '</small>';
 }
 (function init(){
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null;
   try { saved = localStorage.getItem('normiv_pb_lang'); } catch(e){}
   setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
-  calc();
+  setCountry('kr');
 })();
 </script>
 </body>
