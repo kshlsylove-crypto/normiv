@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연말정산 공제 누락 점검 체크리스트 (2026 귀속 · 11문항) | Normiv 노르미브</title>
-<meta name="description" content="연말정산에서 빠뜨리기 쉬운 공제를 11문항으로 점검합니다. 월세 세액공제·신용카드·체크카드·대중교통·의료비·교육비·기부금·연금저축·주택자금·인적공제·경정청구를 소득세법·조세특례제한법·국세기본법 원문(2026-12-25 확인) 기준으로 정리했습니다. Normiv 무료 웹 도구.">
+<meta name="description" content="연말정산에서 빠뜨리기 쉬운 공제를 11문항으로 점검합니다. 월세 세액공제·신용카드·체크카드·대중교통·의료비·교육비·기부금·연금저축·주택자금·인적공제·경정청구를 소득세법·조세특례제한법·국세기본법 원문(2026-12-25 확인) 기준으로 정리했습니다. 11개 항목 요약표·총급여 25%·3% 기준금액·필요 서류를 복사·인쇄(무료), 맞춤 연말정산 점검 리포트 문의. Normiv 무료 웹 도구.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Normiv">
 <meta name="theme-color" content="#00645E">
@@ -164,6 +164,58 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
 .footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 .site-footer a{color:var(--teal);text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
+/* deduction report upsell (2026-12-26) */
+.upsell{margin:8px 0 0;background:var(--white);border:1.5px solid var(--gold);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow)}
+.upsell h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 6px}
+.upsell .sub{color:var(--muted);margin:0 0 16px;font-size:.93rem}
+.upsell-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px}
+.upsell-card{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:16px}
+.upsell-card h3{font-size:.98rem;margin:0 0 10px;color:var(--teal-deep)}
+.upsell-card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted)}
+.upsell-card li{margin-bottom:4px}
+.preview-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.preview-tbl th,.preview-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.preview-tbl th{font-weight:600;color:var(--teal-deep)}
+.preview-tbl thead th{font-weight:700;font-size:.74rem;letter-spacing:.02em;border-bottom:1.5px solid var(--line)}
+.preview-tbl td{text-align:right;font-weight:700;white-space:nowrap}
+.preview-tbl.rp-items{margin-top:12px;font-size:.78rem}
+.preview-tbl.rp-items td{text-align:left;white-space:normal;font-weight:600;color:var(--muted);line-height:1.5}
+.preview-tbl.rp-items td.rp-num{width:18px;text-align:center;color:var(--muted);font-weight:700}
+.preview-tbl.rp-items td.rp-name{color:var(--ink);font-weight:600}
+.preview-tbl.rp-items tr:last-child td{border-bottom:none}
+.rp-tag{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap;line-height:1.4}
+.rp-tag.st-high{background:var(--danger-tint);color:var(--danger)}
+.rp-tag.st-check{background:var(--warn-tint);color:var(--warn)}
+.rp-tag.st-none{background:var(--ok-tint);color:var(--ok)}
+.rp-tag.st-unanswered{background:#EEECE6;color:var(--muted)}
+.rp-note{display:inline-block;margin-top:3px;font-size:.7rem;font-weight:600;color:var(--danger)}
+.rp-counts{font-size:.8rem;color:var(--muted);margin:0 0 8px;font-weight:600}
+.rp-counts b{font-weight:700}
+.rp-counts b.h{color:var(--danger)}
+.rp-counts b.c{color:var(--warn)}
+.rp-counts b.n{color:var(--ok)}
+.copy-btn{font:inherit;font-size:.84rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:6px}
+.copy-btn:hover{background:var(--teal-dark)}
+.copy-btn.btn-print{background:var(--white);color:var(--teal);border:1.5px solid var(--teal)}
+.copy-btn.btn-print:hover{background:var(--teal-tint)}
+.copy-status{font-size:.78rem;color:var(--ok);margin-left:2px}
+.upsell-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.upsell .btn-teal{background:var(--teal);color:#fff}
+.upsell .btn-teal:hover{background:var(--teal-dark)}
+.upsell .btn-mail{border:1.5px solid var(--teal);color:var(--teal);background:var(--white)}
+.upsell .btn-mail:hover{background:var(--teal-tint)}
+.upsell-note{font-size:.76rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:720px){.upsell-grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}
+  .site-header,.site-footer,.cta,.brandline,.lang-switch,.header-cta,.skip,.chip-row,.qcard .qopts,.btn-check,.btn-reset,.upsell-btns,.copy-btn,.copy-status,.faq,.sources{display:none!important}
+  .calc,.upsell,.table-wrap{box-shadow:none}
+  .upsell{border-color:var(--teal)}
+  .upsell-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:10px 0 4px}
+  .section{padding:12px 0 2px}
+  a{color:inherit;text-decoration:none}
+}
 /* language visibility */
 html[lang="ko"] .i18n-en{display:none}
 html[lang="en"] .i18n-ko{display:none}
@@ -279,6 +331,78 @@ html[lang="en"] .i18n-ko{display:none}
     </div>
   </section>
 
+  <section class="section" id="deduction-report">
+    <div class="wrap">
+      <div class="upsell">
+        <p class="eyebrow i18n-ko">NORMIV 연말정산 점검 리포트 · 2026 · 2027</p>
+        <p class="eyebrow i18n-en">NORMIV YEAR-END TAX CHECK REPORT · 2026 · 2027</p>
+        <h2 class="i18n-ko">맞춤 연말정산 점검 리포트가 필요하신가요?</h2>
+        <h2 class="i18n-en">Need a personalised year-end tax check report?</h2>
+        <p class="sub i18n-ko">위 11문항 답변을 <strong>요약표</strong>로 바로 정리해 드립니다. 지금 답한 내용과 총급여 기준 <strong>25%·3% 기준금액</strong>, 월세·연금 적용 공제율, 항목별 상태와 필요 서류를 무료로 복사·인쇄해 두고, 내 조건으로 정리한 보고서가 필요하면 크몽·이메일로 문의하세요.</p>
+        <p class="sub i18n-en">Your 11 answers are summarised below — status, documents, your 25%/3% thresholds and credit rates. Copy or print the free summary, and ask us on Kmong or by email if you want a report prepared with your own figures.</p>
+        <div class="upsell-grid">
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">① 지금 점검 결과 — 11개 항목 요약표</span><span class="i18n-en">① Your check — 11-item summary table</span></h3>
+            <p class="rp-counts" id="rp-counts">–</p>
+            <table class="preview-tbl" aria-label="기준금액 요약표">
+              <tbody>
+                <tr><th><span class="i18n-ko">총급여액 (연)</span><span class="i18n-en">Gross salary (annual)</span></th><td id="rp-gross">–</td></tr>
+                <tr><th><span class="i18n-ko">카드 최저사용금액 (25%)</span><span class="i18n-en">Card minimum spend (25%)</span></th><td id="rp-min25">–</td></tr>
+                <tr><th><span class="i18n-ko">의료비 기준금액 (3%)</span><span class="i18n-en">Medical threshold (3%)</span></th><td id="rp-med3">–</td></tr>
+                <tr><th><span class="i18n-ko">월세 세액공제 공제율</span><span class="i18n-en">Rent tax credit rate</span></th><td id="rp-rent-rate">–</td></tr>
+                <tr><th><span class="i18n-ko">연금계좌 세액공제 공제율</span><span class="i18n-en">Pension credit rate</span></th><td id="rp-pension-rate">–</td></tr>
+                <tr><th><span class="i18n-ko">카드 기본한도</span><span class="i18n-en">Card base limit</span></th><td id="rp-card-limit">–</td></tr>
+              </tbody>
+            </table>
+            <table class="preview-tbl rp-items" aria-label="11개 항목 점검 요약표">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th><span class="i18n-ko">항목</span><span class="i18n-en">Item</span></th>
+                  <th><span class="i18n-ko">상태</span><span class="i18n-en">Status</span></th>
+                  <th><span class="i18n-ko">필요 서류</span><span class="i18n-en">Documents</span></th>
+                </tr>
+              </thead>
+              <tbody id="rp-items-body"></tbody>
+            </table>
+            <div class="upsell-btns">
+              <button type="button" class="copy-btn" id="btn-copy-deduction" onclick="copyDeductionSummary()"><span class="i18n-ko">요약표 복사</span><span class="i18n-en">Copy summary</span></button>
+              <button type="button" class="copy-btn btn-print" id="btn-print-deduction" onclick="printDeductionReport()"><span class="i18n-ko">인쇄 / PDF 저장</span><span class="i18n-en">Print / Save as PDF</span></button>
+              <span class="copy-status" id="deduction-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="upsell-note i18n-ko">※ 상태는 위 11문항 답변을 그대로 분류한 것입니다(누락 가능성 높음 / 확인 필요 / 해당 없음 / 미응답). 실제 공제 여부는 요건 충족 여부와 국세청·회사·세무서 판단에 따릅니다. 월세는 총급여 8,000만원 초과 시 대상 아님으로 분류됩니다.</p>
+            <p class="upsell-note i18n-en">* Status reflects the 11 answers above (Likely missing / Check needed / Not applicable / Unanswered). Actual eligibility depends on the conditions and on the NTS, your employer and your tax office. Rent is marked not applicable when gross salary exceeds ₩80M.</p>
+          </div>
+          <div class="upsell-card">
+            <h3><span class="i18n-ko">② 내 조건으로 만든 — 맞춤 연말정산 점검 리포트 (PDF)</span><span class="i18n-en">② Personalised year-end tax check report (PDF)</span></h3>
+            <ul class="i18n-ko">
+              <li>11개 항목 <strong>누락 점검표</strong> + 상태별 정리 (내 답변 기준)</li>
+              <li>총급여 <strong>25%·3% 기준금액</strong> · 월세·연금 공제율 · 카드 한도 계산</li>
+              <li>항목별 <strong>필요 서류 체크리스트</strong> (간소화 미조회·수동 발급 중심)</li>
+              <li>홈택스 연말정산 간소화·경정청구 단계 · 2026 vs 2027 변경표</li>
+            </ul>
+            <ul class="i18n-en">
+              <li>An 11-item <strong>missing-deduction checklist</strong> with your answers</li>
+              <li>Your <strong>25% / 3% thresholds</strong>, rent·pension credit rates and card limits</li>
+              <li>A per-item <strong>document checklist</strong> (manual receipts included)</li>
+              <li>Hometax simplified service · refund claim steps · 2026 vs 2027 changes</li>
+            </ul>
+            <div class="upsell-btns">
+              <a class="btn btn-teal i18n-ko" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽 #958395 문의 →</a>
+              <a class="btn btn-teal i18n-en" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">Ask on Kmong #958395 →</a>
+              <a class="btn btn-mail i18n-ko" href="https://kmong.com/gig/958470" target="_blank" rel="noopener">크몽 #958470 문서 정리 →</a>
+              <a class="btn btn-mail i18n-en" href="https://kmong.com/gig/958470" target="_blank" rel="noopener">Kmong #958470 documents →</a>
+              <a class="btn btn-mail i18n-ko" href="mailto:globalbriefdaily1@gmail.com?subject=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%20%EC%A0%90%EA%B2%80%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%EB%AC%B8%EC%9D%98">이메일 문의 →</a>
+              <a class="btn btn-mail i18n-en" href="mailto:globalbriefdaily1@gmail.com?subject=Year-end%20tax%20check%20report%20inquiry">Email us →</a>
+            </div>
+            <p class="upsell-note i18n-ko">※ 이 체크리스트는 계속 100% 무료·로그인 없이 쓸 수 있습니다. 맞춤 리포트는 별도의 유료 상품입니다. 청년 17% 특례(2027년 지급분)는 시행령 미공포로 적용하지 않습니다.</p>
+            <p class="upsell-note i18n-en">* This checklist stays 100% free with no login. The personalised report is a separate paid product. The 2027 youth 17% rule is not applied — its enforcement decree has not been issued.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <h2 class="i18n-ko">2026년 귀속 vs 2027년 귀속 — 달라지는 것</h2>
@@ -307,8 +431,8 @@ html[lang="en"] .i18n-ko{display:none}
               <th class="i18n-en">Public transport card deduction</th><td class="i18n-en"><strong>40%</strong> applies</td><td class="i18n-en"><strong>Repealed</strong> — for use from 1 Jan 2027</td><td class="i18n-en">RSTA Art. 126-2(2)(2) deleted</td>
             </tr>
             <tr>
-              <th class="i18n-ko">카드 기본한도</th><td class="i18n-ko">연 250만원 (총급여 7,000만원 이하 300만원) · 자녀 1명 +50만원, 2명 이상 +100만원</td><td class="i18n-ko">같음</td><td class="i18n-ko">조특법 제126조의2 제10항</td>
-              <th class="i18n-en">Card deduction base limit</th><td class="i18n-en">₩2.5M (₩3.0M if gross ≤ ₩70M) · +₩0.5M for 1 child, +₩1.0M for 2+</td><td class="i18n-en">Same</td><td class="i18n-en">RSTA Art. 126-2(10)</td>
+              <th class="i18n-ko">카드 기본한도</th><td class="i18n-ko">연 250만원 (총급여 7,000만원 이하 300만원) · 자녀등 1명 275만원(7,000만원 이하 350만원), 2명 이상 300만원(7,000만원 이하 400만원)</td><td class="i18n-ko">같음</td><td class="i18n-ko">조특법 제126조의2 제10항</td>
+              <th class="i18n-en">Card deduction base limit</th><td class="i18n-en">₩2.5M (₩3.0M if gross ≤ ₩70M) · children: 1 → ₩2.75M (₩3.5M if ≤ ₩70M), 2+ → ₩3.0M (₩4.0M if ≤ ₩70M)</td><td class="i18n-en">Same</td><td class="i18n-en">RSTA Art. 126-2(10)</td>
             </tr>
             <tr>
               <th class="i18n-ko">추가한도 (전통시장 등)</th><td class="i18n-ko">전통시장+대중교통 합계 연 200만원 (총급여 7,000만원 이하 300만원)</td><td class="i18n-ko">전통시장+문화체육 합계 연 100만원 (총급여 7,000만원 이하 200만원)</td><td class="i18n-ko">조특법 제126조의2 제11항</td>
@@ -545,13 +669,13 @@ var ITEMS = [
     ko:{ q:'신용카드·체크카드·현금영수증 사용액이 총급여의 25%를 넘었나요?',
          sub:'연간 합계액 기준 — 예: 총급여 4,000만원이면 1,000만원 초과분부터',
          title:'신용카드 등 사용금액 소득공제',
-         detail:'총급여의 25%(최저사용금액)를 넘는 사용액에 대해 신용카드 15%, 체크카드·현금영수증·기명식 선불카드 30%, 전통시장 40%, 문화체육(도서·공연·박물관·체육시설) 30%. 기본한도 연 250만원(총급여 7,000만원 이하 300만원), 자녀 1명 +50만원·2명 이상 +100만원. 전통시장·문화체육 추가한도 100만원(총급여 7,000만원 이하 200만원). 조세특례제한법 제126조의2.',
+         detail:'총급여의 25%(최저사용금액)를 넘는 사용액에 대해 신용카드 15%, 체크카드·현금영수증·기명식 선불카드 30%, 전통시장 40%, 문화체육(도서·공연·박물관·체육시설) 30%. 기본한도 연 250만원(총급여 7,000만원 이하 300만원), 자녀등 1명 275만원(총급여 7,000만원 이하 350만원)·2명 이상 300만원(총급여 7,000만원 이하 400만원). 전통시장·문화체육 추가한도 100만원(총급여 7,000만원 이하 200만원). 조세특례제한법 제126조의2.',
          docs:'서류 제출 없음 — 카드사·국세청 자료가 연말정산에 자동 반영(홈택스에서 조회)',
          basis:'조세특례제한법 제126조의2', link:'' },
     en:{ q:'Did your credit card, debit card and cash-receipt spending exceed 25% of your gross salary?',
          sub:'Annual total — e.g. with a ₩40M gross salary, spending above ₩10M qualifies',
          title:'Credit card spending income deduction',
-         detail:'Above 25% of gross salary: credit card 15%, debit card / cash receipt / registered prepaid card 30%, traditional markets 40%, culture and sports 30%. Base limit ₩2.5M per year (₩3.0M if gross salary ₩70M or less), plus ₩0.5M for one child and ₩1.0M for two or more. Extra limit for traditional markets and culture/sports ₩1.0M (₩2.0M if gross ≤ ₩70M). RSTA Art. 126-2.',
+         detail:'Above 25% of gross salary: credit card 15%, debit card / cash receipt / registered prepaid card 30%, traditional markets 40%, culture and sports 30%. Base limit ₩2.5M per year (₩3.0M if gross salary ₩70M or less); with children: ₩2.75M for one (₩3.5M if ≤ ₩70M), ₩3.0M for two or more (₩4.0M if ≤ ₩70M). Extra limit for traditional markets and culture/sports ₩1.0M (₩2.0M if gross ≤ ₩70M). RSTA Art. 126-2.',
          docs:'No documents — card and NTS data are loaded automatically (look up on Hometax)',
          basis:'RSTA Art. 126-2', link:'' } },
   { id:'debit', n:4,
@@ -680,6 +804,7 @@ function onNumInput(el){
     he.textContent = 'The gross salary line on your withholding receipt. We then show the 25% and 3% thresholds and your credit rates.';
   }
   updateGrossPanel();
+  renderDeductionReport();
 }
 function setGross(man){
   document.getElementById('in-gross').value = (man * 10000).toLocaleString('en-US');
@@ -715,6 +840,7 @@ function renderQuestions(){
 function pick(id, val){
   if (answers[id] === val){ delete answers[id]; } else { answers[id] = val; }
   renderQuestions();
+  renderDeductionReport();
 }
 
 function resetAll(){
@@ -723,6 +849,7 @@ function resetAll(){
   onNumInput(document.getElementById('in-gross'));
   document.getElementById('result').innerHTML = '';
   renderQuestions();
+  renderDeductionReport();
 }
 
 function check(){
@@ -786,8 +913,185 @@ function setLang(lang){
   try { localStorage.setItem('normiv_yed_lang', state.lang); } catch(e){}
   renderQuestions();
   updateGrossPanel();
+  renderDeductionReport();
   var res = document.getElementById('result');
   if (res && res.innerHTML !== ''){ check(); }
+}
+
+
+/* ---------- 11-item check summary report (2026-12-26, PLG) ---------- */
+var RP_SHORT = {
+  family:  { ko:'인적공제', en:'Personal deductions' },
+  rent:    { ko:'월세 세액공제', en:'Rent tax credit' },
+  card:    { ko:'신용카드 등', en:'Credit card spending' },
+  debit:   { ko:'체크카드·현금영수증', en:'Debit card / cash receipt' },
+  transit: { ko:'대중교통 (2026년만)', en:'Public transport (2026 only)' },
+  medical: { ko:'의료비', en:'Medical expenses' },
+  edu:     { ko:'교육비', en:'Education expenses' },
+  donation:{ ko:'기부금', en:'Donations' },
+  pension: { ko:'연금저축·IRP', en:'Pension / IRP' },
+  housing: { ko:'주택자금', en:'Housing fund' },
+  refund:  { ko:'경정청구 5년', en:'Refund claim (5 yrs)' }
+};
+var RP_DOCS = {
+  family:  { ko:'가족관계증명서·주민등록등본', en:'Family certificate, registration copy' },
+  rent:    { ko:'임대차계약서·등본·이체내역', en:'Lease, registration copy, transfers' },
+  card:    { ko:'서류 없음 (자동 반영)', en:'None (automatic)' },
+  debit:   { ko:'서류 없음 (자동 반영)', en:'None (automatic)' },
+  transit: { ko:'서류 없음 (자동 반영)', en:'None (automatic)' },
+  medical: { ko:'의료비 영수증 (누락분)', en:'Medical receipts (missing items)' },
+  edu:     { ko:'교육비 납입증명서', en:'Tuition payment certificate' },
+  donation:{ ko:'기부금영수증', en:'Donation receipt' },
+  pension: { ko:'연금저축·IRP 납입증명서', en:'Pension / IRP statement' },
+  housing: { ko:'전세대출 상환확인서·이자영수증', en:'Loan repayment / interest receipt' },
+  refund:  { ko:'지급명세서·경정청구서', en:'Withholding statement, claim form' }
+};
+var RP_STATUS = {
+  ko: { high:'누락 가능성 높음', check:'확인 필요', none:'해당 없음', unanswered:'미응답' },
+  en: { high:'Likely missing', check:'Check needed', none:'Not applicable', unanswered:'Unanswered' }
+};
+var rpState = null;
+
+function rpStatuses(){
+  var g = numVal('in-gross');
+  var hasGross = isFinite(g) && g > 0;
+  var out = [];
+  for (var i = 0; i < ITEMS.length; i++){
+    var it = ITEMS[i];
+    var a = answers[it.id];
+    var st = !a ? 'unanswered' : (a === 'yes' ? 'high' : (a === 'unknown' ? 'check' : 'none'));
+    var note = '';
+    if (it.id === 'rent' && hasGross && g > 80000000){
+      st = 'none';
+      note = state.lang === 'en' ? 'Over ₩80M — not eligible' : '총급여 8,000만원 초과 — 대상 아님';
+    }
+    out.push({ id: it.id, n: it.n, status: st, note: note });
+  }
+  return { list: out, gross: hasGross ? g : null };
+}
+
+function renderDeductionReport(){
+  var en = state.lang === 'en';
+  var unit = en ? ' KRW' : '원';
+  var setv = function(id, t){ var el = document.getElementById(id); if (el) el.textContent = t; };
+  var info = rpStatuses();
+  var g = info.gross;
+  var list = info.list;
+  var counts = { high: 0, check: 0, none: 0, unanswered: 0 };
+  var rows = '';
+  for (var i = 0; i < list.length; i++){
+    var r = list[i];
+    counts[r.status]++;
+    rows += '<tr>' +
+      '<td class="rp-num">' + r.n + '</td>' +
+      '<td class="rp-name">' + RP_SHORT[r.id][state.lang] + '</td>' +
+      '<td><span class="rp-tag st-' + r.status + '">' + RP_STATUS[state.lang][r.status] + '</span>' + (r.note ? '<br><span class="rp-note">' + r.note + '</span>' : '') + '</td>' +
+      '<td>' + RP_DOCS[r.id][state.lang] + '</td>' +
+      '</tr>';
+  }
+  var body = document.getElementById('rp-items-body');
+  if (body) body.innerHTML = rows;
+  var cEl = document.getElementById('rp-counts');
+  if (cEl){
+    if (en){
+      cEl.innerHTML = '<b class="h">' + counts.high + '</b> likely missing · <b class="c">' + counts.check + '</b> check needed · <b class="n">' + counts.none + '</b> not applicable · ' + counts.unanswered + ' unanswered';
+    } else {
+      cEl.innerHTML = '<b class="h">누락 가능성 높음 ' + counts.high + '</b> · <b class="c">확인 필요 ' + counts.check + '</b> · <b class="n">해당 없음 ' + counts.none + '</b> · 미응답 ' + counts.unanswered;
+    }
+  }
+
+  var min25 = null, med3 = null, rentRate = '–', penRate = '–', cardLim = '–';
+  if (g){
+    min25 = Math.round(g * 0.25);
+    med3 = Math.round(g * 0.03);
+    if (g <= 55000000){ rentRate = '17%'; penRate = '15%'; }
+    else if (g <= 80000000){ rentRate = '15%'; penRate = '12%'; }
+    else { rentRate = en ? 'Not eligible (over ₩80M)' : '대상 아님 (총급여 8,000만원 초과)'; penRate = '12%'; }
+    cardLim = (g <= 70000000) ? (en ? '₩3.0M' : '300만원') : (en ? '₩2.5M' : '250만원');
+  }
+  setv('rp-gross', g ? fmtWon(g) + unit : '–');
+  setv('rp-min25', min25 != null ? fmtWon(min25) + unit : '–');
+  setv('rp-med3', med3 != null ? fmtWon(med3) + unit : '–');
+  setv('rp-rent-rate', g ? rentRate : '–');
+  setv('rp-pension-rate', g ? penRate : '–');
+  setv('rp-card-limit', g ? cardLim : '–');
+
+  rpState = {
+    en: en, gross: g, min25: min25, med3: med3,
+    rentRate: g ? rentRate : '–', penRate: g ? penRate : '–', cardLimit: g ? cardLim : '–',
+    counts: counts, list: list
+  };
+}
+
+function deductionSummaryText(){
+  var s = rpState;
+  if (!s){ renderDeductionReport(); s = rpState; }
+  var en = s.en;
+  var unit = en ? ' KRW' : '원';
+  var st = RP_STATUS[state.lang];
+  var lines = [];
+  lines.push(en ? '[Normiv Year-End Tax Deduction Checklist] Summary' : '[노르미브 연말정산 공제 누락 점검 체크리스트] 요약표');
+  lines.push((en ? 'Gross salary: ' : '총급여액: ') + (s.gross ? fmtWon(s.gross) + unit : (en ? '(not entered)' : '(미입력)')));
+  if (s.gross){
+    lines.push((en ? 'Card minimum spend (25%): ' : '카드 최저사용금액 (25%): ') + fmtWon(s.min25) + unit);
+    lines.push((en ? 'Medical threshold (3%): ' : '의료비 기준금액 (3%): ') + fmtWon(s.med3) + unit);
+  }
+  lines.push((en ? 'Rent tax credit rate: ' : '월세 세액공제 공제율: ') + s.rentRate);
+  lines.push((en ? 'Pension credit rate: ' : '연금계좌 세액공제 공제율: ') + s.penRate);
+  lines.push((en ? 'Card base limit: ' : '카드 기본한도: ') + s.cardLimit);
+  lines.push(en ? '— 11-item check —' : '— 11개 항목 점검 결과 —');
+  for (var i = 0; i < s.list.length; i++){
+    var r = s.list[i];
+    lines.push((i + 1) + '. ' + RP_SHORT[r.id][state.lang] + ' — ' + st[r.status] + (r.note ? ' (' + r.note + ')' : '') + (en ? ' / Docs: ' : ' / 필요 서류: ') + RP_DOCS[r.id][state.lang]);
+  }
+  lines.push((en ? 'Counts: ' : '집계: ') + (en
+    ? ('likely missing ' + s.counts.high + ', check needed ' + s.counts.check + ', not applicable ' + s.counts.none + ', unanswered ' + s.counts.unanswered)
+    : ('누락 가능성 높음 ' + s.counts.high + ' · 확인 필요 ' + s.counts.check + ' · 해당 없음 ' + s.counts.none + ' · 미응답 ' + s.counts.unanswered)));
+  lines.push(en
+    ? 'Note: general reference only, not tax advice or a filing service. Statutes checked 25 Dec 2026. The 2027 youth 17% rule is not applied — decree not yet promulgated.'
+    : '※ 일반 참고용이며 세무 상담·신고 대행이 아닙니다. 2026-12-25 확인 확정 법령 기준, 청년 17% 특례(2027년 지급분)는 시행령 미공포로 미적용.');
+  lines.push('—');
+  lines.push((en ? 'Personalised year-end tax check report inquiry: ' : '맞춤 연말정산 점검 리포트 문의: ') + 'https://kmong.com/gig/958395');
+  lines.push((en ? 'Documents: ' : '문서 정리: ') + 'https://kmong.com/gig/958470');
+  lines.push((en ? 'Email: ' : '이메일: ') + 'globalbriefdaily1@gmail.com');
+  return lines.join('\n');
+}
+
+function copyDeductionFallback(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e){ return false; }
+}
+
+function copyDeductionSummary(){
+  var stEl = document.getElementById('deduction-copy-status');
+  var en = state.lang === 'en';
+  if (!stEl) return;
+  var text = deductionSummaryText();
+  var okMsg = en ? 'Summary copied to the clipboard.' : '요약표를 클립보드에 복사했습니다.';
+  var failMsg = en ? 'Copy failed — please select the table and copy it.' : '자동 복사가 막혀 있습니다. 표를 선택해 복사해 주세요.';
+  var done = function(ok){
+    stEl.style.color = ok ? 'var(--ok)' : 'var(--danger)';
+    stEl.textContent = ok ? okMsg : failMsg;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(copyDeductionFallback(text)); });
+  } else {
+    done(copyDeductionFallback(text));
+  }
+}
+
+function printDeductionReport(){
+  try { window.print(); } catch (e){}
 }
 
 (function init(){
