@@ -209,6 +209,7 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
 @media print{
   body{background:#fff}
   .site-header,.site-footer,.cta,.brandline,.lang-switch,.header-cta,.skip,.chip-row,.qcard .qopts,.btn-check,.btn-reset,.upsell-btns,.copy-btn,.copy-status,.faq,.sources{display:none!important}
+  section:has(.faq),section:has(.sources){display:none!important}
   .calc,.upsell,.table-wrap{box-shadow:none}
   .upsell{border-color:var(--teal)}
   .upsell-grid{grid-template-columns:1fr 1fr}
