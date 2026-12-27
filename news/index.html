@@ -226,9 +226,9 @@ ul,ol{list-style:none}
 /* tier grid */
 .tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .tier{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:13px 14px}
-.tier .t-label{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
-.tier .t-amount{font-family:var(--serif);font-size:25px;font-weight:800;color:var(--navy);line-height:1.25;margin:2px 0}
-.tier .t-note{font-size:12.5px;color:var(--slate);line-height:1.55}
+.tier .t-label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.tier .t-amount{display:block;font-family:var(--serif);font-size:25px;font-weight:800;color:var(--navy);line-height:1.25;margin:2px 0}
+.tier .t-note{display:block;font-size:12.5px;color:var(--slate);line-height:1.55}
 
 /* tables */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -259,6 +259,15 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
 .checklist{margin-top:6px;display:flex;flex-direction:column;gap:7px}
 .checklist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;line-height:1.65}
 .checklist .ck{width:18px;height:18px;border:2px solid var(--teal);border-radius:4px;margin-top:4px;display:block}
+
+/* grant list (compact, no horizontal scroll in narrow cards) */
+.grant-list{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.grant-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.55}
+.grant-list li:last-child{border-bottom:0}
+.grant-list .g-name{font-weight:700;color:var(--navy)}
+.grant-list .g-name small{font-weight:400;color:var(--muted);font-size:11px}
+.grant-list .g-amt{color:#3c4754}
+.grant-list .g-amt b{color:var(--teal);font-weight:700}
 
 /* sources box */
 .src-box{margin-top:18px;background:#f3f0e7;border:1px solid #ddd5c2;border-radius:10px;padding:15px 17px}
@@ -771,27 +780,15 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
               <span class="a-mark" aria-hidden="true">A</span>
               <div class="a-card">
                 <p>소득구간이 10개에서 <strong>가~마 5구간</strong>으로 개편됐습니다(2027년 4인 기준중위소득 6,929,885원 확정 반영).</p>
-                <div class="table-scroll" role="region" aria-label="2027 국가장학금 소득구간별 지원 금액" tabindex="0">
-                  <table class="cmp">
-                    <thead>
-                      <tr>
-                        <th scope="col">소득구간</th>
-                        <th scope="col">Ⅰ유형 (연)</th>
-                        <th scope="col">다자녀 1·2째 (연)</th>
-                        <th scope="col">다자녀 3째 이상</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><th scope="row">기초·차상위</th><td colspan="3"><b>전액</b></td></tr>
-                      <tr><th scope="row">가 (옛 1~3 · 월 4,850,920원↓)</th><td><b>600만 원</b></td><td>610만 원</td><td>전액</td></tr>
-                      <tr><th scope="row">나 (옛 4~6 · 월 9,008,851원↓)</th><td><b>440만 원</b></td><td>505만 원</td><td>전액</td></tr>
-                      <tr><th scope="row">다 (옛 7~8 · 월 13,859,770원↓)</th><td><b>360만 원</b></td><td>465만 원</td><td>전액</td></tr>
-                      <tr><th scope="row">라 (옛 9 · 월 20,789,655원↓)</th><td><b>100만 원</b></td><td>135만 원</td><td>200만 원</td></tr>
-                      <tr><th scope="row">마 (옛 10 · 초과)</th><td colspan="3">미지원</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="table-hint">← 표는 좌우로 넘겨서 볼 수 있습니다.</p>
+                <p style="margin-top:2px;font-size:11.5px;color:var(--muted)">소득구간별 연간 지원액 (Ⅰ유형 · 다자녀 1·2째 · 다자녀 3째↑)</p>
+                <ul class="grant-list" aria-label="2027 국가장학금 소득구간별 지원 금액">
+                  <li><span class="g-name">기초·차상위</span><span class="g-amt"><b>전액</b></span></li>
+                  <li><span class="g-name">가 <small>옛 1~3 · 월 4,850,920원↓</small></span><span class="g-amt"><b>Ⅰ유형 600만</b> · 다자녀 1·2째 610만 · 3째↑ 전액</span></li>
+                  <li><span class="g-name">나 <small>옛 4~6 · 월 9,008,851원↓</small></span><span class="g-amt"><b>Ⅰ유형 440만</b> · 다자녀 1·2째 505만 · 3째↑ 전액</span></li>
+                  <li><span class="g-name">다 <small>옛 7~8 · 월 13,859,770원↓</small></span><span class="g-amt"><b>Ⅰ유형 360만</b> · 다자녀 1·2째 465만 · 3째↑ 전액</span></li>
+                  <li><span class="g-name">라 <small>옛 9 · 월 20,789,655원↓</small></span><span class="g-amt"><b>Ⅰ유형 100만</b> · 다자녀 1·2째 135만 · 3째↑ 200만</span></li>
+                  <li><span class="g-name">마 <small>옛 10 · 초과</small></span><span class="g-amt">미지원</span></li>
+                </ul>
                 <div class="callout callout--ok" style="margin-top:10px"><strong>지방 국립대 신입생 전액 장학금(지역균형 발전 장학금, 2027 신설)</strong> — 소득구간과 무관하게 등록금 전액(의·치·약·수 제외, 국가장학금 신청 필수).</div>
                 <p style="margin-top:10px">비수도권 사립대 <strong>지역인재 장학금</strong>은 라 구간 이하 연 최대 800만 원, <strong>천원의 아침밥</strong> 국비 지원은 한 끼 2,000원 → 3,000원으로 인상됩니다.</p>
               </div>
