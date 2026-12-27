@@ -1444,7 +1444,7 @@ h1, h2, h3, h4 { margin: 0; }
   padding-bottom: 2px;
 }
 .brief-link:hover { color: var(--teal-dark); border-bottom-color: var(--teal); }
-.brief-all-row { margin-top: 34px; display: flex; justify-content: center; }
+.brief-all-row { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .brief-footnote {
   margin-top: 30px;
   font-size: 12px;
@@ -1466,4 +1466,37 @@ h1, h2, h3, h4 { margin: 0; }
   .brief-hero { padding: 56px 0 30px; }
   .brief-archive { padding-top: 54px; }
   .brief-card { padding: 22px 20px 20px; }
+}
+
+/* --------------------------------------------------------------------------
+   NORMIV NEWS (Vol. 01) — top bar link + nav item
+   -------------------------------------------------------------------------- */
+.news-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  background: var(--teal-deep);
+  color: #F2E7CB;
+  text-decoration: none;
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  padding: 8px 16px;
+  text-align: center;
+  transition: background .2s var(--ease);
+}
+.news-bar:hover { background: var(--teal-dark); }
+.news-bar-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #D8BE86;
+}
+.news-bar-go { font-weight: 600; color: #FFFFFF; }
+.nav-links a.nav-news { color: var(--teal); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .news-bar { font-size: 11.5px; padding: 7px 12px; }
+  .news-bar-label { width: 100%; }
 }
