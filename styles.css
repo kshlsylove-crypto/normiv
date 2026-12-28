@@ -627,6 +627,17 @@ h1, h2, h3, h4 { margin: 0; }
   background: var(--teal);
 }
 .div-output { color: var(--ink) !important; font-weight: 500; }
+.div-links {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.div-links .div-link {
+  margin-top: 0;
+  padding-top: 0;
+}
 .div-link {
   margin-top: auto;
   padding-top: 14px;
