@@ -1802,5 +1802,6 @@ h1, h2, h3, h4 { margin: 0; }
   /* anchor jumps clear the taller sticky header (header row + quick menu) */
   .section[id],
   .section [id],
-  [id="tools"] { scroll-margin-top: 118px; }
+  [id="tools"],
+  #contact { scroll-margin-top: 118px; }
 }
