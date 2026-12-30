@@ -421,12 +421,33 @@ table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
 .archive-notice{margin:8px 0 10px;padding:9px 12px;background:var(--gold-pale);border:1px solid #e3d2a8;border-radius:8px;font-size:13.5px;color:#5c4a22}
 .archive-notice a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .mast-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ===== v29.1 — NORMIV GROUP 3-division bar (mobile first screen) ===== */
+.group-bar{background:#063F3D;color:rgba(255,255,255,.78);border-bottom:1px solid rgba(200,168,106,.35)}
+.group-bar-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px;min-height:40px;padding:6px 0;font-size:12px;letter-spacing:.02em}
+.gb-label{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#D8BE86}
+.group-bar a,.gb-current{text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.group-bar a span,.gb-current span{font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.45)}
+.group-bar a{color:rgba(255,255,255,.72)}
+.group-bar a:hover{color:#fff}
+.gb-current{color:#fff;font-weight:700;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.gb-current span{color:#D8BE86}
+@media (max-width:640px){.group-bar-inner{justify-content:flex-start;gap:4px 14px;font-size:11px}}
 </style>
 
 </head>
 
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<nav class="group-bar" aria-label="노르미브 그룹 부문">
+  <div class="wrap group-bar-inner">
+    <span class="gb-label">NORMIV GROUP</span>
+    <a href="../../">노르미브 솔루션 <span>SOLUTIONS</span></a>
+    <span class="gb-current" aria-current="page">노르미브 뉴스 <span>NEWS</span></span>
+    <a href="../../entertainment/">노르미브 엔터테인먼트 <span>ENTERTAINMENT</span></a>
+  </div>
+</nav>
 
 <header class="masthead">
   <div class="mast-top">

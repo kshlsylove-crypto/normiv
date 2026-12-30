@@ -1757,3 +1757,50 @@ h1, h2, h3, h4 { margin: 0; }
   .header-cta { padding: 7px 8px; font-size: 10.5px; }
   .lang-switch { font-size: 10.5px; }
 }
+
+/* ==========================================================================
+   v29.1 — Mobile quick menu bar (≤ 960px only; desktop v29 unchanged)
+   Shown right under the header row on phones:
+   그룹 · 솔루션 · 무료 도구 · 뉴스 · 엔터 · 문의  (EN: Group · Solutions · Tools · News · Entertainment · Contact)
+   ========================================================================== */
+.mobile-quicknav-bar { display: none; }
+
+@media (max-width: 960px) {
+  .mobile-quicknav-bar {
+    display: block;
+    border-top: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, .5);
+  }
+  .mobile-quicknav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .mobile-quicknav::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .mobile-quicknav a {
+    flex: none;
+    padding: 7px 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-decoration: none;
+  }
+  .mobile-quicknav a:first-child { padding-left: 0; }
+  .mobile-quicknav a:active { color: var(--ink); }
+  .mobile-quicknav a.mq-news { color: var(--pine); font-weight: 700; }
+  .mobile-quicknav a.mq-ent { color: var(--gold-deep); font-weight: 700; }
+  .mobile-quicknav .mq-dot { flex: none; color: var(--gold); opacity: .7; font-size: 12px; line-height: 1; }
+  /* anchor jumps clear the taller sticky header (header row + quick menu) */
+  .section[id],
+  .section [id],
+  [id="tools"] { scroll-margin-top: 118px; }
+}
