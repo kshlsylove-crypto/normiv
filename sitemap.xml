@@ -38,6 +38,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://normiv.pages.dev/entertainment/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/entertainment/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/entertainment/"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://normiv.pages.dev/news/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/"/>
