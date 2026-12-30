@@ -130,6 +130,24 @@ a{color:var(--teal)}
 /* language visibility */
 html[lang="ko"] .i18n-en{display:none}
 html[lang="en"] .i18n-ko{display:none}
+/* affiliate picks */
+.aff{margin:34px 0 6px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow)}
+.aff-eyebrow{margin:0 0 4px;font-size:.72rem;letter-spacing:.16em;color:var(--gold-deep);font-weight:700}
+.aff-title{font-family:var(--serif);font-size:1.2rem;margin:0 0 14px}
+.aff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.aff-card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.aff-rank{position:absolute;top:14px;right:16px;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--gold-deep)}
+.aff-card h3{font-size:1rem;line-height:1.4;margin:0;padding-right:34px}
+.aff-card h3 small{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-top:2px}
+.aff-spec{list-style:none;margin:0;padding:0;font-size:.84rem;color:var(--muted)}
+.aff-spec li{padding:2px 0 2px 12px;position:relative}
+.aff-spec li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.aff-price{margin:0;font-size:.82rem;font-weight:600;color:var(--teal-deep)}
+.aff-btn{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;background:var(--teal);color:#fff;font-weight:700;font-size:.9rem;padding:10px 14px;border-radius:999px}
+.aff-btn:hover{background:var(--teal-dark)}
+.aff-note{margin:12px 0 0;font-size:.78rem;color:var(--muted)}
+.aff-disclosure{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--gold);background:#FBF7EE;border-radius:0 10px 10px 0;font-size:.8rem;color:var(--ink)}
+.aff-disclosure strong{display:block;font-size:.74rem;letter-spacing:.06em;color:var(--gold-deep);margin-bottom:2px}
 @media (max-width:720px){
   .header-cta{display:none}
   .field-row{grid-template-columns:1fr}
@@ -137,6 +155,8 @@ html[lang="en"] .i18n-ko{display:none}
   .result{grid-template-columns:1fr}
   .calc-body{padding:20px 16px}
   .hero{padding:30px 0 8px}
+  .aff{padding:18px 14px}
+  .aff-grid{grid-template-columns:1fr}
 }
 </style>
 <script type="application/ld+json">
@@ -419,6 +439,55 @@ html[lang="en"] .i18n-ko{display:none}
         <span class="i18n-en">A digital solution studio building automation, data, document and free web tools.</span>
         <br><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
       </div>
+    </div>
+
+    <div class="aff" id="affiliate">
+      <p class="aff-eyebrow i18n-ko">여행 준비 참고 (쿠팡 파트너스 제휴)</p>
+      <p class="aff-eyebrow i18n-en">TRAVEL PREP PICKS · COUPANG PARTNERS AFFILIATE</p>
+      <h2 class="aff-title i18n-ko">100Wh 이하 여행용 보조배터리 2종</h2>
+      <h2 class="aff-title i18n-en">Two carry-on power banks under 100Wh</h2>
+      <div class="aff-grid">
+        <article class="aff-card">
+          <span class="aff-rank">01</span>
+          <h3 class="i18n-ko">보바 22.5W 휴대용 보조배터리 20,000mAh<small>VA-121 · 블루</small></h3>
+          <h3 class="i18n-en">VOVA 22.5W Power Bank 20,000mAh<small>VA-121 · Blue</small></h3>
+          <ul class="aff-spec i18n-ko">
+            <li>20,000mAh · 최대 22.5W (USB-C 20W PD)</li>
+            <li>정격 3.85V · 77Wh 표기 → 100Wh 이하</li>
+            <li>113×68.5×21mm · 약 307g · 3포트</li>
+          </ul>
+          <ul class="aff-spec i18n-en">
+            <li>20,000mAh · up to 22.5W (USB-C 20W PD)</li>
+            <li>Rated 3.85V · 77Wh printed → under 100Wh</li>
+            <li>113×68.5×21mm · about 307g · 3 ports</li>
+          </ul>
+          <p class="aff-price i18n-ko">2026-12-30 확인 참고가 42,900원 · 로켓배송</p>
+          <p class="aff-price i18n-en">Reference price checked 30 Dec 2026: 42,900 won · Rocket delivery</p>
+          <a class="aff-btn" href="https://link.coupang.com/a/jThHLomH1g" target="_blank" rel="nofollow sponsored noopener"><span class="i18n-ko">쿠팡에서 보기 →</span><span class="i18n-en">View on Coupang →</span></a>
+        </article>
+        <article class="aff-card">
+          <span class="aff-rank">02</span>
+          <h3 class="i18n-ko">스토리링크 10,000mAh 미니 보조배터리 22.5W<small>퍼플 · 투명 파우치</small></h3>
+          <h3 class="i18n-en">STORYLiNK 10,000mAh Mini Power Bank 22.5W<small>Purple · clear pouch</small></h3>
+          <ul class="aff-spec i18n-ko">
+            <li>10,000mAh · 최대 22.5W (USB-C 20W PD) · 2포트</li>
+            <li>3.7V 기준 약 37Wh (계산값) → 100Wh 이하</li>
+            <li>60×73×26.4mm · 175g · 3C CCC · KC 안전확인</li>
+          </ul>
+          <ul class="aff-spec i18n-en">
+            <li>10,000mAh · up to 22.5W (USB-C 20W PD) · 2 ports</li>
+            <li>≈37Wh at 3.7V (calculated) → under 100Wh</li>
+            <li>60×73×26.4mm · 175g · 3C CCC · KC safety certification</li>
+          </ul>
+          <p class="aff-price i18n-ko">2026-12-30 확인 참고가 28,400원 · 로켓배송</p>
+          <p class="aff-price i18n-en">Reference price checked 30 Dec 2026: 28,400 won · Rocket delivery</p>
+          <a class="aff-btn" href="https://link.coupang.com/a/jThKp6OVMq" target="_blank" rel="nofollow sponsored noopener"><span class="i18n-ko">쿠팡에서 보기 →</span><span class="i18n-en">View on Coupang →</span></a>
+        </article>
+      </div>
+      <p class="aff-note i18n-ko">가격·재고·옵션은 쿠팡에서 확인하세요. 제품에 표기된 Wh가 있으면 그 값을 우선하고, 최종 반입 기준은 항공사 안내를 따르세요.</p>
+      <p class="aff-note i18n-en">Check price, stock and options on Coupang. If the product prints Wh, use that value first; the final rule follows your airline.</p>
+      <p class="aff-disclosure"><strong class="i18n-ko">쿠팡 파트너스 제휴 고지</strong><strong class="i18n-en">Coupang Partners affiliate disclosure</strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="aff-note i18n-en">The Korean sentence above is the statutory disclosure: this post is part of Coupang Partners activity, and a commission may be paid to us.</p>
     </div>
     <p class="brandline i18n-ko"><a href="https://normiv.pages.dev/">노르미브 허브</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">정산하는 날</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/weekly-holiday-pay/">주휴수당 계산기</a> · 문의 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
     <p class="brandline i18n-en"><a href="https://normiv.pages.dev/en/">Normiv hub</a> · <a href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">Jeongsan-day</a> · <a href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">Invoice Chaser</a> · <a href="https://normiv.pages.dev/tools/weekly-holiday-pay/">Weekly Holiday Pay Calculator</a> · Contact <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
