@@ -49,9 +49,25 @@
     <loc>https://normiv.pages.dev/news/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/news/vol-05/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/vol-05/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-05/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/news/vol-04/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/vol-04/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-04/"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://normiv.pages.dev/news/vol-03/</loc>
