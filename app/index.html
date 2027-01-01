@@ -80,6 +80,10 @@ img{display:block}
 .hero-eb{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#BFE5E1}
 .hero-h{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
 .hero-sub{margin:0 0 16px;font-size:12.5px;font-weight:400;line-height:1.5;color:rgba(255,255,255,.85);word-break:keep-all}
+.hero-install{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 14px;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#00645E;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-install:active{background:#E3EFED}
+.hero-install svg{width:15px;height:15px;flex:none}
+.hero-install.is-installed{background:rgba(255,255,255,.2);color:#fff}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .hstat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:9px 2px 8px;border-radius:13px;
   background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
@@ -190,6 +194,10 @@ img{display:block}
 .drw-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--faint);text-decoration:none;
   color:var(--ink);font-size:14.5px;font-weight:500;-webkit-tap-highlight-color:transparent}
 .drw-item:active{background:#F7F5EF}
+button.drw-item{width:100%;border:0;border-bottom:1px solid var(--faint);background:transparent;font-family:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.drw-item.is-chat{color:var(--teal);font-weight:700}
+.drw-item.is-chat .drw-ico{background:var(--teal);color:#fff}
+.drw-live{flex:none;margin-left:6px;padding:2px 6px;border-radius:999px;background:#E3EFED;color:#00645E;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:1.4}
 .drw-item.is-cur{color:var(--teal);font-weight:700}
 .drw-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center}
 .drw-ico .ic{width:18px;height:18px}
@@ -239,6 +247,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
       <p class="hero-eb">NORMIV · 노르미브</p>
       <h1 class="hero-h" id="hero-h">일상을 돕는 실용 도구</h1>
       <p class="hero-sub">무료 계산기와 오늘의 뉴스, 실무 템플릿을 한 손에.</p>
+      <button type="button" class="hero-install" data-nv-install aria-label="앱 설치"><svg class="nv-install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg><span class="nv-install-tx">앱 설치</span></button>
       <div class="hero-stats">
         <a class="hstat" href="/news/vol-06/">
           <span class="hstat-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg></span>
@@ -440,6 +449,12 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     <a class="drw-item" href="/store/">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg></span><span class="drw-lb">스토어 (크몽 · Gumroad)</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
+    <button class="drw-item is-chat" type="button" id="nvDrawerChat">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.6H9.6L5 19.6V16H4z"/><path d="M8.4 10.2h.01M12 10.2h.01M15.6 10.2h.01"/></svg></span><span class="drw-lb">실시간 상담 열기</span><span class="drw-live">LIVE</span><span class="drw-chev" aria-hidden="true">›</span>
+    </button>
+    <button class="drw-item" type="button" id="nvDrawerInstall" data-nv-install aria-label="앱 설치">
+      <span class="drw-ico"><svg class="nv-install-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg></span><span class="drw-lb"><span class="nv-install-tx">앱 설치</span></span><span class="drw-chev" aria-hidden="true">›</span>
+    </button>
     <a class="drw-item" href="/entertainment/#fortune">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></span><span class="drw-lb">오늘의 운세 · 엔터</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
@@ -473,6 +488,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
   var ov = document.getElementById('nvDrawerOv');
   var openBtn = document.getElementById('nvDrawerOpen');
   var closeBtn = document.getElementById('nvDrawerClose');
+  var chatBtn = document.getElementById('nvDrawerChat');
   var toastEl = document.getElementById('nvToast');
   var toastTimer = null;
 
@@ -482,6 +498,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     drawer.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     html.classList.add('nv-drawer-open');
+    if (window.NormivChat && window.NormivChat.hide) window.NormivChat.hide();
     try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
   }
   function closeDrawer() {
@@ -491,8 +508,13 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     drawer.setAttribute('aria-hidden', 'true');
     openBtn.setAttribute('aria-expanded', 'false');
     html.classList.remove('nv-drawer-open');
+    if (window.NormivChat && window.NormivChat.show) window.NormivChat.show();
     try { openBtn.focus({ preventScroll: true }); } catch (e) {}
   }
+  if (chatBtn) chatBtn.addEventListener('click', function () {
+    closeDrawer();
+    if (window.NormivChat && window.NormivChat.open) window.NormivChat.open();
+  });
   openBtn.addEventListener('click', openDrawer);
   closeBtn.addEventListener('click', closeDrawer);
   ov.addEventListener('click', closeDrawer);

@@ -1813,3 +1813,37 @@ h1, h2, h3, h4 { margin: 0; }
   [id="tools"],
   #contact { scroll-margin-top: 118px; }
 }
+
+/* ==========================================================================
+   v35 — 앱 설치 버튼 (PWA · 0원) — 허브 상단 헤더 + 히어로
+   ========================================================================== */
+button.header-cta {
+  font-family: var(--sans);
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1.2;
+}
+.header-cta.is-install {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+.header-cta.is-install:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+.header-cta.is-install svg { width: 13px; height: 13px; flex: none; }
+.header-cta.is-installed { background: #E3EFED; border-color: #C9DEDA; color: #00645E; }
+button.btn { font-family: var(--sans); -webkit-appearance: none; appearance: none; }
+.btn-primary[data-nv-install] { box-shadow: 0 14px 30px -16px rgba(0, 100, 94, .6); }
+
+@media (max-width: 640px) {
+  .header-right { gap: 7px; }
+  .header-cta.is-install { padding: 6px 8px; font-size: 10.5px; gap: 4px; }
+  .header-cta.is-install svg { width: 12px; height: 12px; }
+  .header-cta .hc-long { display: none; }
+  .header-cta { padding: 6px 8px; font-size: 10.5px; }
+}
+@media (max-width: 380px) {
+  .lang-switch { display: none; }
+}
