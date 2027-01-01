@@ -1847,3 +1847,25 @@ button.btn { font-family: var(--sans); -webkit-appearance: none; appearance: non
 @media (max-width: 380px) {
   .lang-switch { display: none; }
 }
+
+/* ==========================================================================
+   v36 — 포털형 통합검색 · 실시간 날씨 · 메일/포털 바로가기 독 (허브 전용 보정)
+   컴포넌트 기본 스타일은 search.js가 주입(nv-portal-style), 여기서는 허브(/) 크기만 조정
+   ========================================================================== */
+.nv-portal[data-nvp-variant="hub"] { padding: 22px 0 20px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-inner { max-width: 880px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-form { padding: 7px 8px 7px 18px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-ico { width: 21px; height: 21px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-input { height: 50px; font-size: 17px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-submit { height: 46px; padding: 0 26px; font-size: 14.5px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-chip { padding: 7px 13px; font-size: 12.5px; }
+.nv-portal[data-nvp-variant="hub"] .nvp-title { font-size: 14.5px; }
+@media (max-width: 640px) {
+  .nv-portal[data-nvp-variant="hub"] { padding: 12px 0 12px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-form { padding: 4px 5px 4px 13px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-ico { width: 18px; height: 18px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-input { height: 42px; font-size: 15px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-submit { height: 38px; padding: 0 16px; font-size: 12.5px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-chip { padding: 6px 11px; font-size: 12px; }
+  .nv-portal[data-nvp-variant="hub"] .nvp-title { font-size: 13.5px; }
+}

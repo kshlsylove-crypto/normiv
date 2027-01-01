@@ -268,6 +268,43 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
       </div>
     </section>
 
+    <!-- v36 포털형 통합검색 · 날씨 · 바로가기 -->
+    <section class="nv-portal nv-portal--app" id="nvPortal" data-nvp-variant="app" aria-label="노르미브 통합 검색">
+      <div class="nvp-inner">
+        <div class="nvp-wx" data-nvp-weather aria-live="polite"><span class="nvp-wx-load">날씨 불러오는 중…</span></div>
+        <div class="nvp-wrap" data-nvp-wrap>
+          <form class="nvp-form" data-nvp-form role="search" action="/news/" method="get" autocomplete="off">
+            <svg class="nvp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.7 4.7"/></svg>
+            <input class="nvp-input" data-nvp-input type="search" name="q" placeholder="무엇을 찾으세요? 예: 주휴수당, 고용보험 80만원, 엑셀 자동화" aria-label="노르미브 통합 검색" aria-controls="nvpPanel" aria-expanded="false" enterkeyhint="search">
+            <button class="nvp-submit" type="submit">검색</button>
+          </form>
+          <div class="nvp-panel" id="nvpPanel" data-nvp-panel role="region" aria-label="검색 결과" hidden></div>
+        </div>
+        <div class="nvp-chips" data-nvp-chips role="group" aria-label="인기 검색어">
+          <span class="nvp-chips-lb">인기</span>
+          <button type="button" class="nvp-chip" data-nvp-q="주휴수당">주휴수당</button>
+          <button type="button" class="nvp-chip" data-nvp-q="고용보험 80만원">고용보험 80만원</button>
+          <button type="button" class="nvp-chip" data-nvp-q="연말정산">연말정산</button>
+          <button type="button" class="nvp-chip" data-nvp-q="월세 세액공제">월세 세액공제</button>
+          <button type="button" class="nvp-chip" data-nvp-q="보조배터리 100Wh">보조배터리 100Wh</button>
+          <button type="button" class="nvp-chip" data-nvp-q="오늘의 운세">오늘의 운세</button>
+        </div>
+        <ul class="nvp-value" aria-label="왜 노르미브인가">
+          <li><strong>광고 없는 3초 답</strong><span>블로그 광고·낚시 없이 공식 법령·기관 근거만</span></li>
+          <li><strong>검색 → 바로 계산</strong><span>뉴스 해설과 무료 계산기·실무 템플릿을 한 번에</span></li>
+          <li><strong>가입·비용 0원</strong><span>로그인 없이 즉시 사용, 필요 시 홈 화면 1초 설치</span></li>
+        </ul>
+        <nav class="nvp-dock" aria-label="메일 · 자주 쓰는 포털 바로가기">
+          <span class="nvp-dock-lb">메일·포털</span>
+          <a href="https://mail.google.com" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-gmail" aria-hidden="true">G</span>Gmail</a>
+          <a href="https://mail.naver.com" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-naver" aria-hidden="true">N</span>네이버 메일</a>
+          <a href="https://mail.daum.net" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-daum" aria-hidden="true">D</span>다음 메일</a>
+          <a href="https://www.gov.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-gov" aria-hidden="true">정</span>정부24</a>
+          <a href="https://www.hometax.go.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-ht" aria-hidden="true">홈</span>홈택스</a>
+        </nav>
+      </div>
+    </section>
+
     <!-- 원형 퀵 아이콘 4개 -->
     <nav class="quick" aria-label="빠른 도구">
       <a class="qitem" href="/tools/weekly-holiday-pay/">
@@ -480,6 +517,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
 <div class="toast" id="nvToast" role="status" aria-live="polite"></div>
 
 <script src="/pwa.js" defer></script>
+<script src="/search.js" defer></script>
 <script>
 (function () {
   'use strict';
