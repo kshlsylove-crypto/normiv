@@ -5,7 +5,7 @@
   "description": "일상 속 돈·법령·생활정보를 쉽고 정확하게 — 무료 계산기, 노르미브 뉴스, 실무 템플릿",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "/?source=pwa",
+  "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FAF9F5",

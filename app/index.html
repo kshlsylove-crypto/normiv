@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노르미브 (Normiv) 앱 홈 — 무료 도구 · 오늘의 뉴스 · 실무 템플릿</title>
+<meta name="description" content="노르미브 앱 홈 — 무료 계산기 4종, 오늘의 픽 노르미브 뉴스 Vol.06, 추천 실무 템플릿과 엔터·회사소개를 한 손에. 설치 없이 바로 쓰는 실용 도구.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/app/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="노르미브 (Normiv) 앱 홈 — 무료 도구 · 오늘의 뉴스 · 실무 템플릿">
+<meta property="og:description" content="무료 계산기 4종, 오늘의 픽 노르미브 뉴스 Vol.06, 추천 실무 템플릿을 한 손에.">
+<meta property="og:url" content="https://normiv.pages.dev/app/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="노르미브 (Normiv) 앱 홈">
+<meta name="twitter:description" content="무료 계산기 4종, 오늘의 뉴스, 실무 템플릿을 한 손에.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노르미브">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "노르미브 (Normiv)",
+  "url": "https://normiv.pages.dev/app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "노르미브 앱 홈 — 무료 계산기, 오늘의 뉴스, 실무 템플릿, 엔터테인먼트 바로가기",
+  "isPartOf": {"@type": "WebSite", "name": "노르미브 (Normiv)", "url": "https://normiv.pages.dev/"}
+}
+</script>
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-tint:#F6F1E6;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --faint:#EFECE4;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block}
+.ic{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{max-width:720px;margin:0 auto;position:relative}
+
+/* ---------- top app bar ---------- */
+.appbar{position:sticky;top:0;z-index:800;display:grid;grid-template-columns:46px 1fr 46px;align-items:center;
+  height:56px;padding:0 8px;background:rgba(250,249,245,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.ab-btn{width:42px;height:42px;border:0;border-radius:12px;background:transparent;color:var(--teal-deep);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.ab-btn:active{background:#ECEAE2}
+.ab-brand{justify-self:center;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--teal-deep)}
+.ab-brand img{width:26px;height:26px;border-radius:7px}
+.ab-word{font-size:15px;font-weight:800;letter-spacing:.18em;line-height:1}
+
+/* ---------- hero summary banner ---------- */
+.app-main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative;overflow:hidden;margin:12px 14px 0;border-radius:20px;padding:20px 16px 16px;color:#fff;
+  background:linear-gradient(140deg,#007A72 0%,#00645E 40%,#004A46 100%);
+  box-shadow:0 14px 30px -14px rgba(6,63,61,.55)}
+.hero::before{content:"";position:absolute;right:-46px;top:-58px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero>*{position:relative;z-index:1}
+.hero-eb{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#BFE5E1}
+.hero-h{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
+.hero-sub{margin:0 0 16px;font-size:12.5px;font-weight:400;line-height:1.5;color:rgba(255,255,255,.85);word-break:keep-all}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hstat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:9px 2px 8px;border-radius:13px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.hstat:active{background:rgba(255,255,255,.22)}
+.hstat-ico{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.hstat-ico .ic{width:19px;height:19px}
+.hstat-lb{font-size:11px;font-weight:500;line-height:1.25;letter-spacing:-.01em;text-align:center;word-break:keep-all}
+
+/* ---------- round quick icons ---------- */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 14px 2px}
+.qitem{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.qcircle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(6,63,61,.06)}
+.qcircle .ic{width:25px;height:25px}
+.q-teal{background:#E3EFED;color:#00645E}
+.q-blue{background:#E8EFF8;color:#2F5B8E}
+.q-gold{background:#FBF1DD;color:#8A6A2A}
+.q-green{background:#E9F1E6;color:#3E6B3A}
+.qlb{font-size:12.5px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.qitem:active .qcircle{transform:scale(.96)}
+
+/* ---------- 2x2 white tile grid ---------- */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 14px 0}
+.tile{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 13px 13px;border-radius:16px;background:var(--white);
+  border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 8px 18px -14px rgba(6,63,61,.22);-webkit-tap-highlight-color:transparent}
+.tile:active{background:#FBFAF6}
+.tile-top{display:flex;align-items:center;justify-content:space-between}
+.tile-ico{width:34px;height:34px;border-radius:10px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.tile-ico .ic{width:19px;height:19px}
+.tile-go{font-size:15px;line-height:1;color:#B3B9BF}
+.tile-t{font-size:14.5px;font-weight:700;line-height:1.25;letter-spacing:-.015em;word-break:keep-all}
+.tile-d{font-size:11.5px;font-weight:400;line-height:1.4;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+
+/* ---------- horizontal quick links ---------- */
+.qlinks{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qlinks::-webkit-scrollbar{display:none;width:0;height:0}
+.qlink{flex:none;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);color:#3E4750;text-decoration:none;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap}
+.qlink:active{background:#F1EFE8}
+
+/* 4 free tools (2x2 compact) */
+.tools2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool2{display:flex;flex-direction:column;gap:2px;min-width:0;padding:13px 13px 12px;border-radius:14px;background:var(--white);
+  border:1px solid var(--line);text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.tool2:active{background:#FBFAF6}
+.tool2-t{font-size:13.5px;font-weight:700;line-height:1.3;letter-spacing:-.015em;word-break:keep-all}
+.tool2-d{font-size:11px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.tool2-go{margin-top:6px;font-size:11.5px;font-weight:700;line-height:1;color:var(--teal)}
+
+/* ---------- sections ---------- */
+.sec{padding:20px 14px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.sec-t{margin:0;font-size:16px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.sec-more{font-size:12px;font-weight:500;color:var(--teal);text-decoration:none;white-space:nowrap}
+
+/* today's pick */
+.pick{position:relative;display:block;overflow:hidden;padding:16px 16px 15px 18px;border-radius:18px;background:var(--white);
+  border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 10px 22px -16px rgba(6,63,61,.3);-webkit-tap-highlight-color:transparent}
+.pick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.pick-badge{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;background:var(--teal-tint);
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+.pick-t{margin:0 0 6px;font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:-.015em;word-break:keep-all}
+.pick-d{margin:0 0 12px;font-size:12.5px;font-weight:400;line-height:1.55;color:var(--muted);word-break:keep-all}
+.pick-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;background:var(--teal);color:#fff;
+  font-size:13px;font-weight:700;line-height:1}
+
+/* store preview cards */
+.plist{display:flex;flex-direction:column;gap:10px}
+.pcard{display:flex;flex-direction:column;gap:8px;padding:14px 14px 13px;border-radius:16px;background:var(--white);border:1px solid var(--line)}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pcard-t{margin:0;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.pcard-price{flex:none;font-size:13px;font-weight:700;color:var(--teal-deep);white-space:nowrap;line-height:1.4}
+.pcard-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--muted)}
+.pill{display:inline-block;padding:3px 7px;border-radius:6px;background:var(--gold-tint);color:var(--gold-deep);font-size:10px;font-weight:700;letter-spacing:.04em}
+.pcard-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:var(--white);
+  border:1px solid rgba(0,100,94,.4);color:var(--teal);font-size:12.5px;font-weight:500;line-height:1;text-decoration:none}
+.pcard-btn:active{background:var(--teal-tint)}
+
+/* menu list card */
+.mlist{border-radius:18px;background:var(--white);border:1px solid var(--line);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--faint);text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.mrow:first-child{border-top:0}
+.mrow:active{background:#FBFAF6}
+.mrow-ico{flex:none;width:38px;height:38px;border-radius:12px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.mrow-ico .ic{width:20px;height:20px}
+.mrow-tx{flex:1 1 auto;min-width:0}
+.mrow-t{display:block;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.mrow-d{display:block;margin-top:1px;font-size:11.5px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.mrow-go{flex:none;color:#B3B9BF;font-size:18px;line-height:1}
+
+.foot{padding:22px 14px 0;text-align:center;font-size:11px;letter-spacing:.08em;color:#9AA1A9;line-height:1.7}
+
+/* ---------- left slide drawer ---------- */
+.drw-ov{position:fixed;inset:0;z-index:9700;background:rgba(8,26,25,.5);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.drw-ov.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:9750;width:min(84vw,318px);display:flex;flex-direction:column;background:var(--white);
+  box-shadow:10px 0 34px rgba(6,63,61,.26);transform:translateX(-105%);visibility:hidden;
+  transition:transform .28s cubic-bezier(.22,.61,.36,1),visibility 0s linear .28s}
+.drawer.is-open{transform:translateX(0);visibility:visible;transition:transform .28s cubic-bezier(.22,.61,.36,1),visibility 0s}
+.drw-head{flex:none;display:flex;align-items:center;gap:12px;padding:24px 16px 18px;color:#fff;
+  background:linear-gradient(140deg,#007A72 0%,#00645E 45%,#004A46 100%)}
+.drw-head img{width:44px;height:44px;border-radius:12px;background:var(--ivory)}
+.drw-brand{font-size:15px;font-weight:800;letter-spacing:.18em;line-height:1.2}
+.drw-brand small{display:block;margin-top:3px;font-size:11.5px;font-weight:400;letter-spacing:.12em;color:rgba(255,255,255,.85)}
+.drw-x{margin-left:auto;flex:none;width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.18);
+  color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}
+.drw-x:active{background:rgba(255,255,255,.3)}
+.drw-nav{flex:1 1 auto;overflow-y:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.drw-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--faint);text-decoration:none;
+  color:var(--ink);font-size:14.5px;font-weight:500;-webkit-tap-highlight-color:transparent}
+.drw-item:active{background:#F7F5EF}
+.drw-item.is-cur{color:var(--teal);font-weight:700}
+.drw-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.drw-ico .ic{width:18px;height:18px}
+.drw-lb{flex:1 1 auto;min-width:0;line-height:1.3;word-break:keep-all}
+.drw-chev{flex:none;color:#B3B9BF;font-size:18px;line-height:1}
+.drw-foot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--faint);
+  font-size:11px;letter-spacing:.06em;color:#9AA1A9;text-align:center}
+html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9800;max-width:calc(100vw - 40px);
+  padding:10px 16px;border-radius:999px;background:#1B1F24;color:#fff;font-size:12.5px;font-weight:400;line-height:1.4;text-align:center;
+  opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s ease,transform .2s ease}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:359px){
+  .hero-h{font-size:20px}
+  .hstat-lb{font-size:10.5px}
+  .qlb{font-size:12px}
+  .tile-t{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .drawer,.drw-ov,.toast{transition:none}
+}
+</style>
+</head>
+<body class="nv-app-shell">
+<div class="shell">
+
+  <header class="appbar">
+    <button class="ab-btn" type="button" id="nvDrawerOpen" aria-label="메뉴 열기" aria-controls="nvDrawer" aria-expanded="false">
+      <svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="ab-brand" href="/app/" aria-label="노르미브 앱 홈">
+      <img src="/icons/icon-192.png" alt="" width="26" height="26">
+      <span class="ab-word">NORMIV</span>
+    </a>
+    <button class="ab-btn" type="button" id="nvShare" aria-label="공유하기">
+      <svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.6 7.2-4.2M8.4 13.4l7.2 4.2"/></svg>
+    </button>
+  </header>
+
+  <main class="app-main" id="main">
+
+    <!-- 히어로 요약 배너 -->
+    <section class="hero" aria-labelledby="hero-h">
+      <p class="hero-eb">NORMIV · 노르미브</p>
+      <h1 class="hero-h" id="hero-h">일상을 돕는 실용 도구</h1>
+      <p class="hero-sub">무료 계산기와 오늘의 뉴스, 실무 템플릿을 한 손에.</p>
+      <div class="hero-stats">
+        <a class="hstat" href="/news/vol-06/">
+          <span class="hstat-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg></span>
+          <span class="hstat-lb">뉴스 Vol.06</span>
+        </a>
+        <a class="hstat" href="/tools/">
+          <span class="hstat-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.4h.01M12 11.4h.01M15.5 11.4h.01M8.5 15.2h.01M12 15.2h.01M15.5 15.2h.01M8.5 18.4h7"/></svg></span>
+          <span class="hstat-lb">무료 도구 4</span>
+        </a>
+        <a class="hstat" href="/store/">
+          <span class="hstat-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg></span>
+          <span class="hstat-lb">스토어</span>
+        </a>
+        <a class="hstat" href="/entertainment/">
+          <span class="hstat-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></span>
+          <span class="hstat-lb">엔터/운세</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 원형 퀵 아이콘 4개 -->
+    <nav class="quick" aria-label="빠른 도구">
+      <a class="qitem" href="/tools/weekly-holiday-pay/">
+        <span class="qcircle q-teal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.6 12h.01M17.4 12h.01"/></svg></span>
+        <span class="qlb">주휴수당</span>
+      </a>
+      <a class="qitem" href="/tools/powerbank-check/">
+        <span class="qcircle q-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="15.5" height="8" rx="2"/><path d="M21 10.5v3"/><path d="M11.4 9.6 9.4 12.4h2.6l-1.6 2.6"/></svg></span>
+        <span class="qlb">배터리Wh</span>
+      </a>
+      <a class="qitem" href="/news/">
+        <span class="qcircle q-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg></span>
+        <span class="qlb">뉴스</span>
+      </a>
+      <a class="qitem" href="/store/">
+        <span class="qcircle q-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg></span>
+        <span class="qlb">스토어</span>
+      </a>
+    </nav>
+
+    <!-- 2x2 화이트 타일 그리드 -->
+    <nav class="tiles" aria-label="바로가기">
+      <a class="tile" href="/entertainment/#fortune">
+        <span class="tile-top"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></span><span class="tile-go" aria-hidden="true">→</span></span>
+        <span class="tile-t">오늘의 운세</span>
+        <span class="tile-d">매일 바뀌는 운세와 행운 숫자</span>
+      </a>
+      <a class="tile" href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">
+        <span class="tile-top"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span><span class="tile-go" aria-hidden="true">↗</span></span>
+        <span class="tile-t">정산하는 날</span>
+        <span class="tile-d">입금·정산일을 한눈에 관리</span>
+      </a>
+      <a class="tile" href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">
+        <span class="tile-top"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3.5 10.5 14"/><path d="M21 3.5 14.5 21l-4-7-7-4z"/></svg></span><span class="tile-go" aria-hidden="true">↗</span></span>
+        <span class="tile-t">Invoice Chaser</span>
+        <span class="tile-d">미수금 인보이스 독촉 메일</span>
+      </a>
+      <a class="tile" href="/">
+        <span class="tile-top"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5.5L12 3v18"/><path d="M12 9h8v12"/><path d="M7.5 8.5h1.5M7.5 12h1.5M7.5 15.5h1.5M15.5 12.5h1.5M15.5 16h1.5"/><path d="M3 21h18"/></svg></span><span class="tile-go" aria-hidden="true">→</span></span>
+        <span class="tile-t">회사소개</span>
+        <span class="tile-d">노르미브 공식 소개서</span>
+      </a>
+    </nav>
+
+    <!-- 가로 1행 빠른 링크 -->
+    <nav class="qlinks" aria-label="빠른 링크">
+      <a class="qlink" href="/news/">전체뉴스</a>
+      <a class="qlink" href="/store/#kmong-993018">급여대장</a>
+      <a class="qlink" href="/tools/year-end-deduction-check/">연말정산</a>
+      <a class="qlink" href="/briefings/">브리핑</a>
+      <a class="qlink" href="/entertainment/">엔터</a>
+      <a class="qlink" href="mailto:globalbriefdaily1@gmail.com">문의</a>
+    </nav>
+
+    <!-- 무료 도구 4종 -->
+    <section class="sec" aria-labelledby="tools-t">
+      <div class="sec-head">
+        <h2 class="sec-t" id="tools-t">무료 도구 4종</h2>
+        <a class="sec-more" href="/tools/">도구 전체 →</a>
+      </div>
+      <div class="tools2">
+        <a class="tool2" href="/tools/weekly-holiday-pay/">
+          <span class="tool2-t">주휴수당 계산기</span>
+          <span class="tool2-d">시급·근로시간으로 바로 계산</span>
+          <span class="tool2-go">계산기 열기 →</span>
+        </a>
+        <a class="tool2" href="/tools/rent-tax-credit/">
+          <span class="tool2-t">월세 세액공제 계산기</span>
+          <span class="tool2-d">2026·2027년 귀속 공제액</span>
+          <span class="tool2-go">계산기 열기 →</span>
+        </a>
+        <a class="tool2" href="/tools/year-end-deduction-check/">
+          <span class="tool2-t">연말정산 누락 점검</span>
+          <span class="tool2-d">11문항 체크리스트</span>
+          <span class="tool2-go">점검 시작 →</span>
+        </a>
+        <a class="tool2" href="/tools/powerbank-check/">
+          <span class="tool2-t">보조배터리 Wh 판별기</span>
+          <span class="tool2-d">기내 반입 가능 여부 확인</span>
+          <span class="tool2-go">판별기 열기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 오늘의 픽 -->
+    <section class="sec" aria-labelledby="pick-t">
+      <div class="sec-head">
+        <h2 class="sec-t" id="pick-t">오늘의 픽</h2>
+        <a class="sec-more" href="/news/">전체 뉴스 →</a>
+      </div>
+      <a class="pick" href="/news/vol-06/">
+        <span class="pick-badge">NORMIV NEWS · Vol.06</span>
+        <span class="pick-t" style="display:block">알바·단시간 근로자 고용보험,<br>월 보수 80만 원</span>
+        <span class="pick-d" style="display:block">2027년 1월 1일부터 고용보험 가입 기준이 월 60시간에서 월 보수 80만 원으로 바뀝니다. 1분 요약으로 핵심만 확인하세요.</span>
+        <span class="pick-btn">1분 요약 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <!-- 추천 실무 템플릿 / 스토어 미리보기 -->
+    <section class="sec" aria-labelledby="store-t">
+      <div class="sec-head">
+        <h2 class="sec-t" id="store-t">추천 실무 템플릿</h2>
+        <a class="sec-more" href="/store/">스토어 전체 →</a>
+      </div>
+      <div class="plist">
+        <article class="pcard">
+          <div class="pcard-top">
+            <h3 class="pcard-t">알바 급여대장 주휴수당 자동 엑셀 2026-2027</h3>
+            <span class="pcard-price">9,000원~</span>
+          </div>
+          <div class="pcard-meta"><span class="pill">크몽</span><span>급여대장 템플릿</span></div>
+          <a class="pcard-btn" href="https://kmong.com/gig/993018" target="_blank" rel="noopener">보러 가기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="pcard">
+          <div class="pcard-top">
+            <h3 class="pcard-t">연말정산 공제 누락 11항목 점검+서류+경정청구 가이드</h3>
+            <span class="pcard-price">9,000원~</span>
+          </div>
+          <div class="pcard-meta"><span class="pill">크몽</span><span>연말정산 점검 리포트</span></div>
+          <a class="pcard-btn" href="https://kmong.com/gig/998388" target="_blank" rel="noopener">보러 가기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="pcard">
+          <div class="pcard-top">
+            <h3 class="pcard-t">Invoice Chaser Pro Pack</h3>
+            <span class="pcard-price">$9</span>
+          </div>
+          <div class="pcard-meta"><span class="pill">Gumroad</span><span>미수금 독촉 메일 12종 · 템플릿 팩</span></div>
+          <a class="pcard-btn" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener">보러 가기 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 엔터 · 회사소개 · 문의 -->
+    <section class="sec" aria-labelledby="more-t">
+      <div class="sec-head">
+        <h2 class="sec-t" id="more-t">엔터 · 회사소개 · 문의</h2>
+      </div>
+      <nav class="mlist" aria-label="엔터 회사소개 문의">
+        <a class="mrow" href="/entertainment/">
+          <span class="mrow-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></span>
+          <span class="mrow-tx"><span class="mrow-t">노르미브 엔터테인먼트</span><span class="mrow-d">오리지널 스티커 · 오늘의 운세 · 쇼츠</span></span>
+          <span class="mrow-go" aria-hidden="true">›</span>
+        </a>
+        <a class="mrow" href="/">
+          <span class="mrow-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg></span>
+          <span class="mrow-tx"><span class="mrow-t">공식 회사소개서</span><span class="mrow-d">노르미브 그룹 · 솔루션 · 실적 한눈에</span></span>
+          <span class="mrow-go" aria-hidden="true">›</span>
+        </a>
+        <a class="mrow" href="mailto:globalbriefdaily1@gmail.com">
+          <span class="mrow-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span>
+          <span class="mrow-tx"><span class="mrow-t">문의하기</span><span class="mrow-d">이메일로 편하게 문의해 주세요</span></span>
+          <span class="mrow-go" aria-hidden="true">›</span>
+        </a>
+      </nav>
+    </section>
+
+    <p class="foot">NORMIV · 노르미브<br>일상을 돕는 실용 도구</p>
+  </main>
+</div>
+
+<!-- 좌측 슬라이드 드로어 -->
+<div class="drw-ov" id="nvDrawerOv" aria-hidden="true"></div>
+<aside class="drawer" id="nvDrawer" role="dialog" aria-modal="true" aria-labelledby="nvDrawerTitle" aria-hidden="true">
+  <div class="drw-head">
+    <img src="/icons/icon-192.png" alt="" width="44" height="44">
+    <div class="drw-brand" id="nvDrawerTitle">NORMIV<small>노르미브</small></div>
+    <button class="drw-x" type="button" id="nvDrawerClose" aria-label="메뉴 닫기">×</button>
+  </div>
+  <nav class="drw-nav" aria-label="전체 메뉴">
+    <a class="drw-item is-cur" href="/app/" aria-current="page">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.2V21h13V9.2"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="drw-lb">앱 홈</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/news/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg></span><span class="drw-lb">노르미브 뉴스</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/tools/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.4h.01M12 11.4h.01M15.5 11.4h.01M8.5 15.2h.01M12 15.2h.01M15.5 15.2h.01M8.5 18.4h7"/></svg></span><span class="drw-lb">무료 웹 도구</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/store/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg></span><span class="drw-lb">스토어 (크몽 · Gumroad)</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/entertainment/#fortune">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></span><span class="drw-lb">오늘의 운세 · 엔터</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/briefings/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v13h-15z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></svg></span><span class="drw-lb">브리핑</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg></span><span class="drw-lb">공식 회사소개서</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/normiv_company_profile_ko.pdf" download>
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg></span><span class="drw-lb">회사소개서 PDF</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/en/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></span><span class="drw-lb">영문 허브 (EN)</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="mailto:globalbriefdaily1@gmail.com">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><span class="drw-lb">문의하기</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+  </nav>
+  <div class="drw-foot">NORMIV · 노르미브</div>
+</aside>
+
+<div class="toast" id="nvToast" role="status" aria-live="polite"></div>
+
+<script src="/pwa.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var drawer = document.getElementById('nvDrawer');
+  var ov = document.getElementById('nvDrawerOv');
+  var openBtn = document.getElementById('nvDrawerOpen');
+  var closeBtn = document.getElementById('nvDrawerClose');
+  var toastEl = document.getElementById('nvToast');
+  var toastTimer = null;
+
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    ov.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    html.classList.add('nv-drawer-open');
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains('is-open')) return;
+    drawer.classList.remove('is-open');
+    ov.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    html.classList.remove('nv-drawer-open');
+    try { openBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  ov.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1900);
+  }
+  var shareBtn = document.getElementById('nvShare');
+  shareBtn.addEventListener('click', function () {
+    var url = 'https://normiv.pages.dev/app/';
+    if (navigator.share) {
+      navigator.share({ title: '노르미브 (Normiv)', text: '일상을 돕는 실용 도구 — 무료 계산기와 오늘의 뉴스', url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(url);
+      });
+      return;
+    }
+    copyLink(url);
+  });
+  function copyLink(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요'); }, function () { toast(url); });
+    } else {
+      toast(url);
+    }
+  }
+})();
+</script>
+</body>
+</html>

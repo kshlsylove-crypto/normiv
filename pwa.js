@@ -1,8 +1,10 @@
-/* 노르미브 (Normiv) PWA — 서비스 워커 등록 + 「앱처럼 홈 화면에 추가」 안내 배너 (v33)
-   - 방해되지 않는 하단 슬림 배너(팝업 아님) · 닫으면 7일간 숨김(localStorage)
-   - 이미 앱(standalone)으로 실행 중이면 표시하지 않음
-   - Android/Chrome: beforeinstallprompt 이벤트 기반 설치 버튼
-   - iOS Safari: "공유 → 홈 화면에 추가" 한 줄 안내 */
+/* 노르미브 (Normiv) PWA — v34
+   1) 서비스 워커 등록 + 「앱처럼 홈 화면에 추가」 슬림 배너(설치 가능 시)
+   2) 고정 하단 5탭 앱 바 (홈 · 뉴스 · 도구 · 스토어 · 전체)
+      - 모바일 폭(≤768px) 또는 앱(standalone) 실행에서만 표시 (데스크톱 웹 디자인 보존)
+      - 현재 경로에 맞춰 활성 탭 #00645E 강조
+   3) 「전체」 탭 → 바텀시트(전체 메뉴: 회사소개서·PDF·엔터·영문 허브·브리핑·문의·홈 화면에 설치)
+   - 외부 라이브러리 0 · 자체 인라인 CSS 주입 · 모든 링크는 같은 출처(http) */
 (function () {
   'use strict';
 
@@ -16,6 +18,7 @@
   var HIDE_MS = 7 * 24 * 60 * 60 * 1000;
   var deferredPrompt = null;
   var banner = null;
+  var lastInstallTrigger = null;
 
   function isStandalone() {
     try {
@@ -39,13 +42,98 @@
     } catch (e) {}
   }
 
+  /* ---------- SVG icons (단색 인라인, currentColor) ---------- */
+  function svg(inner, size) {
+    return '<svg viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) +
+      '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      inner + '</svg>';
+  }
+  var IC = {
+    home: svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.2V21h13V9.2"/><path d="M9.5 21v-6h5v6"/>'),
+    news: svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/>'),
+    tools: svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.4h.01M12 11.4h.01M15.5 11.4h.01M8.5 15.2h.01M12 15.2h.01M15.5 15.2h.01M8.5 18.4h7"/>'),
+    store: svg('<path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/>'),
+    more: svg('<rect x="4" y="4" width="6.4" height="6.4" rx="1.6"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.6"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.6"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.6"/>'),
+    spark: svg('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/>'),
+    doc: svg('<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/>'),
+    pdf: svg('<path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/>'),
+    brief: svg('<path d="M4.5 5.5h15v13h-15z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/>'),
+    globe: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>'),
+    mail: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>'),
+    install: svg('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11.2l3 3 3-3"/>')
+  };
+
+  /* ---------- i18n (한국어 / English) ---------- */
+  var LANG = (document.documentElement.lang || 'ko').toLowerCase().indexOf('en') === 0 ? 'en' : 'ko';
+  var TXT = {
+    ko: {
+      tabbar: '앱 메뉴',
+      tabs: [
+        { key: 'home', label: '홈', href: '/app/', icon: 'home' },
+        { key: 'news', label: '뉴스', href: '/news/', icon: 'news' },
+        { key: 'tools', label: '도구', href: '/tools/', icon: 'tools' },
+        { key: 'store', label: '스토어', href: '/store/', icon: 'store' },
+        { key: 'more', label: '전체', icon: 'more' }
+      ],
+      sheetTitle: '전체 메뉴',
+      sheetClose: '메뉴 닫기',
+      sheetItems: [
+        { label: '앱 홈', href: '/app/', icon: 'home' },
+        { label: '노르미브 뉴스', href: '/news/', icon: 'news' },
+        { label: '무료 웹 도구', href: '/tools/', icon: 'tools' },
+        { label: '스토어 (크몽 · Gumroad)', href: '/store/', icon: 'store' },
+        { label: '오늘의 운세 · 엔터', href: '/entertainment/#fortune', icon: 'spark' },
+        { label: '브리핑', href: '/briefings/', icon: 'brief' },
+        { label: '공식 회사소개서', href: '/', icon: 'doc' },
+        { label: '회사소개서 PDF', href: '/normiv_company_profile_ko.pdf', icon: 'pdf', download: true },
+        { label: '영문 허브 (EN)', href: '/en/', icon: 'globe' },
+        { label: '문의하기', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+      ],
+      install: '홈 화면에 설치',
+      installHint: '브라우저 메뉴의 ‘홈 화면에 추가’를 선택하세요',
+      close: '닫기',
+      foot: 'NORMIV · 노르미브 — 일상을 돕는 실용 도구'
+    },
+    en: {
+      tabbar: 'App menu',
+      tabs: [
+        { key: 'home', label: 'Home', href: '/app/', icon: 'home' },
+        { key: 'news', label: 'News', href: '/news/', icon: 'news' },
+        { key: 'tools', label: 'Tools', href: '/tools/', icon: 'tools' },
+        { key: 'store', label: 'Store', href: '/store/', icon: 'store' },
+        { key: 'more', label: 'More', icon: 'more' }
+      ],
+      sheetTitle: 'Menu',
+      sheetClose: 'Close menu',
+      sheetItems: [
+        { label: 'App Home', href: '/app/', icon: 'home' },
+        { label: 'Normiv News', href: '/news/', icon: 'news' },
+        { label: 'Free Web Tools', href: '/tools/', icon: 'tools' },
+        { label: 'Store (Kmong · Gumroad)', href: '/store/', icon: 'store' },
+        { label: 'Fortune · Entertainment', href: '/entertainment/#fortune', icon: 'spark' },
+        { label: 'Briefings', href: '/briefings/', icon: 'brief' },
+        { label: 'Official Company Profile', href: '/', icon: 'doc' },
+        { label: 'Company Profile PDF (EN)', href: '/normiv_company_profile_en.pdf', icon: 'pdf', download: true },
+        { label: 'Korean Hub (KO)', href: '/', icon: 'globe' },
+        { label: 'Contact', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+      ],
+      install: 'Install on home screen',
+      installHint: 'Use “Add to Home screen” in your browser menu',
+      close: 'Close',
+      foot: 'NORMIV — practical tools for everyday life'
+    }
+  };
+  var T = TXT[LANG];
+
+  /* ---------- CSS (tab bar + sheet + banner) ---------- */
   function injectStyle() {
     if (document.getElementById('nv-pwa-style')) return;
     var css = '' +
+      /* v33 install banner (offset above the tab bar on phones) */
       '.nv-pwa-banner{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);' +
       'width:min(560px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:10px;' +
       'padding:10px 12px 10px 14px;background:#FFFFFF;border:1px solid #E6E1D6;border-radius:14px;' +
-      'box-shadow:0 8px 24px rgba(6,63,61,.16);z-index:2147483000;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
+      'box-shadow:0 8px 24px rgba(6,63,61,.16);z-index:9400;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
       'color:#1B1F24;line-height:1.35;animation:nvPwaIn .28s ease-out}' +
       '@keyframes nvPwaIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}' +
       '.nv-pwa-banner[hidden]{display:none}' +
@@ -58,13 +146,73 @@
       '.nv-pwa-x{flex:0 0 auto;border:0;background:transparent;color:#5B6470;font-size:18px;line-height:1;' +
       'width:28px;height:28px;border-radius:999px;cursor:pointer;padding:0}' +
       '.nv-pwa-x:active{background:#EEF0F2}' +
-      '@media (max-width:380px){.nv-pwa-banner{gap:8px;padding:9px 10px 9px 12px}.nv-pwa-txt{font-size:12.5px}}';
+      '@media (max-width:380px){.nv-pwa-banner{gap:8px;padding:9px 10px 9px 12px}.nv-pwa-txt{font-size:12.5px}}' +
+      /* bottom tab bar — hidden by default (desktop web preserved) */
+      '.nv-tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9000;box-sizing:border-box;' +
+      'background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +
+      'border-top:1px solid #E6E1D6;box-shadow:0 -6px 20px rgba(6,63,61,.08);' +
+      'padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));' +
+      'font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,system-ui,sans-serif}' +
+      '.nv-tabbar-item{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;' +
+      'border:0;background:transparent;padding:4px 2px;min-height:46px;color:#6B747E;text-decoration:none;' +
+      'font:inherit;font-size:11px;font-weight:500;line-height:1.15;letter-spacing:-.01em;cursor:pointer;' +
+      '-webkit-tap-highlight-color:transparent;text-align:center;white-space:nowrap}' +
+      '.nv-tabbar-item svg{display:block;width:23px;height:23px;flex:none}' +
+      '.nv-tabbar-item:active{color:#004A46}' +
+      '.nv-tabbar-item.is-active{color:#00645E;font-weight:700}' +
+      '.nv-tabbar-item.is-active svg{stroke-width:2.1}' +
+      '@media (max-width:768px){.nv-tabbar{display:flex}}' +
+      '@media (display-mode:standalone){.nv-tabbar{display:flex}}' +
+      /* give page content room above the tab bar */
+      '@media (max-width:768px){html.nv-has-tabbar body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px)) !important}' +
+      'html.nv-has-tabbar.nv-app-shell body{padding-bottom:0 !important}' +
+      'html.nv-has-tabbar .mobile-quicknav-bar{display:none !important}' +
+      'html.nv-has-tabbar .news-bar{display:none !important}' +
+      'html.nv-has-tabbar .nv-pwa-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}' +
+      '@media (display-mode:standalone){html.nv-has-tabbar body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px)) !important}' +
+      'html.nv-has-tabbar.nv-app-shell body{padding-bottom:0 !important}' +
+      'html.nv-has-tabbar .mobile-quicknav-bar{display:none !important}' +
+      'html.nv-has-tabbar .news-bar{display:none !important}' +
+      'html.nv-has-tabbar .nv-pwa-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}' +
+      /* bottom sheet */
+      '.nv-sheet-ov{position:fixed;inset:0;background:rgba(8,26,25,.48);z-index:9500;opacity:0;pointer-events:none;transition:opacity .22s ease}' +
+      '.nv-sheet-ov.is-open{opacity:1;pointer-events:auto}' +
+      '.nv-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9600;box-sizing:border-box;background:#FFFFFF;' +
+      'border-radius:22px 22px 0 0;max-height:84vh;max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
+      'padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;' +
+      'transition:transform .26s cubic-bezier(.22,.61,.36,1),visibility 0s linear .26s;' +
+      'box-shadow:0 -12px 40px rgba(6,63,61,.24);color:#1B1F24;' +
+      'font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,system-ui,sans-serif}' +
+      '.nv-sheet.is-open{transform:translateY(0);visibility:visible;transition:transform .26s cubic-bezier(.22,.61,.36,1),visibility 0s}' +
+      '.nv-sheet-grip{width:40px;height:4px;border-radius:999px;background:#D8D3C7;margin:4px auto 8px}' +
+      '.nv-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 10px}' +
+      '.nv-sheet-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#063F3D}' +
+      '.nv-sheet-x{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:#F1EFE9;color:#3E4750;' +
+      'font-size:20px;line-height:1;cursor:pointer;font-family:inherit;padding:0}' +
+      '.nv-sheet-x:active{background:#E4E0D5}' +
+      '.nv-sheet-list{display:flex;flex-direction:column}' +
+      '.nv-sheet-item{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 4px;border-top:1px solid #EFECE4;' +
+      'color:#1B1F24;text-decoration:none;font:inherit;font-size:14.5px;font-weight:500;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;box-sizing:border-box;width:100%}' +
+      '.nv-sheet-item:active{background:#F7F5EF}' +
+      '.nv-sheet-ico{flex:none;width:34px;height:34px;border-radius:10px;background:#E3EFED;color:#00645E;display:flex;align-items:center;justify-content:center}' +
+      '.nv-sheet-ico svg{width:19px;height:19px}' +
+      '.nv-sheet-lb{flex:1 1 auto;min-width:0;line-height:1.3;word-break:keep-all}' +
+      '.nv-sheet-chev{flex:none;color:#B3B9BF;font-size:18px;line-height:1}' +
+      '.nv-sheet-install{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;' +
+      'border:0;border-radius:12px;padding:13px 14px;background:#00645E;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
+      '.nv-sheet-install[hidden],.nv-sheet-hint[hidden]{display:none}' +
+      '.nv-sheet-install:active{background:#004A46}' +
+      '.nv-sheet-install svg{width:19px;height:19px}' +
+      '.nv-sheet-hint{margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6B747E;text-align:center}' +
+      '.nv-sheet-foot{margin:12px 0 0;padding-top:10px;border-top:1px solid #EFECE4;font-size:11px;letter-spacing:.08em;color:#9AA1A9;text-align:center}' +
+      'html.nv-sheet-open,html.nv-sheet-open body{overflow:hidden}';
     var st = document.createElement('style');
     st.id = 'nv-pwa-style';
     st.textContent = css;
     document.head.appendChild(st);
   }
 
+  /* ---------- install banner (v33) ---------- */
   function removeBanner() {
     if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
     banner = null;
@@ -76,7 +224,7 @@
     banner = document.createElement('div');
     banner.className = 'nv-pwa-banner';
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', '홈 화면에 추가 안내');
+    banner.setAttribute('aria-label', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가 안내');
 
     var ico = document.createElement('img');
     ico.className = 'nv-pwa-ico';
@@ -88,24 +236,28 @@
     var txt = document.createElement('div');
     txt.className = 'nv-pwa-txt';
     if (mode === 'ios') {
-      txt.innerHTML = '홈 화면에 추가하면 앱처럼 열려요<small>하단 공유 버튼 → ‘홈 화면에 추가’를 누르세요</small>';
+      txt.innerHTML = LANG === 'en'
+        ? 'Add Normiv to your home screen<small>Tap Share → “Add to Home Screen”</small>'
+        : '홈 화면에 추가하면 앱처럼 열려요<small>하단 공유 버튼 → ‘홈 화면에 추가’를 누르세요</small>';
     } else {
-      txt.innerHTML = '노르미브를 앱처럼 홈 화면에 추가<small>한 번 눌러 설치하면 다음부터 앱처럼 열려요</small>';
+      txt.innerHTML = LANG === 'en'
+        ? 'Add Normiv to your home screen<small>One tap installs it as an app</small>'
+        : '노르미브를 앱처럼 홈 화면에 추가<small>한 번 눌러 설치하면 다음부터 앱처럼 열려요</small>';
     }
 
     var act = document.createElement('button');
     act.type = 'button';
     act.className = 'nv-pwa-act';
     if (mode === 'ios') {
-      act.textContent = '확인';
-      act.setAttribute('aria-label', '안내 닫기');
+      act.textContent = LANG === 'en' ? 'OK' : '확인';
+      act.setAttribute('aria-label', LANG === 'en' ? 'Close notice' : '안내 닫기');
       act.addEventListener('click', function () {
         hideFor7Days();
         removeBanner();
       });
     } else {
-      act.textContent = '추가';
-      act.setAttribute('aria-label', '홈 화면에 추가');
+      act.textContent = LANG === 'en' ? 'Add' : '추가';
+      act.setAttribute('aria-label', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가');
       act.addEventListener('click', function () {
         if (!deferredPrompt) return;
         var ev = deferredPrompt;
@@ -120,7 +272,7 @@
     x.type = 'button';
     x.className = 'nv-pwa-x';
     x.textContent = '×';
-    x.setAttribute('aria-label', '7일간 보지 않기');
+    x.setAttribute('aria-label', LANG === 'en' ? 'Hide for 7 days' : '7일간 보지 않기');
     x.addEventListener('click', function () {
       hideFor7Days();
       removeBanner();
@@ -133,18 +285,178 @@
     document.body.appendChild(banner);
   }
 
+  /* ---------- bottom tab bar + bottom sheet ---------- */
+  function activeKey(pathname) {
+    var p = pathname || '/';
+    if (p === '/app' || p.indexOf('/app/') === 0) return 'home';
+    if (p.indexOf('/news') === 0) return 'news';
+    if (p.indexOf('/tools') === 0) return 'tools';
+    if (p.indexOf('/store') === 0) return 'store';
+    return '';
+  }
+
+  var sheet = null, sheetOv = null, sheetOpener = null;
+
+  function buildSheet() {
+    if (sheet) return;
+    sheetOv = document.createElement('div');
+    sheetOv.className = 'nv-sheet-ov';
+    sheetOv.id = 'nvSheetOv';
+    sheetOv.setAttribute('aria-hidden', 'true');
+    sheetOv.addEventListener('click', closeSheet);
+
+    sheet = document.createElement('div');
+    sheet.className = 'nv-sheet';
+    sheet.id = 'nvSheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'nvSheetTitle');
+    sheet.setAttribute('aria-hidden', 'true');
+
+    var html = '<div class="nv-sheet-grip" aria-hidden="true"></div>' +
+      '<div class="nv-sheet-head"><h2 class="nv-sheet-title" id="nvSheetTitle">' + T.sheetTitle + '</h2>' +
+      '<button type="button" class="nv-sheet-x" id="nvSheetClose" aria-label="' + T.sheetClose + '">×</button></div>' +
+      '<div class="nv-sheet-list">';
+    T.sheetItems.forEach(function (it) {
+      var attrs = ' href="' + it.href + '"';
+      if (it.href.indexOf('http') === 0) attrs += ' target="_blank" rel="noopener"';
+      if (it.download) attrs += ' download';
+      html += '<a class="nv-sheet-item"' + attrs + '>' +
+        '<span class="nv-sheet-ico">' + IC[it.icon] + '</span>' +
+        '<span class="nv-sheet-lb">' + it.label + '</span>' +
+        '<span class="nv-sheet-chev" aria-hidden="true">›</span></a>';
+    });
+    html += '</div>' +
+      '<button type="button" class="nv-sheet-install" id="nvSheetInstall" hidden>' + IC.install + '<span>' + T.install + '</span></button>' +
+      '<p class="nv-sheet-hint" id="nvSheetInstallHint" hidden>' + T.installHint + '</p>' +
+      '<p class="nv-sheet-foot">' + T.foot + '</p>';
+    sheet.innerHTML = html;
+    document.body.appendChild(sheetOv);
+    document.body.appendChild(sheet);
+
+    sheet.querySelector('#nvSheetClose').addEventListener('click', closeSheet);
+    var instBtn = sheet.querySelector('#nvSheetInstall');
+    instBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      var ev = deferredPrompt;
+      deferredPrompt = null;
+      try { ev.prompt(); } catch (e) {}
+      hideFor7Days();
+      removeBanner();
+      closeSheet();
+    });
+  }
+
+  function refreshInstallRow() {
+    if (!sheet) return;
+    var btn = sheet.querySelector('#nvSheetInstall');
+    var hint = sheet.querySelector('#nvSheetInstallHint');
+    if (!btn || !hint) return;
+    var ua = window.navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var showHint = false;
+    if (isStandalone()) {
+      btn.hidden = true;
+      hint.hidden = true;
+    } else if (deferredPrompt) {
+      btn.hidden = false;
+      hint.hidden = true;
+    } else if (isIOS) {
+      btn.hidden = true;
+      hint.hidden = false;
+      showHint = true;
+    } else {
+      btn.hidden = true;
+      hint.hidden = false;
+      showHint = true;
+    }
+    if (!showHint) hint.hidden = true;
+  }
+
+  function openSheet(opener) {
+    buildSheet();
+    refreshInstallRow();
+    sheetOpener = opener || document.activeElement;
+    sheetOv.classList.add('is-open');
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('nv-sheet-open');
+    try { sheet.querySelector('#nvSheetClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function closeSheet() {
+    if (!sheet) return;
+    sheet.classList.remove('is-open');
+    sheetOv.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('nv-sheet-open');
+    if (sheetOpener && sheetOpener.focus) {
+      try { sheetOpener.focus({ preventScroll: true }); } catch (e) {}
+    }
+    sheetOpener = null;
+  }
+
+  function injectTabbar() {
+    if (document.querySelector('.nv-tabbar')) return;
+    injectStyle();
+    var htmlCl = document.documentElement.classList;
+    htmlCl.add('nv-has-tabbar');
+    if (document.body && document.body.classList.contains('nv-app-shell')) htmlCl.add('nv-app-shell');
+
+    var cur = activeKey(window.location.pathname);
+    var nav = document.createElement('nav');
+    nav.className = 'nv-tabbar';
+    nav.setAttribute('aria-label', T.tabbar);
+    var frag = '';
+    T.tabs.forEach(function (tb) {
+      var active = cur && tb.key === cur;
+      var cls = 'nv-tabbar-item' + (active ? ' is-active' : '');
+      if (tb.key === 'more') {
+        frag += '<button type="button" class="' + cls + '" data-nv-tab="more">' + IC[tb.icon] +
+          '<span class="nv-tabbar-lb">' + tb.label + '</span></button>';
+      } else {
+        frag += '<a class="' + cls + '" href="' + tb.href + '"' + (active ? ' aria-current="page"' : '') + '>' +
+          IC[tb.icon] + '<span class="nv-tabbar-lb">' + tb.label + '</span></a>';
+      }
+    });
+    nav.innerHTML = frag;
+    document.body.appendChild(nav);
+    var more = nav.querySelector('[data-nv-tab="more"]');
+    if (more) {
+      more.setAttribute('aria-haspopup', 'dialog');
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        if (sheet && sheet.classList.contains('is-open')) { closeSheet(); return; }
+        openSheet(more);
+        more.setAttribute('aria-expanded', 'true');
+      });
+    }
+    // keep aria-expanded in sync
+    var obs = function () {
+      if (more) more.setAttribute('aria-expanded', sheet && sheet.classList.contains('is-open') ? 'true' : 'false');
+    };
+    document.addEventListener('click', function () { window.setTimeout(obs, 0); }, true);
+  }
+
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
     showBanner('install');
+    refreshInstallRow();
   });
 
   window.addEventListener('appinstalled', function () {
     hideFor7Days();
     removeBanner();
+    refreshInstallRow();
   });
 
-  window.addEventListener('load', function () {
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet && sheet.classList.contains('is-open')) closeSheet();
+  });
+
+  function init() {
+    injectTabbar();
     if (isStandalone() || isHidden()) return;
     var ua = window.navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -152,5 +464,11 @@
     if (isSafari && !deferredPrompt) {
       window.setTimeout(function () { showBanner('ios'); }, 1600);
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
