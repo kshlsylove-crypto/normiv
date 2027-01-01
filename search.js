@@ -1,5 +1,11 @@
-/* 노르미브 (Normiv) v36 — 포털형 통합검색 · 실시간 날씨 · 메일·포털 바로가기 독
+/* 노르미브 (Normiv) v37 — 포털형 통합검색 · 실시간 날씨 · 메일·포털 독 · AI 도우미 · 외부 포털 검색
    0원 · 정적 search-index.json + 클라이언트 JS만으로 동작 (유료 API·서버·키 없음)
+   0) v37 — ✨ 노르미브 AI 도우미(0원 베타): 검색 패널의 「AI 도우미에게 물어보기」 버튼 →
+      Cloudflare Worker(Workers Free·Workers AI 무료 한도) POST /ask 호출 → 답변 카드
+      (AI 생성 안내 1줄 + 관련 노르미브 도구·뉴스 링크 + 실시간 상담 열기 + 외부 검색 버튼)
+      - 질문 200자 제한 · 대화 히스토리 없음(단일 질문) · 한도 소진/오류 시 대체 안내 + 상담·검색 버튼
+      - v37 — 결과 하단 항상: 네이버 · 구글 · 유튜브 원탭 검색 버튼
+      - v37 — 모바일 인기 검색어·독 가로 스크롤이 패널 오른쪽 밖으로 삐져나오던 문제 수정(음수 마진 제거)
    1) 통합검색: 허브(/) · 앱 홈(/app/) 대형 검색창, /tools/ · /news/ · /store/ 컴팩트 검색창
       - 한글 초성(ㅈㅎㅅㄷ) · 부분일치 · 띄어쓰기 무시 · 생활·실무 동의어 확장
       - 카테고리 필터(전체·뉴스·도구·스토어·엔터) + 일치 개수
@@ -112,6 +118,49 @@
       '.nvp-ask:active{background:#004A46}' +
       '.nvp-ask--ghost{background:#EAF4F2;color:#00645E}' +
       '.nvp-ask--ghost:active{background:#DAEBE8}' +
+      /* v37 — AI 도우미 바 · 답변 카드 */
+      '.nvp-ai-bar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 8px 7px 8px;border-radius:14px;background:linear-gradient(135deg,#0B4A46 0%,#00645E 100%);box-sizing:border-box;max-width:100%}' +
+      '.nvp-ai-open{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:10px;background:#fff;color:#004A46;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:10px 8px;cursor:pointer;line-height:1.25;word-break:keep-all;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-ai-open:active{background:#E3EFED}' +
+      '.nvp-ai-beta{flex:none;font-size:10px;font-weight:800;color:#063F3D;background:#FFE9A8;border-radius:999px;padding:3px 7px;line-height:1.4;white-space:nowrap}' +
+      '.nvp-ai-note{margin:0 2px 9px;font-size:11px;line-height:1.45;color:#566B6A;word-break:keep-all}' +
+      '.nvp-ai-card{border:1px solid #CFE3DF;border-radius:16px;background:#F6FBFA;padding:12px 11px 11px;box-sizing:border-box;max-width:100%}' +
+      '.nvp-ai-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}' +
+      '.nvp-ai-name{font-size:12.5px;font-weight:800;color:#063F3D;letter-spacing:-.01em}' +
+      '.nvp-ai-model{font-size:10.5px;color:#6B7F7E;word-break:break-all}' +
+      '.nvp-ai-q{margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.45;color:#0B4A46;word-break:keep-all}' +
+      '.nvp-ai-q b{color:#00645E;margin-right:4px}' +
+      '.nvp-ai-ans{margin:0;padding:10px 11px;border-radius:12px;background:#fff;border:1px solid #E0EBE8;font-size:13px;line-height:1.62;color:#1B1F24;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}' +
+      '.nvp-ai-load{display:flex;align-items:center;gap:8px;padding:12px 11px;border-radius:12px;background:#fff;border:1px solid #E0EBE8;font-size:12.5px;font-weight:600;color:#0B4A46;line-height:1.4}' +
+      '.nvp-ai-spin{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #CFE3DF;border-top-color:#00645E;animation:nvp-spin .8s linear infinite}' +
+      '@keyframes nvp-spin{to{transform:rotate(360deg)}}' +
+      '.nvp-ai-meta{margin:7px 2px 0;font-size:10.5px;line-height:1.45;color:#6B7F7E;word-break:keep-all}' +
+      '.nvp-ai-rel{margin-top:10px}' +
+      '.nvp-ai-rel-t{margin:0 2px 5px;font-size:11px;font-weight:800;color:#00645E;letter-spacing:.02em}' +
+      '.nvp-ai-rel-list{display:flex;flex-direction:column;gap:5px}' +
+      '.nvp-ai-rel-item{display:block;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #E0EBE8;text-decoration:none;color:#1B1F24;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-ai-rel-item:active{background:#EAF4F2}' +
+      '.nvp-ai-rel-cat{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:5px;vertical-align:1px}' +
+      '.nvp-ai-rel-ti{font-size:12.5px;font-weight:700;line-height:1.4;color:#14181D;word-break:keep-all}' +
+      '.nvp-ai-rel-go{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#00645E}' +
+      '.nvp-ai-acts{display:flex;gap:6px;margin-top:10px}' +
+      '.nvp-ai-act{flex:1 1 0;min-width:0;border:0;border-radius:11px;padding:11px 8px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-ai-act--chat{background:#00645E;color:#fff}' +
+      '.nvp-ai-act--chat:active{background:#004A46}' +
+      '.nvp-ai-act--back{background:#E7F1EF;color:#00645E}' +
+      '.nvp-ai-act--back:active{background:#D6E8E5}' +
+      /* v37 — 외부 포털 원탭 검색 (네이버·구글·유튜브) */
+      '.nvp-ext{margin-top:10px;padding-top:9px;border-top:1px solid #E7EEEC}' +
+      '.nvp-ext-lb{display:block;margin:0 2px 6px;font-size:11px;font-weight:800;color:#566B6A;letter-spacing:.02em}' +
+      '.nvp-ext-row{display:flex;flex-wrap:wrap;gap:6px}' +
+      '.nvp-extbtn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:9px 10px;border-radius:10px;border:1px solid #D6E4E1;background:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-extbtn:active{background:#EAF4F2}' +
+      '.nvp-ext-naver{color:#03A857;border-color:#BFE6CE}' +
+      '.nvp-ext-google{color:#1A73E8;border-color:#C7DCF7}' +
+      '.nvp-ext-youtube{color:#D93025;border-color:#F3C9C5}' +
+      /* v37 — /app/ 빠른 링크의 AI 도우미 버튼 */
+      '.qlink-ai{border:1px solid #A9D2CC;background:#EAF4F2;color:#00645E;font-family:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '.qlink-ai:active{background:#D6E8E5}' +
       /* compact search on sub pages (injected) */
       '.nvp-compact{max-width:720px;margin:0 auto;padding:12px 14px 0;box-sizing:border-box}' +
       '.nvp-compact-wrap{position:relative}' +
@@ -127,14 +176,14 @@
       '.nvp-wx-sub{font-size:11px}' +
       '.nvp-input{font-size:15px;height:40px}' +
       '.nvp-submit{height:38px;padding:0 15px;font-size:12.5px}' +
-      '.nvp-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:9px -14px 0;padding-left:14px;padding-right:14px}' +
+      '.nvp-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 0 2px;margin:9px 0 0;max-width:100%;box-sizing:border-box}' +
       '.nvp-chips::-webkit-scrollbar{display:none}' +
       '.nvp-value{flex-direction:column;gap:5px;margin-top:10px}' +
       '.nvp-value li{flex:none;display:flex;align-items:baseline;gap:7px;padding:6px 10px 6px 20px}' +
       '.nvp-value li::before{top:12px}' +
       '.nvp-value strong{flex:none;font-size:11.5px}' +
       '.nvp-value span{margin-top:0;font-size:11px}' +
-      '.nvp-dock{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:9px -14px 0;padding:0 14px 2px}' +
+      '.nvp-dock{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:9px 0 0;padding:0 0 2px;max-width:100%;box-sizing:border-box}' +
       '.nvp-dock::-webkit-scrollbar{display:none}' +
       '.nvp-dock a{font-size:11.5px;padding:4px 9px 4px 4px}' +
       '.nvp-panel-in{max-height:min(66vh,520px,var(--nvp-max,520px));padding:10px 10px 8px}' +
@@ -334,6 +383,165 @@
       '</div>';
   }
 
+  /* ======================================================================
+     4-B. v37 — 노르미브 AI 도우미 (0원 베타 · Cloudflare Workers AI)
+          + 외부 포털 원탭 검색 (네이버 · 구글 · 유튜브)
+     ====================================================================== */
+  var AI_ENDPOINT = 'https://normiv-ai-helper.globalbriefdaily1.workers.dev/ask';
+  var AI_MAX_Q = 200;
+  var AI_FALLBACK_MSG = '오늘 무료 AI 도우미 한도가 모두 찼어요. 아래 실시간 상담 또는 네이버·구글 검색을 이용해 주세요.';
+  var AI_ERR_MSG = 'AI 도우미에 연결하지 못했어요. 잠시 후 다시 시도하거나 실시간 상담을 이용해 주세요.';
+  var AI_STOP = { '어디': 1, '있어요': 1, '있나요': 1, '뭐예요': 1, '뭐에요': 1, '무엇': 1, '이거': 1, '그거': 1, '어떻게': 1, '얼마예요': 1, '얼마': 1, '알려줘': 1, '궁금해요': 1, '뭔가요': 1, '뭔지': 1, '하나요': 1, '되나요': 1, '인가요': 1, '있을까요': 1, '뭘': 1, '좀': 1, '해줘': 1, '알고': 1, '싶어요': 1 };
+  var AI = { state: 'idle', q: '', answer: '', model: '', error: '', seq: 0 };
+
+  function resetAI() {
+    AI.seq++;
+    AI.state = 'idle'; AI.q = ''; AI.answer = ''; AI.model = ''; AI.error = '';
+  }
+
+  /* 다른 곳에서 더 찾아보기 — 네이버 · 구글 · 유튜브 원탭 (항상 결과 하단) */
+  function extSearchHTML(q) {
+    var qq = encodeURIComponent(String(q || '').trim());
+    if (!qq) return '';
+    return '<div class="nvp-ext" data-nvp-ext>' +
+      '<span class="nvp-ext-lb">다른 곳에서 더 찾아보기</span>' +
+      '<div class="nvp-ext-row">' +
+      '<a class="nvp-extbtn nvp-ext-naver" data-nvp-ext-naver href="https://search.naver.com/search.naver?query=' + qq + '" target="_blank" rel="noopener">네이버에서 검색 →</a>' +
+      '<a class="nvp-extbtn nvp-ext-google" data-nvp-ext-google href="https://www.google.com/search?q=' + qq + '" target="_blank" rel="noopener">구글에서 검색 →</a>' +
+      '<a class="nvp-extbtn nvp-ext-youtube" data-nvp-ext-youtube href="https://www.youtube.com/results?search_query=' + qq + '" target="_blank" rel="noopener">유튜브에서 검색 →</a>' +
+      '</div></div>';
+  }
+
+  function aiBarHTML() {
+    return '<div class="nvp-ai-bar" data-nvp-ai-bar>' +
+      '<button type="button" class="nvp-ai-open" data-nvp-ai>✨ 노르미브 AI 도우미에게 물어보기</button>' +
+      '<span class="nvp-ai-beta">0원 베타</span>' +
+      '</div>';
+  }
+
+  function aiIdleHintHTML() {
+    return '<div class="nvp-ai-bar" data-nvp-ai-bar>' +
+      '<button type="button" class="nvp-ai-open" data-nvp-ai-focus>✨ 노르미브 AI 도우미에게 물어보기</button>' +
+      '<span class="nvp-ai-beta">0원 베타</span>' +
+      '</div>' +
+      '<p class="nvp-ai-note">검색창에 궁금한 점을 입력하면 AI가 노르미브 정보로 답해 드려요. (예: 주휴수당 계산기 어디 있어요?)</p>';
+  }
+
+  /* AI 답변과 관련된 노르미브 도구·뉴스·스토어 링크 (질문 문장에서 핵심 낱개만 뽑아 약하게 매칭) */
+  function relatedFor(q) {
+    if (!idx.data) return [];
+    var out = search(q);
+    if (!out.length) {
+      var toks = String(q || '').replace(/[?!.,…~"'“”‘’()·\[\]]/g, ' ').split(/\s+/).filter(function (t) {
+        return t && t.length >= 2 && !AI_STOP[t] && norm(t).length >= 2;
+      });
+      var seen = {}, acc = [];
+      toks.forEach(function (t) {
+        search(t).slice(0, 6).forEach(function (it) {
+          if (seen[it.url] == null) { seen[it.url] = acc.length; acc.push({ it: it, n: 1 }); }
+          else acc[seen[it.url]].n++;
+        });
+      });
+      acc.sort(function (a, b) { return b.n - a.n; });
+      out = acc.map(function (x) { return x.it; });
+    }
+    return out.slice(0, 3);
+  }
+
+  function aiCardHTML() {
+    var q = AI.q, h = '';
+    h += '<div class="nvp-ai-card" data-nvp-ai-card>';
+    h += '<div class="nvp-ai-head"><span class="nvp-ai-name">✨ 노르미브 AI 도우미</span><span class="nvp-ai-beta">0원 베타</span>' +
+      '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : 'AI 생성 안내') + '</span></div>';
+    h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(q) + '</p>';
+    if (AI.state === 'loading') {
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>노르미브 정보로 답을 만들고 있어요…</div>';
+    } else if (AI.state === 'answer') {
+      h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
+      h += '<p class="nvp-ai-meta">AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.</p>';
+    } else {
+      h += '<div class="nvp-ai-ans" data-nvp-ai-msg>' + esc(AI.error || AI_FALLBACK_MSG) + '</div>';
+    }
+    var rel = relatedFor(q);
+    if (rel.length) {
+      h += '<div class="nvp-ai-rel"><p class="nvp-ai-rel-t">관련 노르미브</p><div class="nvp-ai-rel-list">';
+      rel.forEach(function (it) {
+        var cat = CAT_LABEL[it.cat] ? it.cat : 'news';
+        var go = it.kind === 'tool' ? (it.cta || '바로 열기 →') : it.kind === 'store' ? '스토어에서 보기 →' : it.kind === 'ent' ? '바로 보기 →' : '해설 보기 →';
+        var attrs = ' href="' + esc(it.url) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : '');
+        h += '<a class="nvp-ai-rel-item" data-nvp-ai-rel' + attrs + '>' +
+          '<span class="nvp-ai-rel-cat nvp-cat--' + cat + '">' + CAT_LABEL[cat] + '</span>' +
+          '<span class="nvp-ai-rel-ti">' + esc(it.title) + '</span>' +
+          '<span class="nvp-ai-rel-go">' + esc(go) + '</span></a>';
+      });
+      h += '</div></div>';
+    }
+    h += '<div class="nvp-ai-acts">' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--chat" data-nvp-ask>실시간 상담 열기 →</button>' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--back" data-nvp-aiback>← 검색 결과로 돌아가기</button>' +
+      '</div>';
+    h += extSearchHTML(q);
+    h += '</div>';
+    return h;
+  }
+
+  function askAI(q) {
+    q = String(q || '').replace(/\s+/g, ' ').trim();
+    if (!q) { try { S.input.focus(); } catch (e) {} return; }
+    AI.seq++;
+    var mySeq = AI.seq;
+    AI.q = q; AI.answer = ''; AI.model = ''; AI.error = '';
+    if (q.length > AI_MAX_Q) {
+      AI.state = 'error';
+      AI.error = '질문은 200자 이하로 입력해 주세요. (현재 ' + q.length + '자) 짧게 줄여 다시 물어보거나, 아래 실시간 상담·검색 버튼을 이용해 주세요.';
+      if (S.open) render(); else openPanel();
+      return;
+    }
+    AI.state = 'loading';
+    if (S.open) render(); else openPanel();
+    var done = false;
+    var timer = window.setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (mySeq !== AI.seq) return;
+      AI.state = 'error'; AI.error = AI_ERR_MSG; render();
+    }, 22000);
+    fetch(AI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: null }; });
+    }).then(function (res) {
+      if (done) return;
+      done = true; window.clearTimeout(timer);
+      if (mySeq !== AI.seq) return;
+      var j = res.j || {};
+      if (j.ok && j.fallback) {
+        AI.state = 'error'; AI.error = j.message || AI_FALLBACK_MSG;
+      } else if (j.ok && j.answer) {
+        AI.state = 'answer'; AI.answer = String(j.answer); AI.model = j.model || '';
+      } else {
+        AI.state = 'error'; AI.error = j.message || AI_ERR_MSG;
+      }
+      render();
+    }).catch(function () {
+      if (done) return;
+      done = true; window.clearTimeout(timer);
+      if (mySeq !== AI.seq) return;
+      AI.state = 'error'; AI.error = AI_ERR_MSG; render();
+    });
+  }
+
+  function focusPortal() {
+    var box = document.querySelector('.nv-portal');
+    if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { box.scrollIntoView(); } }
+    if (S.input) {
+      try { S.input.focus({ preventScroll: true }); } catch (e) { S.input.focus(); }
+      if (!S.open) openPanel();
+    }
+  }
+
   /* 모바일: 패널이 화면·하단 5탭 바를 넘지 않도록 남은 높이를 --nvp-max 로 전달 */
   function fitPanel() {
     if (!S.panel || S.panel.hidden) return;
@@ -351,6 +559,12 @@
 
   function render() {
     if (!S.panel) return;
+    /* v37 — AI 도우미 답변 화면 (패널 전체를 답변 카드로) */
+    if (AI.state !== 'idle') {
+      S.panel.innerHTML = '<div class="nvp-panel-in" data-nvp-ai-view>' + aiCardHTML() + '</div>';
+      fitPanel();
+      return;
+    }
     var q = S.q, html = '';
     if (!q.trim()) {
       var d = idx.data;
@@ -361,6 +575,7 @@
           return '<button type="button" class="nvp-popbtn" data-nvp-q="' + esc(p.q) + '">' + esc(p.label) + '</button>';
         }).join('') + '</div>';
       }
+      html += aiIdleHintHTML();
       var rec = getRecent();
       if (rec.length) {
         html += '<div class="nvp-ph" style="padding-top:8px"><span class="nvp-ph-t">최근 검색어</span><span class="nvp-ph-c"><button type="button" class="nvp-wx-retry" data-nvp-clear-recent style="font-size:11px">지우기</button></span></div>';
@@ -405,13 +620,18 @@
     });
     html += '</div>';
 
+    /* v37 — 결과 상단: 노르미브 AI 도우미 0원 베타 버튼 */
+    html += aiBarHTML();
+
     if (!all.length) {
       html += '<div class="nvp-empty"><p class="nvp-empty-t">‘' + esc(q.trim()) + '’에 대한 검색 결과가 없어요</p>' +
         '<p class="nvp-empty-d">찾는 내용이 없나요? 실시간 상담으로 직접 물어보세요.</p></div>';
+      html += extSearchHTML(q);
       html += askHTML(true);
     } else if (!list.length) {
       html += '<div class="nvp-empty"><p class="nvp-empty-t">이 분류에는 결과가 없어요</p>' +
         '<p class="nvp-empty-d">다른 분류를 누르거나 실시간 상담으로 물어보세요.</p></div>';
+      html += extSearchHTML(q);
       html += askHTML(false);
     } else {
       html += '<div class="nvp-list" role="list">' + list.slice(0, MAX).map(function (it) {
@@ -420,6 +640,7 @@
       if (list.length > MAX) {
         html += '<p class="nvp-more">상위 ' + MAX + '건 표시 · 검색어를 더 구체적으로 입력해 보세요</p>';
       }
+      html += extSearchHTML(q);
       html += askHTML(false);
     }
     html += '</div>';
@@ -451,9 +672,11 @@
     S.open = false;
     if (S.panel) S.panel.hidden = true;
     if (S.input) S.input.setAttribute('aria-expanded', 'false');
+    if (AI.state !== 'idle') resetAI();
     chatShow();
   }
   function setQuery(q, focusInput) {
+    if (q !== S.q && AI.state !== 'idle') resetAI();
     S.q = q;
     if (S.input) { S.input.value = q; if (focusInput) { try { S.input.focus({ preventScroll: true }); } catch (e) {} } }
     S.cat = 'all';
@@ -482,6 +705,7 @@
     });
     input.addEventListener('input', function () {
       if (S.input.value !== S.q) S.cat = 'all';
+      if (S.input.value !== S.q && AI.state !== 'idle') resetAI();
       S.q = input.value;
       if (!idx.data) loadIndex().then(function () { if (S.open) render(); });
       if (!S.open) openPanel(); else render();
@@ -508,8 +732,22 @@
       }
     });
     panel.addEventListener('click', function (e) {
-      var t = e.target && e.target.closest ? e.target.closest('[data-nvp-cat],[data-nvp-ask],[data-nvp-q],[data-nvp-clear-recent],[data-nvp-hit]') : null;
+      var t = e.target && e.target.closest ? e.target.closest('[data-nvp-cat],[data-nvp-ask],[data-nvp-q],[data-nvp-clear-recent],[data-nvp-hit],[data-nvp-ai],[data-nvp-aiback],[data-nvp-ai-focus]') : null;
       if (!t) return;
+      if (t.hasAttribute('data-nvp-ai')) {
+        addRecent(S.q);
+        askAI(S.q);
+        return;
+      }
+      if (t.hasAttribute('data-nvp-aiback')) {
+        resetAI();
+        render();
+        return;
+      }
+      if (t.hasAttribute('data-nvp-ai-focus')) {
+        try { S.input.focus({ preventScroll: true }); } catch (er) {}
+        return;
+      }
       if (t.hasAttribute('data-nvp-cat')) {
         S.cat = t.getAttribute('data-nvp-cat');
         render();
@@ -551,6 +789,11 @@
 
   function bindGlobal() {
     document.addEventListener('click', function (e) {
+      var ai = e.target && e.target.closest ? e.target.closest('[data-nvp-ai-open]') : null;
+      if (ai) {
+        window.setTimeout(focusPortal, 60);
+        return;
+      }
       var t = e.target && e.target.closest ? e.target.closest('[data-nvp-q]') : null;
       if (t && !t.closest('[data-nvp-panel]')) {
         setQuery(t.getAttribute('data-nvp-q'), false);
@@ -720,6 +963,7 @@
      ====================================================================== */
   function init() {
     injectStyle();
+    window.NormivAI = { focus: focusPortal, ask: askAI };
     var forms = $$('[data-nvp-form]');
     forms.forEach(function (f) { bindPortal(f); });
     $$('[data-nvp-compact]').forEach(function (m) { buildCompact(m); });

@@ -1,8 +1,8 @@
-/* 노르미브 (Normiv) 서비스 워커 — v36 PWA · 앱 홈(/app/)·도구·스토어·통합검색 인덱스 프리캐시
+/* 노르미브 (Normiv) 서비스 워커 — v37 PWA · 앱 홈(/app/)·도구·스토어·통합검색 인덱스 프리캐시
    - HTML 문서: Network-first (실패 시 캐시 → /offline.html)
    - 정적 자산(CSS·JS·이미지·폰트·아이콘·search-index.json): Stale-while-revalidate
-   - 외부 도메인(tawk.to · api.open-meteo.com 포함) · POST 등 비-GET 요청 · 분석/결제/제휴 링크는 캐시하지 않음 */
-const CACHE_NAME = 'normiv-pwa-v4';
+   - 외부 도메인(tawk.to · api.open-meteo.com · normiv-ai-helper.globalbriefdaily1.workers.dev AI 도우미 API 포함) · POST 등 비-GET 요청 · 분석/결제/제휴 링크는 캐시하지 않음 */
+const CACHE_NAME = 'normiv-pwa-v5';
 // Cloudflare Pages는 /offline.html → /offline(308)로 정규화하므로 캐시 키는 최종 URL인 /offline을 쓴다.
 // (리다이렉트된 응답은 cache.addAll에서 거부되므로 리다이렉트 없는 최종 주소를 프리캐시한다.)
 const OFFLINE_URL = '/offline';

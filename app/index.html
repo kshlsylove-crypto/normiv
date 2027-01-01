@@ -351,6 +351,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
 
     <!-- 가로 1행 빠른 링크 -->
     <nav class="qlinks" aria-label="빠른 링크">
+      <button class="qlink qlink-ai" type="button" data-nvp-ai-open>✨ AI 도우미</button>
       <a class="qlink" href="/news/">전체뉴스</a>
       <a class="qlink" href="/store/#kmong-993018">급여대장</a>
       <a class="qlink" href="/tools/year-end-deduction-check/">연말정산</a>
@@ -486,6 +487,9 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     <a class="drw-item" href="/store/">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg></span><span class="drw-lb">스토어 (크몽 · Gumroad)</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
+    <button class="drw-item is-ai" type="button" id="nvDrawerAi" data-nvp-ai-open>
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6-4.6-1.7 4.6-1.7L12 3.5z"/><path d="M18.6 15.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg></span><span class="drw-lb">✨ AI 도우미 (0원 베타)</span><span class="drw-chev" aria-hidden="true">›</span>
+    </button>
     <button class="drw-item is-chat" type="button" id="nvDrawerChat">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.6H9.6L5 19.6V16H4z"/><path d="M8.4 10.2h.01M12 10.2h.01M15.6 10.2h.01"/></svg></span><span class="drw-lb">실시간 상담 열기</span><span class="drw-live">LIVE</span><span class="drw-chev" aria-hidden="true">›</span>
     </button>
@@ -552,6 +556,11 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
   if (chatBtn) chatBtn.addEventListener('click', function () {
     closeDrawer();
     if (window.NormivChat && window.NormivChat.open) window.NormivChat.open();
+  });
+  var aiBtn = document.getElementById('nvDrawerAi');
+  if (aiBtn) aiBtn.addEventListener('click', function () {
+    closeDrawer();
+    if (window.NormivAI && window.NormivAI.focus) window.NormivAI.focus();
   });
   openBtn.addEventListener('click', openDrawer);
   closeBtn.addEventListener('click', closeDrawer);
