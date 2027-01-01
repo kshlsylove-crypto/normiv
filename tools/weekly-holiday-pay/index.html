@@ -24,7 +24,11 @@
 <meta name="twitter:description" content="근로기준법 제55조·시행령 제30조 기준으로 주휴수당을 바로 계산하세요.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
-<link rel="apple-touch-icon" href="../../normiv_avatar_2_ivory_512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노르미브">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 :root{
   --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
@@ -933,5 +937,6 @@ function copySummary(){
   setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
 })();
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>

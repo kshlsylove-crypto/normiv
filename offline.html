@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오프라인 상태 — 노르미브 (Normiv)</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#00645E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{--ivory:#FAF9F5;--white:#FFFFFF;--teal:#00645E;--teal-dark:#004A46;--teal-deep:#063F3D;--gold:#B3996D;--ink:#1B1F24;--muted:#5B6470;--line:#E6E1D6}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;background:var(--ivory);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:min(460px,100%);background:var(--white);border:1px solid var(--line);border-radius:20px;padding:36px 28px 30px;text-align:center;box-shadow:0 14px 40px rgba(6,63,61,.08)}
+.logo{width:72px;height:72px;border-radius:16px;display:block;margin:0 auto 18px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--teal);margin:0 0 10px}
+h1{font-size:24px;line-height:1.35;margin:0 0 10px;letter-spacing:-.02em;color:var(--teal-deep)}
+p{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0 0 22px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 26px;font-size:14.5px;font-weight:700;font-family:inherit;background:var(--teal);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--teal-dark)}
+.link{display:block;margin-top:14px;font-size:13px;color:var(--teal);text-decoration:none;font-weight:600}
+.link:hover{text-decoration:underline}
+.brand{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="/icons/icon-192.png" alt="노르미브(Normiv) 로고" width="72" height="72">
+  <p class="eyebrow">NORMIV · OFFLINE</p>
+  <h1>오프라인 상태입니다</h1>
+  <p>인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br>이미 본 페이지는 연결이 되면 그대로 다시 열립니다.</p>
+  <button class="btn" type="button" onclick="window.location.reload()">다시 시도</button>
+  <a class="link" href="/">노르미브 홈으로 →</a>
+  <div class="brand">NORMIV · 노르미브</div>
+</main>
+</body>
+</html>
