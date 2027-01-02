@@ -27,6 +27,9 @@
   /* ---------- Tawk.to 무료 실시간 채팅 (v35) ---------- */
   var TAWK_EMBED = 'https://embed.tawk.to/6b376a4b9a0e4843176b91ce/1kb87edlo';
   var TAWK_DIRECT = 'https://tawk.to/chat/6b376a4b9a0e4843176b91ce/1kb87edlo?layout=modern';
+  /* v46 — /entertainment/worldcup/ 모바일 390px에서 하단 Tawk.to 말풍선이 「💚 좋아요」 원형 버튼 우측 가장자리를 가리던 문제:
+     이 페이지에서는 말풍선을 자동 로드하지 않는다(실시간 상담을 열 때 NormivChat.open()으로만 로드). */
+  var NO_AUTO_CHAT = /^\/entertainment\/worldcup(\/|$)/.test(String((window.location && window.location.pathname) || ''));
   var tawkRequested = false;
   var chatPending = false;
 
@@ -968,7 +971,7 @@
 
   function init() {
     injectTabbar();
-    loadChat();
+    if (!NO_AUTO_CHAT) loadChat();
     syncInstallLabels();
     statsVisitOnce();
     statsLoad();

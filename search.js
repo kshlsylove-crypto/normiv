@@ -193,6 +193,7 @@
       '.nvp-doctask:active{background:#004A46}' +
       '.nvp-docclear{flex:none;border:1px solid #C9DBD8;border-radius:999px;background:#fff;color:#3E5E5A;font-family:inherit;font-size:11.5px;font-weight:700;padding:7px 10px;line-height:1.15;cursor:pointer}' +
       '.nvp-docmsg{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.5;color:#7A4A12;background:#FBF3DF;border:1px solid #EBD9A8;border-radius:10px;padding:8px 10px;word-break:keep-all}' +
+      '.nvp-docmsg--load{color:#0B4A46;background:#E7F3F1;border-color:#CFE3DF}' +
       '.nvp-aidoc{margin:0 0 8px;font-size:11px;font-weight:700;color:#0B4A46;background:#E7F3F1;border-radius:8px;padding:6px 9px;word-break:break-all}' +
       /* mobile */
       '@media (max-width:640px){' +
@@ -490,7 +491,7 @@
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(AI.q) + '</p>';
     if (AI.doc) h += '<p class="nvp-aidoc">' + esc(AI.doc) + '</p>';
     if (AI.state === 'loading') {
-      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(AI.docKey ? L('doc.thinking', '✨ 노르미브 AI 도우미가 정리하고 있어요...') : L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
     } else if (AI.state === 'answer') {
       h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
       h += '<p class="nvp-ai-meta">' + esc(L('ai.meta', 'AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.')) + '</p>';
@@ -542,7 +543,7 @@
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(q) + '</p>';
     if (AI.doc) h += '<p class="nvp-aidoc">' + esc(AI.doc) + '</p>';
     if (AI.state === 'loading') {
-      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.autoLoading', '✨ 노르미브 AI 도우미가 답변을 찾고 있어요...')) + '</div>';
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(AI.docKey ? L('doc.thinking', '✨ 노르미브 AI 도우미가 정리하고 있어요...') : L('ai.autoLoading', '✨ 노르미브 AI 도우미가 답변을 찾고 있어요...')) + '</div>';
     } else if (AI.state === 'answer') {
       h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
       h += '<p class="nvp-ai-meta">' + esc(L('ai.meta', 'AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.')) + '</p>';
@@ -639,28 +640,32 @@
 
 
   /* ======================================================================
-     4-C. v44 — 검색 AI 창 문서 첨부 (요약 / 핵심 3줄 / 영어 번역)
-          · .txt · .md · .csv 만 브라우저 로컬에서 텍스트 추출(최대 3,000자 자동 절단)
-          · .pdf · .docx · .hwp 는 서버 미전송 원칙에 따라 안내만 표시
+     4-C. v46 — 검색 AI 창 문서 첨부 (요약 / 핵심 3줄 / 영어 번역)
+          · 브라우저 로컬 파싱(/assets/doc-parser.js · 로컬 벤더 번들)으로 확장:
+            TXT·MD·CSV 유지 + DOCX(워드) · HWPX(한글) · XLSX(엑셀) · PDF(텍스트형) · HWP(구형 5.0 시도)
+          · 최대 10MB · 추출은 브라우저에서만(앞 6,000자 상한) → AI에는 앞 3,000자 자동 절단 전달
           · 파일 원문은 서버에 저장하지 않는다 — 추출한 텍스트만 normiv-ai-helper에 전달
+          · 암호화·스캔 PDF·구형 HWP 실패는 깨진 문자 대신 정직한 안내(docCodeMessage)
      ====================================================================== */
   var DOC_MAX = 3000;
-  var DOC = { name: '', text: '', chars: 0, truncated: false, msg: '' };
+  var DOC = { name: '', text: '', chars: 0, truncated: false, msg: '', loading: false, note: '', seq: 0 };
 
   /* NORMIV_DOC_CORE_START — 순수 함수(quickjs 테스트 대상) */
-  var DOC_EXT_OK = { txt: 1, md: 1, csv: 1 };
-  var DOC_EXT_NO = { pdf: 1, docx: 1, hwp: 1, hwpx: 1 };
+  var DOC_EXT_TEXT = { txt: 1, md: 1, csv: 1 };
+  var DOC_EXT_BIN = { docx: 1, hwpx: 1, xlsx: 1, pdf: 1, hwp: 1 };
+  var DOC_EXT_OK = { txt: 1, md: 1, csv: 1, docx: 1, hwpx: 1, xlsx: 1, pdf: 1, hwp: 1 };
   var DOC_MAX_CHARS = 3000;
+  var DOC_MAX_FILE = 10 * 1024 * 1024;
   function docExt(name) {
     var m = /\.([a-z0-9]+)$/i.exec(String(name || ''));
     return m ? m[1].toLowerCase() : '';
   }
   function docAcceptable(name, mime) {
     var ext = docExt(name);
-    if (DOC_EXT_NO[ext]) return false;
     if (DOC_EXT_OK[ext]) return true;
-    return /^text\//i.test(String(mime || ''));
+    return /^text\/(plain|markdown|csv|x-markdown)/i.test(String(mime || ''));
   }
+  function docIsBinary(ext) { return !!DOC_EXT_BIN[ext]; }
   function normalizeDocText(raw) {
     return String(raw == null ? '' : raw).replace(/\r\n?/g, '\n')
       .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ')
@@ -678,8 +683,27 @@
     if (task === 'translate') return L('doc.task.translate', '영어 번역');
     return L('doc.task.summary', '요약');
   }
+  function docCodeMessage(code) {
+    var c = String(code || '');
+    if (c === 'unsupported') return L('doc.unsupported', '지원하지 않는 파일 형식이에요. DOCX·HWPX·XLSX·PDF·HWP·TXT·MD·CSV 파일을 올려 주세요.');
+    if (c === 'too_big') return L('doc.tooBig', '파일이 너무 커요. 10MB 이하 파일만 올릴 수 있어요.');
+    if (c === 'encrypted') return L('doc.encrypted', '암호나 배포용 설정으로 잠긴 문서는 읽을 수 없어요. 잠금을 해제한 파일로 올려 주세요.');
+    if (c === 'scan_pdf') return L('doc.scanPdf', '스캔 이미지 PDF는 글자 인식(OCR)이 필요해 현재 텍스트가 담긴 PDF만 바로 정리할 수 있어요.');
+    if (c === 'hwp_legacy') return L('doc.hwpLegacy', '구형 .hwp 파일은 한글에서 .hwpx 또는 .pdf로 저장해 올려 주시면 바로 정리해 드려요.');
+    if (c === 'empty') return L('doc.empty', '파일에 읽을 수 있는 텍스트가 없어요.');
+    return L('doc.parseErr', '문서를 읽지 못했어요. 다른 파일로 시도하거나 텍스트를 복사해 붙여 넣어 주세요.');
+  }
+  function docNote(meta) {
+    if (!meta) return '';
+    var parts = [];
+    if (meta.pages && meta.pagesRead && meta.pagesRead < meta.pages) parts.push(L('doc.pageCut', 'PDF 앞 10페이지까지만 읽음'));
+    if (meta.sheets && meta.sheetsRead && meta.sheetsRead < meta.sheets) parts.push(L('doc.sheetCut', '엑셀 앞 3개 시트까지만 읽음'));
+    else if (meta.rowsCut) parts.push(L('doc.rowCut', '시트당 앞 200행까지만 읽음'));
+    return parts.join(' · ');
+  }
   function resetDoc() {
-    DOC.name = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.msg = '';
+    DOC.seq++;
+    DOC.name = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.msg = ''; DOC.loading = false; DOC.note = '';
     renderDocBar();
   }
   function renderDocBar() {
@@ -689,14 +713,16 @@
       var btn = bar.querySelector('[data-nvp-doc-pick]');
       if (btn) btn.textContent = '📎 ' + L('doc.btn', '문서 요약·번역');
       var nt = bar.querySelector('.nvp-docnote');
-      if (nt) nt.textContent = L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (TXT·MD·CSV · 최대 3,000자)');
+      if (nt) nt.textContent = L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (DOCX·HWPX·XLSX·PDF·TXT·MD·CSV 지원)');
       var info = bar.querySelector('[data-nvp-docinfo]');
       if (!info) continue;
       var h = '';
-      if (DOC.msg) h += '<p class="nvp-docmsg">' + esc(DOC.msg) + '</p>';
+      if (DOC.loading) h += '<p class="nvp-docmsg nvp-docmsg--load">' + esc(DOC.msg || L('doc.loading', '📄 문서 내용을 브라우저에서 읽고 있어요...')) + '</p>';
+      else if (DOC.msg) h += '<p class="nvp-docmsg">' + esc(DOC.msg) + '</p>';
       if (DOC.text) {
         var meta = L('doc.loaded', '{name} · {n}자', { name: DOC.name, n: DOC.chars });
-        if (DOC.truncated) meta += ' · ' + L('doc.truncated', '3,000자로 자동 잘림');
+        if (DOC.truncated) meta += ' · ' + L('doc.truncated', '3,000자 초과 — 앞부분 기준으로 정리해요');
+        if (DOC.note) meta += ' · ' + DOC.note;
         h += '<span class="nvp-docname">📎 ' + esc(meta) + '</span>' +
           '<button type="button" class="nvp-doctask" data-nvp-doc-task="summary">' + esc(L('doc.task.summary', '요약')) + '</button>' +
           '<button type="button" class="nvp-doctask" data-nvp-doc-task="key3">' + esc(L('doc.task.key3', '핵심 3줄')) + '</button>' +
@@ -707,38 +733,99 @@
       info.hidden = !h;
     }
   }
-  function handleDocFile(file) {
-    if (!file) return;
-    DOC.msg = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.name = file.name || 'document';
-    if (!docAcceptable(file.name, file.type)) {
-      DOC.msg = L('doc.unsupported', '현재는 TXT·MD·CSV 파일 본문 바로 요약을 지원해요. PDF·문서 내용은 텍스트를 복사해 붙여 넣어 주세요.');
-      renderDocBar();
-      openPanel();
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function () {
-      var tr = truncateDoc(reader.result, DOC_MAX);
-      if (!tr.text) {
-        DOC.msg = L('doc.empty', '파일에 읽을 수 있는 텍스트가 없어요.');
-        renderDocBar();
-        openPanel();
-        return;
-      }
-      DOC.truncated = tr.truncated;
-      DOC.text = tr.text;
-      DOC.chars = tr.chars;
-      DOC.msg = '';
+  var docParserPromise = null;
+  function ensureDocParser() {
+    if (window.NormivDocParser) return Promise.resolve(window.NormivDocParser);
+    if (docParserPromise) return docParserPromise;
+    docParserPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = '/assets/doc-parser.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.NormivDocParser) resolve(window.NormivDocParser);
+        else { docParserPromise = null; reject(new Error('doc_parser')); }
+      };
+      s.onerror = function () { docParserPromise = null; reject(new Error('doc_parser_load')); };
+      document.head.appendChild(s);
+    });
+    return docParserPromise;
+  }
+  function applyDocResult(res) {
+    DOC.loading = false;
+    if (!res || !res.ok) {
+      DOC.msg = docCodeMessage(res && res.code);
       renderDocBar();
       openPanel();
       render();
-    };
-    reader.onerror = function () {
-      DOC.msg = L('doc.readErr', '파일을 읽지 못했어요. 다른 파일로 시도해 주세요.');
+      return;
+    }
+    var tr = truncateDoc(res.text, DOC_MAX);
+    if (!tr.text) {
+      DOC.msg = docCodeMessage('empty');
       renderDocBar();
       openPanel();
-    };
-    reader.readAsText(file);
+      render();
+      return;
+    }
+    DOC.truncated = tr.truncated;
+    DOC.text = tr.text;
+    DOC.chars = tr.chars;
+    DOC.note = docNote(res.meta);
+    DOC.msg = '';
+    renderDocBar();
+    openPanel();
+    render();
+  }
+  function handleDocFile(file) {
+    if (!file) return;
+    var name = file.name || 'document';
+    var ext = docExt(name);
+    DOC.seq++;
+    DOC.msg = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.note = ''; DOC.loading = false; DOC.name = name;
+    /* v46 — 새 문서를 올리면 직전 문서의 AI 답변 카드가 남지 않게 초기화(요청 중이던 직전 문서 응답도 무시) */
+    if (AI.docKey) resetAI();
+    if (!docAcceptable(name, file.type)) {
+      DOC.msg = docCodeMessage('unsupported');
+      renderDocBar();
+      openPanel();
+      render();
+      return;
+    }
+    if (file.size > DOC_MAX_FILE) {
+      DOC.msg = docCodeMessage('too_big');
+      renderDocBar();
+      openPanel();
+      render();
+      return;
+    }
+    var mySeq = DOC.seq;
+    if (!docIsBinary(ext)) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (mySeq !== DOC.seq) return;
+        applyDocResult({ ok: true, text: String(reader.result || ''), meta: {} });
+      };
+      reader.onerror = function () {
+        if (mySeq !== DOC.seq) return;
+        applyDocResult({ ok: false, code: 'parse_error' });
+      };
+      reader.readAsText(file);
+      return;
+    }
+    DOC.loading = true;
+    DOC.msg = L('doc.loading', '📄 문서 내용을 브라우저에서 읽고 있어요...');
+    renderDocBar();
+    openPanel();
+    render();
+    ensureDocParser().then(function (parser) {
+      return parser.parseFile(file);
+    }).then(function (res) {
+      if (mySeq !== DOC.seq) return;
+      applyDocResult(res);
+    }, function () {
+      if (mySeq !== DOC.seq) return;
+      applyDocResult({ ok: false, code: 'parse_error' });
+    });
   }
   function askDocAI(task) {
     if (!DOC.text) return;
@@ -756,8 +843,8 @@
     bar.className = 'nvp-docbar';
     bar.setAttribute('data-nvp-docbar', '');
     bar.innerHTML = '<button type="button" class="nvp-docbtn" data-nvp-doc-pick>📎 ' + esc(L('doc.btn', '문서 요약·번역')) + '</button>' +
-      '<span class="nvp-docnote">' + esc(L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (TXT·MD·CSV · 최대 3,000자)')) + '</span>' +
-      '<input type="file" data-nvp-docfile accept=".txt,.md,.csv,.pdf,.docx,.hwp,text/plain,text/markdown,text/csv" hidden aria-label="' + esc(L('doc.aria', '문서 파일 선택')) + '">' +
+      '<span class="nvp-docnote">' + esc(L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (DOCX·HWPX·XLSX·PDF·TXT·MD·CSV 지원)')) + '</span>' +
+      '<input type="file" data-nvp-docfile accept=".txt,.md,.csv,.pdf,.docx,.hwp,.hwpx,.xlsx,text/plain,text/markdown,text/csv,application/pdf" hidden aria-label="' + esc(L('doc.aria', '문서 파일 선택')) + '">' +
       '<div class="nvp-docinfo" data-nvp-docinfo hidden></div>';
     var form = wrap.querySelector('[data-nvp-form]');
     if (form && form.parentNode === wrap) wrap.insertBefore(bar, form.nextSibling);
