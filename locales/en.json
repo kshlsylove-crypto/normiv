@@ -49,7 +49,7 @@
  "group.news.desc": "Source-verified life guides, policy briefings and a daily Q&A web magazine",
  "group.news.go": "Read Vol. 07 →",
  "group.ent.title": "Normiv Entertainment",
- "group.ent.desc": "Original character stickers, a daily fortune series and life & fun shorts",
+ "group.ent.desc": "Original characters & stickers, daily fortune, Ideal Type World Cup & life shorts",
  "group.ent.go": "Open entertainment →",
  "strip.aria": "Brand philosophy",
  "strip.label": "<span>NORMIV = NORM + EXECUTION</span>We set the standard, and prove it through execution.",
@@ -483,5 +483,10 @@
  "doc.q.summary": "Please summarize the attached document \"{name}\".",
  "doc.q.key3": "Please list 3 key points from the attached document \"{name}\".",
  "doc.q.translate": "Please translate the attached document \"{name}\" into natural English.",
- "doc.chip": "📎 {name} · {n} chars"
+ "doc.chip": "📎 {name} · {n} chars",
+ "wc.badge": "NEW · Free · No login",
+ "wc.title": "💘 Ideal Type World Cup · Find Your Taste (Free · 16)",
+ "wc.desc": "Dating-app style swipe & match plus a 16-seed tournament — find your taste in 30 seconds, save a PNG result card.",
+ "wc.cta": "Start now →",
+ "wc.qlink": "💘 Ideal Type World Cup"
 }

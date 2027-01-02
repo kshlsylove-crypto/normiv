@@ -49,7 +49,7 @@
  "group.news.desc": "생활 정보·정책 브리핑·Q&A 웹매거진 — 매일 새 호 발간",
  "group.news.go": "Vol. 07 보기 →",
  "group.ent.title": "노르미브 엔터테인먼트",
- "group.ent.desc": "오리지널 캐릭터·스티커, 매일 연재하는 오늘의 운세, 라이프·상식·재미 쇼츠",
+ "group.ent.desc": "오리지널 캐릭터·스티커, 오늘의 운세, 이상형 월드컵·라이프 쇼츠",
  "group.ent.go": "바로가기 →",
  "strip.aria": "브랜드 철학",
  "strip.label": "<span>노르미브 = 기준 + 실행</span>기준을 세우고, 실행으로 증명합니다.",
@@ -483,5 +483,10 @@
  "doc.q.summary": "첨부한 문서 「{name}」을 요약해 주세요.",
  "doc.q.key3": "첨부한 문서 「{name}」의 핵심을 3줄로 정리해 주세요.",
  "doc.q.translate": "첨부한 문서 「{name}」을 자연스러운 영어로 번역해 주세요.",
- "doc.chip": "📎 {name} · {n}자"
+ "doc.chip": "📎 {name} · {n}자",
+ "wc.badge": "NEW · 무료 · 로그인 없음",
+ "wc.title": "💘 이상형 월드컵 · 취향 찾기 (무료 16강)",
+ "wc.desc": "데이트앱 스타일 스와이프·매칭 & 16강 토너먼트 — 30초면 내 취향 발견, 결과 카드 PNG 저장",
+ "wc.cta": "지금 시작 →",
+ "wc.qlink": "💘 이상형 월드컵"
 }

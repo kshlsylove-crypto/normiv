@@ -49,7 +49,7 @@
  "group.news.desc": "生活资讯、政策简报与 Q&A 网络杂志 — 每日更新一期",
  "group.news.go": "阅读 Vol. 07 →",
  "group.ent.title": "Normiv 娱乐",
- "group.ent.desc": "原创角色与贴纸、每日连载的今日运势，以及生活、常识与趣味短视频",
+ "group.ent.desc": "原创角色·贴纸、每日运势、理想型世界杯·生活短视频",
  "group.ent.go": "前往娱乐 →",
  "strip.aria": "品牌理念",
  "strip.label": "<span>Normiv = 标准 + 执行</span>立下标准，并以执行来证明。",
@@ -483,5 +483,10 @@
  "doc.q.summary": "请摘要附件文档「{name}」。",
  "doc.q.key3": "请把附件文档「{name}」的要点整理成 3 行。",
  "doc.q.translate": "请把附件文档「{name}」翻译成自然的英文。",
- "doc.chip": "📎 {name} · {n} 字"
+ "doc.chip": "📎 {name} · {n} 字",
+ "wc.badge": "NEW · 免费 · 免登录",
+ "wc.title": "💘 理想型世界杯 · 找找你的喜好（免费16强）",
+ "wc.desc": "约会软件风格滑动配对 & 16强淘汰赛 — 30秒发现你的喜好，结果卡片可保存PNG",
+ "wc.cta": "立即开始 →",
+ "wc.qlink": "💘 理想型世界杯"
 }

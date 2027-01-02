@@ -7,7 +7,8 @@
 // v42 — 무료 도구 2종(예·적금 이자 계산기·QR 코드 생성기)·실제 방문/다운로드 통계·피클 초대 배너를 기존 Android 캐시에 강제 반영하기 위해 v9 → v10
 // v43 — 익명 통계 대시보드(/admin/)·익명 통계 훅(pwa.js)·AI 답변 카드 잘림 수정(search.js)을 기존 Android 캐시에 강제 반영하기 위해 v10 → v11
 // v44 — 사진 합성·콜라주 편집기(/tools/photo-editor/)·검색 문서 첨부 요약(search.js)·목적별 3묶음 진입 UI·사진 다운로드 통계(pwa.js)를 기존 Android 캐시에 강제 반영하기 위해 v11 → v12
-const CACHE_NAME = 'normiv-pwa-v12';
+// v45 — 이상형 월드컵(/entertainment/worldcup/)·홈·앱 메인 배너·오늘 쇼츠 5편 반영을 기존 Android 캐시에 강제 반영하기 위해 v12 → v13
+const CACHE_NAME = 'normiv-pwa-v13';
 // Cloudflare Pages는 /offline.html → /offline(308)로 정규화하므로 캐시 키는 최종 URL인 /offline을 쓴다.
 // (리다이렉트된 응답은 cache.addAll에서 거부되므로 리다이렉트 없는 최종 주소를 프리캐시한다.)
 const OFFLINE_URL = '/offline';
@@ -17,6 +18,7 @@ const PRECACHE_URLS = [
   '/tools/deposit-interest/',
   '/tools/qr-generator/',
   '/tools/photo-editor/',
+  '/entertainment/worldcup/',
   '/store/',
   '/search.js',
   '/search-index.json',

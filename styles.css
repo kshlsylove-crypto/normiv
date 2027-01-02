@@ -1894,3 +1894,25 @@ button.btn { font-family: var(--sans); -webkit-appearance: none; appearance: non
   .nv-purpose .nv-purpose-in{padding:0 16px}
   .nv-purpose .nvp2-t{font-size:16px}
 }
+
+/* v45 이상형 월드컵 배너 (홈 · 앱 공통 마크업) */
+.nv-wc{position:relative;padding:16px 0 0;font-family:var(--sans)}
+.nv-wc .nv-wc-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.nv-wc .nv-wc-in{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#5B21B6 0%,#BE185D 56%,#C2410C 100%);box-shadow:0 12px 28px rgba(124,58,237,.30);position:relative;overflow:hidden}
+.nv-wc .nv-wc-in::after{content:"";position:absolute;right:-36px;top:-48px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.nv-wc .nv-wc-ico{font-size:34px;line-height:1;flex:none}
+.nv-wc .nv-wc-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.nv-wc .nv-wc-badge{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#FFF3D6}
+.nv-wc .nv-wc-t{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.28;word-break:keep-all}
+.nv-wc .nv-wc-d{font-size:12px;line-height:1.5;color:rgba(255,255,255,.93);word-break:keep-all}
+.nv-wc .nv-wc-cta{flex:none;font-size:12.5px;font-weight:900;background:#fff;color:#7C3AED;padding:10px 13px;border-radius:13px;white-space:nowrap}
+.nv-wc .nv-wc-in:active{transform:scale(.995)}
+@media (max-width:640px){
+  .nv-wc{padding:12px 0 0}
+  .nv-wc .nv-wc-wrap{padding:0 16px}
+  .nv-wc .nv-wc-in{gap:10px;padding:13px 13px}
+  .nv-wc .nv-wc-ico{font-size:28px}
+  .nv-wc .nv-wc-t{font-size:14.5px}
+  .nv-wc .nv-wc-d{font-size:11px}
+  .nv-wc .nv-wc-cta{font-size:11px;padding:8px 9px}
+}

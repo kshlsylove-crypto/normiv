@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노르미브 엔터테인먼트 (NORMIV ENTERTAINMENT) — 오리지널 스티커·오늘의 운세·라이프 쇼츠 | NORMIV</title>
-<meta name="description" content="노르미브 엔터테인먼트 — 오리지널 캐릭터·스티커(OGQ마켓), 매일 연재하는 오늘의 운세와 행운 숫자, 라이프·상식·재미 쇼츠. 노르미브 그룹의 엔터테인먼트 부문 공식 페이지.">
+<title>노르미브 엔터테인먼트 (NORMIV ENTERTAINMENT) — 이상형 월드컵·오리지널 스티커·오늘의 운세·라이프 쇼츠 | NORMIV</title>
+<meta name="description" content="노르미브 엔터테인먼트 — 💘 이상형 월드컵(데이트앱 스타일 스와이프 매칭·16강), 오리지널 캐릭터·스티커(OGQ마켓), 매일 연재하는 오늘의 운세와 행운 숫자, 라이프·상식·재미 쇼츠. 노르미브 그룹의 엔터테인먼트 부문 공식 페이지.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Normiv">
 <meta name="theme-color" content="#063F3D">
@@ -270,6 +270,25 @@ p,h1,h2,h3{margin:0}
   .footer-grid{grid-template-columns:1fr;gap:26px}
   .footer-bottom{flex-direction:column;align-items:flex-start}
 }
+/* v45 이상형 월드컵 배너 */
+.wc-bn{background:linear-gradient(135deg,#4C1D95 0%,#BE185D 58%,#C2410C 100%);padding:26px 0}
+.wc-bn-in{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;position:relative;overflow:hidden}
+.wc-bn-in::after{content:"";position:absolute;right:-40px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.wc-bn-ico{font-size:46px;line-height:1;flex:none}
+.wc-bn-tx{flex:1;min-width:0}
+.wc-bn-kicker{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#FFF3D6}
+.wc-bn-title{margin:6px 0 0;font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);font-weight:700;line-height:1.3;letter-spacing:-.015em;word-break:keep-all}
+.wc-bn-title span{display:block;margin-top:4px;font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:0}
+.wc-bn-desc{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.88);word-break:keep-all}
+.wc-bn-cta{flex:none;font-size:13.5px;font-weight:900;background:#fff;color:#7C3AED;padding:12px 16px;border-radius:14px;white-space:nowrap}
+@media (max-width:640px){
+  .wc-bn{padding:20px 0}
+  .wc-bn-in{gap:11px;flex-wrap:wrap}
+  .wc-bn-ico{font-size:36px}
+  .wc-bn-title span{font-size:12px}
+  .wc-bn-desc{font-size:11.5px}
+  .wc-bn-cta{width:100%;text-align:center;padding:11px 12px}
+}
 </style>
 </head>
 <body>
@@ -294,6 +313,7 @@ p,h1,h2,h3{margin:0}
       </span>
     </a>
     <nav class="ent-nav" aria-label="엔터테인먼트 섹션">
+      <a href="#worldcup">💘 이상형 월드컵</a>
       <a href="#stickers">오리지널 스티커</a>
       <a href="#fortune">오늘의 운세</a>
       <a href="#shorts">라이프 쇼츠</a>
@@ -315,7 +335,8 @@ p,h1,h2,h3{margin:0}
         <p class="hero-tag">매일의 감정과 여가를 위한 오리지널 콘텐츠 스튜디오</p>
         <p class="hero-desc">오리지널 캐릭터·스티커, 매일 연재하는 오늘의 운세와 행운 숫자, 그리고 라이프·상식·재미 쇼츠까지 — 노르미브 그룹의 엔터테인먼트 부문입니다.</p>
         <div class="hero-actions">
-          <a class="e-btn e-btn--gold" href="#stickers">오리지널 스티커 보기 <span aria-hidden="true">↓</span></a>
+          <a class="e-btn e-btn--gold" href="#worldcup">💘 이상형 월드컵 <span aria-hidden="true">→</span></a>
+          <a class="e-btn e-btn--ghost" href="#stickers">오리지널 스티커 보기 <span aria-hidden="true">↓</span></a>
           <a class="e-btn e-btn--ghost" href="#fortune">오늘의 운세 <span aria-hidden="true">→</span></a>
           <a class="e-btn e-btn--ghost" href="#shorts">라이프 쇼츠 <span aria-hidden="true">→</span></a>
         </div>
@@ -328,6 +349,21 @@ p,h1,h2,h3{margin:0}
           <a class="hi-item is-current" href="./" aria-current="page"><span class="hi-no">03</span><span>노르미브 엔터테인먼트<span class="hi-en">NORMIV ENTERTAINMENT</span></span></a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- ===================== v45 이상형 월드컵 배너 (최상단) ===================== -->
+  <section class="wc-bn" id="worldcup" aria-labelledby="wc-bn-title">
+    <div class="wrap">
+      <a class="wc-bn-in" href="/entertainment/worldcup/" data-nv-track="worldcup_banner">
+        <span class="wc-bn-ico" aria-hidden="true">💘</span>
+        <span class="wc-bn-tx">
+          <p class="wc-bn-kicker">NEW · 무료 · 로그인 없음 · 100% 브라우저</p>
+          <h2 class="wc-bn-title" id="wc-bn-title">💘 이상형 월드컵 · 취향 찾기<span>데이트앱 스타일 스와이프 매칭 &amp; 16강 토너먼트</span></h2>
+          <p class="wc-bn-desc">연애·이상형 매력, 야식·겨울 간식, 카페·음료, 주말·여행 4개 테마 — 카드를 좌우로 넘기며 취향을 고르고, 16강·8강 토너먼트로 최애를 가려요. 결과 카드는 PNG 저장·공유.</p>
+        </span>
+        <span class="wc-bn-cta">지금 시작 →</span>
+      </a>
     </div>
   </section>
 
@@ -446,6 +482,66 @@ p,h1,h2,h3{margin:0}
 
       <div class="short-grid">
         <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">영화 · 리뷰</span><span class="sh-date">2027.01.02</span></div>
+          <h3 class="sh-title" lang="ko">몬스터 주식회사(2001) 영화 리뷰 — 2001년 영화, 어른 되니 소름</h3>
+          <p class="sh-desc">어릴 때는 귀여운 애니메이션으로 봤던 몬스터 주식회사(2001), 어른이 되어 다시 보면 달리 보이는 장면들을 짧게 짚은 오리지널 영화 리뷰.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/iOwaGdMd7Hg" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/reel/DhrgHgrSEu6/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhrgY6zH9Shd2uO_l5r7juZOYXPTWgsWN6w3h80" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">로컬 · 여행</span><span class="sh-date">2027.01.02</span></div>
+          <h3 class="sh-title" lang="ko">전남광주 어디까지 가봤니? EP.01 광주광역시</h3>
+          <p class="sh-desc">광주 5개 구를 한 곳씩 돌며 소개하는 전남광주 여행 시리즈 1편 — 숨은 맛집과 현지인 추천까지.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/HHPtW-yI9LQ" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/reel/Dhra_zpSeyI/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhrbYOFn_Gm3--JHXJ4VddGYE0NnysGfnHQBa00" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">생활 · 절약</span><span class="sh-date">2027.01.02</span></div>
+          <h3 class="sh-title" lang="ko">도시가스 자가검침 3단계 + 겨울 가스비 절약 4가지</h3>
+          <p class="sh-desc">매월 1일 문 앞 고지서 대신 직접 검침하는 3단계와, 겨울철 가스비를 줄이는 4가지 생활 팁.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/x7C9hioQQaU" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/reel/DhrTEcWSYzG/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhrTZbDnzNlqqb9mqRHnbIQje37vCLDPCuUIJg0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">생활 · 안전</span><span class="sh-date">2027.01.02</span></div>
+          <h3 class="sh-title" lang="ko">눈길 사고 보상 조건 + 제설 미흡 신고</h3>
+          <p class="sh-desc">눈길·빙판길 사고에서 보상을 받을 수 있는 조건과, 제설이 안 된 곳을 신고하는 방법을 정리.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/SJHKEdCG3bU" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/reel/DhrWnCZy8No/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhrXMpYn0qOjw5DdPt3VAIhKe8bM3awtNn8DJ80" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">돈 · 금융</span><span class="sh-date">2027.01.02</span></div>
+          <h3 class="sh-title" lang="ko">2027 은행별 예적금·청년미래적금 총정리</h3>
+          <p class="sh-desc">2027년 은행별 예·적금 금리와 청년미래적금(6%·15%·25%, 36개월)을 1분 안에 정리 — 마지막엔 세후 이자 계산기로.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/VIGCC46svrc" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/reel/DhsA6XYyluj/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhsBTRJHxIjFnDIZhzs0xxh59w-4YQcHBkFL2k0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">여행 · EN</span><span class="sh-date">2026.12.30</span></div>
+          <h3 class="sh-title" lang="en">Power bank over 100Wh? Banned on flights from Jan 1, 2027</h3>
+          <p class="sh-desc">2027년 1월 1일부터 적용되는 기내 보조배터리 100Wh 규정을 영어로 설명한 여행 쇼츠.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/OTd8uzVT-VA" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DhjMpifS4Kt/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhjNY4Bn35IzC0u4KNeOwbpLtRbSKy2vg4mI740" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
           <div class="sh-top"><span class="sh-cat">라이프 · 재미</span><span class="sh-date">2026.12.28</span></div>
           <h3 class="sh-title" lang="ko">소주·맥주·소맥 유래 총정리! 궁합 최고 안주는?</h3>
           <p class="sh-desc">소주·맥주·소맥의 유래와 잘 어울리는 안주를 1분 안에 정리한 라이프 쇼츠.</p>
@@ -453,6 +549,25 @@ p,h1,h2,h3{margin:0}
             <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/_ovrta7DplM" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
             <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DhfZNQYyeAE/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
             <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhfaEChH5HOySkNRBrTFLOwlGLCY8Y0uUG-4eE0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">생활 · 자동차</span><span class="sh-date">2026.12.28</span></div>
+          <h3 class="sh-title" lang="ko">겨울철 전기차 관리 핵심 5가지! 주행거리 지키는 방법</h3>
+          <p class="sh-desc">영하권에서 전기차 주행거리를 지키는 겨울철 관리 핵심 5가지.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/VjJrF9Pi8Ws" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/Dhfj_YByVc5/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhfkTakHzjVDI9ZklYSMUXaL7x-JKDnhZQnLVg0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="short-card">
+          <div class="sh-top"><span class="sh-cat">로컬 · 리뷰</span><span class="sh-date">2026.12.28</span></div>
+          <h3 class="sh-title" lang="ko">광주 100% 예약제 케이크집 '전심제과' 솔직 후기</h3>
+          <p class="sh-desc">담양 무화과나무 사장님이 광주에 새로 연 100% 예약제 케이크집 '전심제과'를 직접 다녀온 솔직 후기.</p>
+          <div class="sh-links">
+            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/vQSF4QSqRtw" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DheI1F9yKT_/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="short-card">
@@ -473,36 +588,6 @@ p,h1,h2,h3{margin:0}
             <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/sT1_dev0mNc" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
             <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DhU1tvXS1wx/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
             <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhU2T1Ln87ZGIMLqhAJ0TWgmGoFukoDGxpQZRs0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="short-card">
-          <div class="sh-top"><span class="sh-cat">생활 · 자동차</span><span class="sh-date">2026.12.28</span></div>
-          <h3 class="sh-title" lang="ko">겨울철 전기차 관리 핵심 5가지! 주행거리 지키는 방법</h3>
-          <p class="sh-desc">영하권에서 전기차 주행거리를 지키는 겨울철 관리 핵심 5가지.</p>
-          <div class="sh-links">
-            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/VjJrF9Pi8Ws" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
-            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/Dhfj_YByVc5/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
-            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhfkTakHzjVDI9ZklYSMUXaL7x-JKDnhZQnLVg0" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="short-card">
-          <div class="sh-top"><span class="sh-cat">여행 · EN</span><span class="sh-date">2026.12.30</span></div>
-          <h3 class="sh-title" lang="en">Power bank over 100Wh? Banned on flights from Jan 1, 2027</h3>
-          <p class="sh-desc">2027년 1월 1일부터 적용되는 기내 보조배터리 100Wh 규정을 영어로 설명한 여행 쇼츠.</p>
-          <div class="sh-links">
-            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/OTd8uzVT-VA" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
-            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DhjMpifS4Kt/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
-            <a class="s-link" href="https://www.threads.com/@normiv_co/post/DhjNY4Bn35IzC0u4KNeOwbpLtRbSKy2vg4mI740" target="_blank" rel="noopener">Threads <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="short-card">
-          <div class="sh-top"><span class="sh-cat">로컬 · 리뷰</span><span class="sh-date">2026.12.28</span></div>
-          <h3 class="sh-title" lang="ko">광주 100% 예약제 케이크집 '전심제과' 솔직 후기</h3>
-          <p class="sh-desc">담양 무화과나무 사장님이 광주에 새로 연 100% 예약제 케이크집 '전심제과'를 직접 다녀온 솔직 후기.</p>
-          <div class="sh-links">
-            <a class="s-link s-link--yt" href="https://www.youtube.com/shorts/vQSF4QSqRtw" target="_blank" rel="noopener">YouTube Shorts <span aria-hidden="true">→</span></a>
-            <a class="s-link" href="https://www.instagram.com/normiv_co/reel/DheI1F9yKT_/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
-            
           </div>
         </article>
       </div>
@@ -537,6 +622,7 @@ p,h1,h2,h3{margin:0}
         <a href="../">노르미브 솔루션 (웹허브)</a>
         <a href="../news/">노르미브 뉴스 (Vol. 04)</a>
         <a href="./">노르미브 엔터테인먼트</a>
+        <a href="/entertainment/worldcup/">💘 이상형 월드컵</a>
         <a href="../briefings/">브리핑 아카이브</a>
       </nav>
       <nav class="footer-col" aria-label="공식 채널">
