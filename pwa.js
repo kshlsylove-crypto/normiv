@@ -272,6 +272,7 @@
     globe: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>'),
     mail: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>'),
     chat: svg('<path d="M4 5.5h16v10.6H9.6L5 19.6V16H4z"/><path d="M8.4 10.2h.01M12 10.2h.01M15.6 10.2h.01"/>'),
+    lock: svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.3v2.2"/>'),
     install: svg('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11.2l3 3 3-3"/>')
   };
 
@@ -301,7 +302,8 @@
         { label: '공식 회사소개서', href: '/', icon: 'doc' },
         { label: '회사소개서 PDF', href: '/normiv_company_profile_ko.pdf', icon: 'pdf', download: true },
         { label: '영문 허브 (EN)', href: '/en/', icon: 'globe' },
-        { label: '문의하기', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+        { label: '문의하기', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' },
+        { label: '관리자', href: '/admin/', icon: 'lock' }
       ],
       install: '앱 설치',
       installed: '설치됨',
@@ -343,7 +345,8 @@
         { label: 'Official Company Profile', href: '/', icon: 'doc' },
         { label: 'Company Profile PDF (EN)', href: '/normiv_company_profile_en.pdf', icon: 'pdf', download: true },
         { label: 'Korean Hub (KO)', href: '/', icon: 'globe' },
-        { label: 'Contact', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+        { label: 'Contact', href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' },
+        { label: 'Admin', href: '/admin/', icon: 'lock' }
       ],
       install: 'Install app',
       installed: 'Installed',
@@ -407,7 +410,8 @@
         { label: pvT('pwa.sheet.profile', b.sheetItems[8].label), href: '/', icon: 'doc' },
         { label: pvT('pwa.sheet.pdf', b.sheetItems[9].label), href: '/normiv_company_profile_ko.pdf', icon: 'pdf', download: true },
         { label: pvT('pwa.sheet.en', b.sheetItems[10].label), href: '/en/', icon: 'globe' },
-        { label: pvT('pwa.sheet.contact', b.sheetItems[11].label), href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+        { label: pvT('pwa.sheet.contact', b.sheetItems[11].label), href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' },
+        { label: pvT('app.drawer.admin', b.sheetItems[12].label), href: '/admin/', icon: 'lock' }
       ],
       install: pvT('pwa.install', b.install),
       installed: pvT('pwa.installed', b.installed),
