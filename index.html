@@ -173,7 +173,7 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "무료 웹 도구 4종 (주휴수당·월세 세액공제·연말정산 공제 점검·보조배터리 100Wh 판별기)",
+            "name": "무료 웹 도구 6종 (주휴수당·월세 세액공제·연말정산 공제 점검·보조배터리 100Wh 판별기·예·적금 이자 계산기·QR 코드 생성기)",
             "url": "https://normiv.pages.dev/tools/"
           }
         },
@@ -620,6 +620,20 @@
             <a class="tool-btn" href="/tools/weekly-holiday-pay/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
+        <article class="tool-card">
+          <div class="tool-head"><h3 data-i18n="tool.deposit.title">2027 예·적금 · 청년미래적금 계산기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.deposit.desc">원금·기간·금리·과세유형으로 세후 이자와 만기 실수령액을, 청년미래적금 2027은 정부기여금까지 계산합니다.</p>
+          <div class="tool-actions">
+            <a class="tool-btn" href="/tools/deposit-interest/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-head"><h3 data-i18n="tool.qr.title">무료 QR 코드 생성기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.qr.desc">URL·Wi-Fi·연락처(vCard)·텍스트로 무료 QR 코드를 만들고 PNG로 저장합니다. 서버 전송 0.</p>
+          <div class="tool-actions">
+            <a class="tool-btn" href="/tools/qr-generator/"><span data-i18n="tool.btn.qr">생성기 열기</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
       </div>
 
@@ -1059,6 +1073,29 @@
       </div>
     </div>
   </section>
+<!-- v42 피클(Pickle) 친구 초대 배너 -->
+    <section class="pickle-bn" id="pickle-invite" aria-labelledby="pickle-bn-t">
+      <div class="pickle-bn-in">
+        <div class="pickle-bn-tx">
+          <p class="pickle-bn-eb" data-i18n="pickle.eyebrow">추천 · AI 에이전트</p>
+          <p class="pickle-bn-t" id="pickle-bn-t" data-i18n="pickle.title">나만의 AI 에이전트, 피클 시작하기</p>
+          <p class="pickle-bn-d" data-i18n="pickle.desc">이 링크로 가입하면 서로 전체 초기화 티켓 혜택!</p>
+        </div>
+        <a class="pickle-bn-btn" href="https://pickle.com/i/BR4P5BQXRF7J" target="_blank" rel="noopener noreferrer"><span data-i18n="pickle.btn">피클 초대 링크 열기 →</span></a>
+      </div>
+      <p class="pickle-bn-note" data-i18n="pickle.note">광고·추천 고지: 이 배너는 피클 초대 링크를 포함하며, 가입 시 초대 혜택을 받을 수 있습니다.</p>
+    </section>
+
+<!-- v42 실제 방문·다운로드 집계 배지 (100% 실제 카운트 · 실패 시 대시) -->
+    <div class="nv-stats-wrap">
+      <p class="nv-stats" data-nv-stats title="2027-01-02 실제 집계 시작 · 새로고침 중복 방지 · IP 저장 0" data-i18n-title="stats.title">
+        <span class="nv-stats-i"><span data-i18n="stats.today">오늘</span> <b data-nv-stat="today">-</b></span>
+        <span class="nv-stats-dot" aria-hidden="true">·</span>
+        <span class="nv-stats-i"><span data-i18n="stats.total">누적</span> <b data-nv-stat="total">-</b></span>
+        <span class="nv-stats-dot" aria-hidden="true">·</span>
+        <span class="nv-stats-i"><span data-i18n="stats.downloads">다운로드</span> <b data-nv-stat="downloads">-</b></span>
+      </p>
+    </div>
 </main>
 
 <footer class="site-footer">

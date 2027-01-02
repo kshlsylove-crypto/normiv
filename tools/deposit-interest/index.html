@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 예·적금 · 청년미래적금 세후 이자 계산기 | Normiv 노르미브</title>
+<meta name="description" content="원금·월납입액, 기간(1~60개월), 연이율, 단리·월복리, 과세유형(일반과세 15.4%·세금우대 9.5%·비과세 0%)을 넣으면 정기예금·정기적금의 세전 이자·세금·세후 이자·만기 실수령액을 바로 계산합니다. 청년미래적금 2027(일반형 6%·우대형 15%·지방 중소기업 25%) 정부기여금 시뮬레이터 포함. 무료 웹 도구.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/tools/deposit-interest/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/deposit-interest/">
+<link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/deposit-interest/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/deposit-interest/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="2027 예·적금 · 청년미래적금 세후 이자 계산기 | Normiv">
+<meta property="og:description" content="정기예금·정기적금의 세후 이자와 만기 실수령액을 계산하고, 청년미래적금 2027 정부기여금까지 시뮬레이션합니다.">
+<meta property="og:url" content="https://normiv.pages.dev/tools/deposit-interest/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 예·적금 · 청년미래적금 세후 이자 계산기 | Normiv">
+<meta name="twitter:description" content="세전 이자·세금·세후 이자·만기 실수령액을 바로 계산하세요.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노르미브">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA; --warn:#7A5B12; --warn-tint:#FBF3DF; --gray-tint:#EEF0F2; --gray-ink:#48525E;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.lang-switch button{font:inherit;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang-switch button.is-current{background:var(--teal);border-color:var(--teal);color:#fff}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+.hero{padding:46px 0 18px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
+.hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:1.02rem}
+.calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{padding:26px 26px 22px}
+.calc h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tab{font:inherit;font-size:.95rem;font-weight:700;border:1.5px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.tab:hover{border-color:var(--teal);color:var(--teal-dark)}
+.tab.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}
+.panel.is-on{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.field-row.three{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;font-weight:600;color:var(--teal-deep)}
+.field input,.field select{font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.field small{color:var(--muted);font-size:.78rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chip-lab{font-size:.78rem;color:var(--muted);align-self:center;margin-right:2px}
+.chip{position:relative;display:inline-flex;align-items:center;font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+.chip:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.q-title{font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px}
+.result{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid var(--line);background:var(--ivory)}
+.result-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.result-label{font-size:.78rem;letter-spacing:.08em;color:var(--gold-deep);font-weight:700}
+.result-amt{font-family:var(--serif);font-size:2.25rem;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.result-amt .unit{font-family:var(--sans);font-size:.4em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:.04em}
+.result-sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.cell{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.cell .k{display:block;font-size:.76rem;color:var(--muted);letter-spacing:.02em}
+.cell .v{display:block;font-size:1.12rem;font-weight:700;margin-top:2px;word-break:keep-all;color:var(--teal-deep)}
+.cell.is-main{border-color:var(--teal);background:var(--teal-tint)}
+.note{margin:14px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.86rem;color:var(--teal-deep)}
+.warnbox{margin:12px 0 0;background:var(--warn-tint);border-left:4px solid #C7A24A;border-radius:0 10px 10px 0;padding:10px 14px;font-size:.83rem;color:var(--warn);word-break:keep-all}
+.formula{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+.section{padding:34px 0 6px}
+.section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+table.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:.88rem}
+table.cmp th,table.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--teal-deep);color:#fff;font-weight:600}
+table.cmp tbody th{font-weight:600;color:var(--teal-deep);white-space:nowrap;background:var(--ivory)}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.cards .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.cards strong{display:block;font-size:.98rem;margin-bottom:2px}
+.cards span{display:block;color:var(--muted);font-size:.86rem}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;font-size:.94rem;padding:13px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--teal);font-weight:700}
+.faq details p{margin:0 0 14px;font-size:.89rem;color:var(--muted)}
+.sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.sources li{padding:3px 0;word-break:break-all}
+.sources a{color:var(--teal)}
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+html[lang="ko"] .i18n-en{display:none}
+html[lang="en"] .i18n-ko{display:none}
+@media (max-width:720px){
+  .header-cta{display:none}
+  .field-row,.field-row.three{grid-template-columns:1fr}
+  .result-top{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .calc-body{padding:20px 16px}
+  .hero{padding:30px 0 8px}
+  .result-amt{font-size:1.9rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://normiv.pages.dev/tools/deposit-interest/#app",
+      "name":"2027 Deposit & Savings Interest Calculator (after tax) · Youth Future Savings Simulator",
+      "alternateName":"2027 예·적금 · 청년미래적금 세후 이자 계산기",
+      "url":"https://normiv.pages.dev/tools/deposit-interest/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "inLanguage":["ko","en"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
+      "description":"Calculate after-tax interest and maturity payout for time deposits and installment savings (simple or monthly compound interest; tax types 15.4% / 9.5% / 0%) and simulate Korea's 2027 Youth Future Savings (청년미래적금) government contribution for general 6%, preferential 15% and local SME 25% tracks."
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://normiv.pages.dev/tools/deposit-interest/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"예금 이자 세금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"일반과세는 이자소득세 14%와 지방소득세 1.4%를 합친 15.4%입니다. 세금우대종합저축은 9.5%, 비과세 종합저축 등은 0%로 계산합니다. 이 계산기는 선택한 세율을 세전 이자에 곱해 세금을 뺍니다."}},
+        {"@type":"Question","name":"단리와 월복리는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"단리는 원금(또는 납입한 돈)에만 기간 전체의 이자를 한 번 계산합니다. 월복리는 한 달마다 이자가 원금에 더해져 다음 달 이자에도 붙습니다. 기간과 금리가 같으면 월복리가 단리보다 이자가 많습니다."}},
+        {"@type":"Question","name":"정기적금 이자는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"정기적금은 매월 납입한 돈마다 이자가 붙는 기간이 다릅니다. 단리는 월납입액 × 월이율 × n(n+1)/2, 월복리는 각 회차 납입금이 남은 개월만큼 복리로 불어난 금액의 합으로 계산합니다(매월 초 납입 가정)."}},
+        {"@type":"Question","name":"청년미래적금 2027은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"만 19~34세 청년을 대상으로 3년 만기, 월 최대 50만 원까지 납입하는 정책 상품으로 이자가 비과세입니다. 2027년 개편안 기준 일반형은 정부기여금 6%, 우대형은 15%, 지방 중소기업 우대트랙은 25%입니다. 정부 예산 확정 기준이며 시행령 개정과 3차 공고 후 최종 확정되므로 가입 전 금융상품한눈에(finlife.fss.or.kr)에서 확인해야 합니다."}},
+        {"@type":"Question","name":"정기예금과 적금의 만기 실수령액이란?","acceptedAnswer":{"@type":"Answer","text":"세전 이자에서 세금을 뺀 세후 이자를 원금(적금은 납입 원금 합계)에 더한 금액입니다. 실제 은행 지급액은 계산 방식·반올림·우대금리 조건에 따라 조금 다를 수 있습니다."}},
+        {"@type":"Question","name":"예금자보호 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2025년 9월 1일부터 금융회사별 1인당 원리금 합산 1억 원까지 예금자보호가 적용됩니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" class="is-current" onclick="setLang('ko')">KO</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="header-cta i18n-ko" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+      <a class="header-cta i18n-en" href="https://normiv.pages.dev/en/">Normiv hub →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 금융감독원 금융상품한눈에 · 금융위원회 2026-12-23·29 자료 기준 · 2027-01-02 확인</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · FSS FINLIFE · FSC RELEASES (23·29 DEC 2026) · CHECKED 2 JAN 2027</p>
+      <h1 class="i18n-ko">2027 예·적금 · 청년미래적금 세후 이자 계산기<span class="en">DEPOSIT &amp; SAVINGS AFTER-TAX INTEREST · YOUTH FUTURE SAVINGS 2027</span></h1>
+      <h1 class="i18n-en">2027 Deposit &amp; Savings Interest Calculator<span class="en">예·적금 · 청년미래적금 세후 이자 계산기</span></h1>
+      <p class="lead i18n-ko">정기예금·정기적금의 <strong>세전 이자 · 세금 · 세후 이자 · 만기 실수령액</strong>을 <strong>단리/월복리</strong>, <strong>과세유형(일반과세 15.4% · 세금우대 9.5% · 비과세 0%)</strong>으로 바로 계산하고, <strong>청년미래적금 2027</strong> 정부기여금까지 시뮬레이션합니다.</p>
+      <p class="lead i18n-en">Calculate <strong>pre-tax interest, tax, after-tax interest and maturity payout</strong> for time deposits and installment savings with <strong>simple or monthly compounding</strong> and <strong>tax types (general 15.4% · tax-preferential 9.5% · tax-free 0%)</strong>, plus a <strong>Korea Youth Future Savings 2027</strong> government contribution simulator.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Deposit and savings calculator">
+    <div class="calc" id="calc">
+      <div class="calc-body">
+        <h2 class="i18n-ko">예·적금 세후 이자 계산</h2>
+        <h2 class="i18n-en">Deposit &amp; savings after-tax interest</h2>
+        <p class="hint i18n-ko">숫자를 바꾸면 바로 계산됩니다. 금액은 원 단위로 반올림합니다.</p>
+        <p class="hint i18n-en">Results update as you type. Amounts are rounded to the nearest won.</p>
+
+        <div class="tabs" role="tablist" aria-label="계산 유형">
+          <button type="button" class="tab is-on" id="tab-deposit" role="tab" aria-selected="true" onclick="setTab('deposit')"><span class="i18n-ko">정기예금</span><span class="i18n-en">Time deposit</span></button>
+          <button type="button" class="tab" id="tab-savings" role="tab" aria-selected="false" onclick="setTab('savings')"><span class="i18n-ko">정기적금</span><span class="i18n-en">Installment savings</span></button>
+          <button type="button" class="tab" id="tab-youth" role="tab" aria-selected="false" onclick="setTab('youth')"><span class="i18n-ko">청년미래적금 2027</span><span class="i18n-en">Youth Future Savings 2027</span></button>
+        </div>
+
+        <!-- 정기예금 -->
+        <div class="panel is-on" id="panel-deposit" role="tabpanel" aria-labelledby="tab-deposit">
+          <div class="field-row">
+            <div class="field">
+              <label for="dep-principal"><span class="i18n-ko">원금 (원)</span><span class="i18n-en">Principal (KRW)</span></label>
+              <input id="dep-principal" type="text" inputmode="numeric" autocomplete="off" value="10,000,000" oninput="fmtInput(this) && calc()">
+              <small class="i18n-ko">예: 10,000,000</small>
+              <small class="i18n-en">e.g. 10,000,000</small>
+            </div>
+            <div class="field">
+              <label for="dep-months"><span class="i18n-ko">기간 (개월, 1~60)</span><span class="i18n-en">Term (months, 1–60)</span></label>
+              <input id="dep-months" type="number" min="1" max="60" step="1" inputmode="numeric" value="12" oninput="calc()">
+              <small class="i18n-ko">1개월~60개월(5년)</small>
+              <small class="i18n-en">1 to 60 months (5 years)</small>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dep-rate"><span class="i18n-ko">연이율 (%, 세전)</span><span class="i18n-en">Annual rate (%, pre-tax)</span></label>
+              <input id="dep-rate" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="3.5" oninput="calc()">
+              <small class="i18n-ko">예: 3.5 · 은행 공시 금리는 수시 변동</small>
+              <small class="i18n-en">e.g. 3.5 · bank rates change often</small>
+            </div>
+            <div class="field">
+              <label for="dep-method"><span class="i18n-ko">이자 방식</span><span class="i18n-en">Interest method</span></label>
+              <select id="dep-method" onchange="calc()">
+                <option value="simple">단리</option>
+                <option value="compound">월복리</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dep-tax"><span class="i18n-ko">과세 유형</span><span class="i18n-en">Tax type</span></label>
+            <select id="dep-tax" onchange="calc()">
+              <option value="15.4">일반과세 15.4% (소득세 14% + 지방소득세 1.4%)</option>
+              <option value="9.5">세금우대 9.5% (세금우대종합저축)</option>
+              <option value="0">비과세 0% (비과세 종합저축 등)</option>
+            </select>
+          </div>
+          <div class="result" role="status" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <div class="result-label i18n-ko">만기 실수령액 (세후)</div>
+                <div class="result-label i18n-en">Maturity payout (after tax)</div>
+                <div class="result-amt"><span id="dep-out-net">–</span><span class="unit i18n-ko">원</span><span class="unit i18n-en">KRW</span></div>
+                <div class="result-sub i18n-ko" id="dep-out-sub-ko">원금·기간·연이율을 입력하세요.</div>
+                <div class="result-sub i18n-en" id="dep-out-sub-en">Enter principal, term and rate.</div>
+              </div>
+            </div>
+            <div class="grid4">
+              <div class="cell"><span class="k i18n-ko">세전 이자</span><span class="k i18n-en">Pre-tax interest</span><span class="v" id="dep-out-gross">–</span></div>
+              <div class="cell"><span class="k i18n-ko">세금</span><span class="k i18n-en">Tax</span><span class="v" id="dep-out-tax">–</span></div>
+              <div class="cell"><span class="k i18n-ko">세후 이자</span><span class="k i18n-en">After-tax interest</span><span class="v" id="dep-out-netint">–</span></div>
+              <div class="cell is-main"><span class="k i18n-ko">만기 실수령액</span><span class="k i18n-en">Maturity payout</span><span class="v" id="dep-out-total">–</span></div>
+            </div>
+            <p class="formula i18n-ko" id="dep-formula-ko">단리: 세전 이자 = 원금 × 연이율 × 개월 ÷ 12 · 월복리: 원금 × ((1 + 연이율 ÷ 12)^개월 − 1)</p>
+            <p class="formula i18n-en" id="dep-formula-en">Simple: pre-tax interest = principal × rate × months ÷ 12 · Monthly compound: principal × ((1 + rate ÷ 12)^months − 1)</p>
+          </div>
+        </div>
+
+        <!-- 정기적금 -->
+        <div class="panel" id="panel-savings" role="tabpanel" aria-labelledby="tab-savings">
+          <div class="field-row">
+            <div class="field">
+              <label for="sav-monthly"><span class="i18n-ko">월 납입액 (원)</span><span class="i18n-en">Monthly deposit (KRW)</span></label>
+              <input id="sav-monthly" type="text" inputmode="numeric" autocomplete="off" value="500,000" oninput="fmtInput(this) && calc()">
+              <small class="i18n-ko">예: 500,000</small>
+              <small class="i18n-en">e.g. 500,000</small>
+            </div>
+            <div class="field">
+              <label for="sav-months"><span class="i18n-ko">기간 (개월, 1~60)</span><span class="i18n-en">Term (months, 1–60)</span></label>
+              <input id="sav-months" type="number" min="1" max="60" step="1" inputmode="numeric" value="12" oninput="calc()">
+              <small class="i18n-ko">1개월~60개월(5년)</small>
+              <small class="i18n-en">1 to 60 months (5 years)</small>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="sav-rate"><span class="i18n-ko">연이율 (%, 세전)</span><span class="i18n-en">Annual rate (%, pre-tax)</span></label>
+              <input id="sav-rate" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="3.5" oninput="calc()">
+              <small class="i18n-ko">예: 3.5</small>
+              <small class="i18n-en">e.g. 3.5</small>
+            </div>
+            <div class="field">
+              <label for="sav-method"><span class="i18n-ko">이자 방식</span><span class="i18n-en">Interest method</span></label>
+              <select id="sav-method" onchange="calc()">
+                <option value="simple">단리</option>
+                <option value="compound">월복리</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sav-tax"><span class="i18n-ko">과세 유형</span><span class="i18n-en">Tax type</span></label>
+            <select id="sav-tax" onchange="calc()">
+              <option value="15.4">일반과세 15.4% (소득세 14% + 지방소득세 1.4%)</option>
+              <option value="9.5">세금우대 9.5% (세금우대종합저축)</option>
+              <option value="0">비과세 0% (비과세 종합저축 등)</option>
+            </select>
+          </div>
+          <div class="result" role="status" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <div class="result-label i18n-ko">만기 실수령액 (세후)</div>
+                <div class="result-label i18n-en">Maturity payout (after tax)</div>
+                <div class="result-amt"><span id="sav-out-net">–</span><span class="unit i18n-ko">원</span><span class="unit i18n-en">KRW</span></div>
+                <div class="result-sub i18n-ko" id="sav-out-sub-ko">월 납입액·기간·연이율을 입력하세요.</div>
+                <div class="result-sub i18n-en" id="sav-out-sub-en">Enter monthly deposit, term and rate.</div>
+              </div>
+            </div>
+            <div class="grid4">
+              <div class="cell"><span class="k i18n-ko">세전 이자</span><span class="k i18n-en">Pre-tax interest</span><span class="v" id="sav-out-gross">–</span></div>
+              <div class="cell"><span class="k i18n-ko">세금</span><span class="k i18n-en">Tax</span><span class="v" id="sav-out-tax">–</span></div>
+              <div class="cell"><span class="k i18n-ko">세후 이자</span><span class="k i18n-en">After-tax interest</span><span class="v" id="sav-out-netint">–</span></div>
+              <div class="cell is-main"><span class="k i18n-ko">만기 실수령액 (납입 원금 포함)</span><span class="k i18n-en">Maturity payout (incl. principal)</span><span class="v" id="sav-out-total">–</span></div>
+            </div>
+            <p class="formula i18n-ko" id="sav-formula-ko">단리: 월납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2 · 월복리: 각 회차 납입금이 남은 개월만큼 복리(매월 초 납입 가정)</p>
+            <p class="formula i18n-en" id="sav-formula-en">Simple: monthly × rate ÷ 12 × n(n+1) ÷ 2 · Monthly compound: each instalment compounds for its remaining months (deposit at start of month)</p>
+          </div>
+        </div>
+
+        <!-- 청년미래적금 2027 -->
+        <div class="panel" id="panel-youth" role="tabpanel" aria-labelledby="tab-youth">
+          <div class="field-row three">
+            <div class="field">
+              <label for="youth-type"><span class="i18n-ko">기여금 유형</span><span class="i18n-en">Contribution track</span></label>
+              <select id="youth-type" onchange="calc()">
+                <option value="6">일반형 · 기여금 6%</option>
+                <option value="15">우대형 · 기여금 15%</option>
+                <option value="25">지방 중소기업 · 기여금 25%</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="youth-monthly"><span class="i18n-ko">월 납입액 (원, 최대 50만)</span><span class="i18n-en">Monthly deposit (KRW, max 500,000)</span></label>
+              <input id="youth-monthly" type="text" inputmode="numeric" autocomplete="off" value="500,000" oninput="fmtInput(this) && calc()">
+              <small class="i18n-ko">월 최대 500,000원 · 36개월 고정</small>
+              <small class="i18n-en">Up to 500,000 KRW/month · 36 months fixed</small>
+            </div>
+            <div class="field">
+              <label for="youth-rate"><span class="i18n-ko">은행 연이율 (%, 비과세)</span><span class="i18n-en">Bank annual rate (%, tax-free)</span></label>
+              <input id="youth-rate" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="3.5" oninput="calc()">
+              <small class="i18n-ko">은행마다 다름 · 직접 입력</small>
+              <small class="i18n-en">Varies by bank · enter your rate</small>
+            </div>
+          </div>
+          <div class="result" role="status" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <div class="result-label i18n-ko">만기 예상 합계 (원금 + 정부기여금 + 은행이자)</div>
+                <div class="result-label i18n-en">Estimated total at maturity (principal + gov. contribution + bank interest)</div>
+                <div class="result-amt"><span id="youth-out-total">–</span><span class="unit i18n-ko">원</span><span class="unit i18n-en">KRW</span></div>
+                <div class="result-sub i18n-ko" id="youth-out-sub-ko">유형과 월 납입액을 고르면 바로 계산됩니다.</div>
+                <div class="result-sub i18n-en" id="youth-out-sub-en">Pick a track and monthly amount.</div>
+              </div>
+            </div>
+            <div class="grid4">
+              <div class="cell"><span class="k i18n-ko">3년 원금 (36개월)</span><span class="k i18n-en">Principal (36 months)</span><span class="v" id="youth-out-principal">–</span></div>
+              <div class="cell"><span class="k i18n-ko">정부기여금 예상</span><span class="k i18n-en">Gov. contribution</span><span class="v" id="youth-out-contrib">–</span></div>
+              <div class="cell"><span class="k i18n-ko">은행이자 (비과세)</span><span class="k i18n-en">Bank interest (tax-free)</span><span class="v" id="youth-out-interest">–</span></div>
+              <div class="cell is-main"><span class="k i18n-ko">만기 예상 합계</span><span class="k i18n-en">Estimated total</span><span class="v" id="youth-out-sum">–</span></div>
+            </div>
+            <p class="warnbox i18n-ko">※ 예산 확정 기준이며 시행령 개정·3차 공고 후 최종 확정, 금리는 수시 변동 — 가입 전 금융상품한눈에 finlife.fss.or.kr 확인 필수.</p>
+            <p class="warnbox i18n-en">※ Based on the confirmed budget; final terms are set after the enforcement decree and the 3rd recruitment notice. Rates change — check finlife.fss.or.kr before joining.</p>
+          </div>
+        </div>
+
+        <p class="note i18n-ko">이 계산기는 참고용 시뮬레이션입니다. 실제 지급 이자는 은행의 계산 방식·우대금리 충족 여부·세법에 따라 달라질 수 있으며, 금융상품 가입 권유가 아닙니다.</p>
+        <p class="note i18n-en">This calculator is a reference simulation. Actual interest may differ by the bank's rounding, preferential rate conditions and tax rules. It is not a recommendation to buy any financial product.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rates">
+    <div class="wrap">
+      <h2 class="i18n-ko">2027-01-02 기준 1금융권 예·적금 금리 참고</h2>
+      <h2 class="i18n-en">Reference rates at major banks (as of 2 Jan 2027)</h2>
+      <p class="sub i18n-ko">금융감독원 금융상품한눈에 공시 수집 기준(2027-01-02)이며 금리는 수시로 변동합니다. 가입 전 은행 공식 앱·금융상품한눈에에서 최신 금리를 확인하세요.</p>
+      <p class="sub i18n-en">Collected from the FSS Finlife disclosure (2 Jan 2027); rates change frequently. Confirm the latest rate on the bank's app or finlife.fss.or.kr before joining.</p>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th class="i18n-ko">구분</th><th class="i18n-ko">상품 (은행)</th><th class="i18n-ko">금리</th>
+              <th class="i18n-en">Type</th><th class="i18n-en">Product (bank)</th><th class="i18n-en">Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th class="i18n-ko">12개월 정기예금 · 최고우대</th><td>e-그린세이브예금 (SC제일은행)</td><td><strong>4.25%</strong> (기본 4.05%)</td><th class="i18n-en">12M deposit · top</th><td>e-Green Save (SC First)</td><td><strong>4.25%</strong> (base 4.05%)</td></tr>
+            <tr><th class="i18n-ko">12개월 정기예금 · 최고우대</th><td>JB 123 정기예금 (전북은행)</td><td><strong>4.20%</strong> (기본 3.60%)</td><th class="i18n-en">12M deposit · top</th><td>JB 123 (Jeonbuk)</td><td><strong>4.20%</strong> (base 3.60%)</td></tr>
+            <tr><th class="i18n-ko">12개월 정기예금 · 최고우대</th><td>더(The) 특판 정기예금 (BNK부산은행)</td><td><strong>4.20%</strong> (기본 2.10%)</td><th class="i18n-en">12M deposit · top</th><td>The Special (BNK Busan)</td><td><strong>4.20%</strong> (base 2.10%)</td></tr>
+            <tr><th class="i18n-ko">12개월 정기예금 · 최고우대</th><td>Sh첫만남우대예금 (Sh수협은행)</td><td><strong>4.16%</strong> (기본 3.11%)</td><th class="i18n-en">12M deposit · top</th><td>Sh First Meet (Sh Suhyup)</td><td><strong>4.16%</strong> (base 3.11%)</td></tr>
+            <tr><th class="i18n-ko">12개월 적금 · 최고우대</th><td>우리아이적금 (카카오뱅크) · 마이키즈 적금 (케이뱅크)</td><td><strong>7.00%</strong></td><th class="i18n-en">12M savings · top</th><td>Kids savings (KakaoBank · K Bank)</td><td><strong>7.00%</strong></td></tr>
+            <tr><th class="i18n-ko">12개월 적금 · 우대 없음(기본)</th><td>KDB 자유적금 (산업은행) · 카카오 자유적금 · 코드K 자유적금 (케이뱅크)</td><td>3.92% · 3.85% · 3.80%</td><th class="i18n-en">12M savings · base</th><td>KDB · Kakao · K Bank</td><td>3.92% · 3.85% · 3.80%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note i18n-ko">예금자보호: 2025년 9월 1일부터 금융회사별 1인당 원리금 합산 <strong>1억 원</strong>까지 보호됩니다. 저축은행 특판 적금(최고 14~15%)은 우대조건·납입한도·예금자보호 한도를 반드시 확인하세요.</p>
+      <p class="note i18n-en">Deposit protection: up to <strong>KRW 100 million</strong> per person per financial company (since 1 Sep 2025). For savings-bank special offers, check preferential conditions, limits and deposit protection.</p>
+    </div>
+  </section>
+
+  <section class="section" id="youth">
+    <div class="wrap">
+      <h2 class="i18n-ko">청년미래적금 2027 개편 요약</h2>
+      <h2 class="i18n-en">Youth Future Savings 2027 — what changed</h2>
+      <p class="sub i18n-ko">금융위원회 발표(2026-12-23·29)와 예산 확정 기준입니다. 시행령 개정·3차 공고 후 최종 확정됩니다.</p>
+      <p class="sub i18n-en">Based on the FSC announcements (23 and 29 Dec 2026) and the confirmed budget; final terms follow the enforcement decree and the 3rd notice.</p>
+      <ul class="cards">
+        <li><span class="num">1</span><strong class="i18n-ko">대상 · 규모</strong><strong class="i18n-en">Who · size</strong><span class="i18n-ko">만 19~34세 청년 · 3년 만기 · 월 최대 50만 원 · 이자 비과세</span><span class="i18n-en">Age 19–34 · 3-year term · up to KRW 500,000/month · tax-free interest</span></li>
+        <li><span class="num">2</span><strong class="i18n-ko">일반형 · 기여금 6%</strong><strong class="i18n-en">General · 6%</strong><span class="i18n-ko">개인·가구소득 요건 폐지(금융소득종합과세 대상자 제외)</span><span class="i18n-en">Income test removed (except financial-income aggregation taxpayers)</span></li>
+        <li><span class="num">3</span><strong class="i18n-ko">우대형 · 기여금 15%</strong><strong class="i18n-en">Preferential · 15%</strong><span class="i18n-ko">기여금 12% → 15% 상향</span><span class="i18n-en">Contribution raised from 12% to 15%</span></li>
+        <li><span class="num">4</span><strong class="i18n-ko">지방 중소기업 · 기여금 25%</strong><strong class="i18n-en">Local SME · 25%</strong><span class="i18n-ko">신설 트랙 — 월 50만 원×3년: 원금 1,800만 + 기여금 450만 = 2,250만 원(이자 제외)</span><span class="i18n-en">New track — KRW 500k × 36: 18M principal + 4.5M contribution = 22.5M (excl. interest)</span></li>
+        <li><span class="num">5</span><strong class="i18n-ko">기존 가입자</strong><strong class="i18n-en">Existing members</strong><span class="i18n-ko">2026년 가입자 소급 적용(2027년 1분기 지급 추진 예정)</span><span class="i18n-en">Retroactive for 2026 members (payment planned in Q1 2027)</span></li>
+        <li><span class="num">6</span><strong class="i18n-ko">3차 모집 · 참고</strong><strong class="i18n-en">3rd recruitment · note</strong><span class="i18n-ko">2027년 1분기 예정 · 청년도약계좌는 2025-12-31 신규 가입 종료</span><span class="i18n-en">Expected in Q1 2027 · Youth Leap Account closed to new members on 31 Dec 2025</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2 class="i18n-ko">자주 묻는 질문</h2>
+      <h2 class="i18n-en">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary class="i18n-ko">예금 이자에 세금은 얼마나 떼나요?</summary><summary class="i18n-en">How much tax is taken from deposit interest?</summary>
+          <p class="i18n-ko">일반과세는 이자소득세 14% + 지방소득세 1.4% = 15.4%입니다. 세금우대종합저축은 9.5%, 비과세 종합저축 등은 0%입니다. 위 계산기에서 과세 유형을 고르면 세금과 세후 이자가 함께 계산됩니다.</p>
+          <p class="i18n-en">General taxation is 15.4% (income tax 14% + local income tax 1.4%). Tax-preferential savings are 9.5% and tax-free accounts 0%. Choose the tax type above to see tax and after-tax interest.</p></details>
+        <details><summary class="i18n-ko">단리와 월복리 중 어느 쪽이 이자가 많나요?</summary><summary class="i18n-en">Simple or monthly compounding — which pays more?</summary>
+          <p class="i18n-ko">같은 기간·금리라면 월복리가 더 많습니다. 월복리는 한 달마다 이자가 원금에 더해져 다음 달 이자에도 붙기 때문입니다. 다만 실제 상품은 대부분 단리나 만기 일시 지급 방식을 씁니다. 약관을 확인하세요.</p>
+          <p class="i18n-en">With the same term and rate, monthly compounding pays more because interest is added to the principal each month. Most real products pay simple interest — check the terms.</p></details>
+        <details><summary class="i18n-ko">정기적금 이자 계산은 어떻게 하나요?</summary><summary class="i18n-en">How is installment-savings interest calculated?</summary>
+          <p class="i18n-ko">매월 납입한 돈마다 이자가 붙는 기간이 다릅니다. 단리는 월납입액 × 월이율 × n(n+1)/2, 월복리는 각 회차 납입금이 남은 개월만큼 복리로 불어난 금액의 합입니다(매월 초 납입 가정).</p>
+          <p class="i18n-en">Each monthly instalment earns interest for a different number of months. Simple: monthly × monthly rate × n(n+1)/2. Monthly compound: each instalment compounds for its remaining months (deposit at the start of the month).</p></details>
+        <details><summary class="i18n-ko">청년미래적금 2027은 누가 얼마나 받나요?</summary><summary class="i18n-en">Who gets how much in Youth Future Savings 2027?</summary>
+          <p class="i18n-ko">만 19~34세 청년이 3년 만기로 월 최대 50만 원까지 납입하며 이자는 비과세입니다. 개편안 기준 일반형 기여금 6%, 우대형 15%, 지방 중소기업 25%입니다. 예산 확정 기준이며 시행령 개정·3차 공고 후 최종 확정되므로 가입 전 금융상품한눈에(finlife.fss.or.kr)에서 확인하세요.</p>
+          <p class="i18n-en">Young adults aged 19–34 can save up to KRW 500,000 a month for 3 years with tax-free interest. Under the reform: 6% general, 15% preferential, 25% local SME track. Terms are finalised after the enforcement decree and 3rd notice — check finlife.fss.or.kr.</p></details>
+        <details><summary class="i18n-ko">예금자보호는 얼마까지 되나요?</summary><summary class="i18n-en">How much is deposit-protected?</summary>
+          <p class="i18n-ko">2025년 9월 1일부터 금융회사별 1인당 원리금 합산 1억 원까지 예금자보호가 적용됩니다.</p>
+          <p class="i18n-en">Since 1 September 2025, deposits are protected up to KRW 100 million per person per financial company.</p></details>
+      </div>
+      <ul class="sources">
+        <li class="i18n-ko"><strong>공식 출처 (2027-01-02 확인):</strong> 금융감독원 금융상품한눈에 공시 수집(2027-01-02) · 금융위원회 보도자료·카드뉴스(2026-09-16 · 2026-12-23 · 2026-12-29) · 예금자보호 한도 1억 원(2025-09-01 시행)</li>
+        <li class="i18n-en"><strong>Official sources (checked 2 Jan 2027):</strong> FSS Finlife disclosure (2 Jan 2027) · FSC releases (16 Sep 2026 · 23 Dec 2026 · 29 Dec 2026) · deposit protection KRW 100 million (from 1 Sep 2025)</li>
+        <li><a href="https://finlife.fss.or.kr" target="_blank" rel="noopener">금융상품한눈에 finlife.fss.or.kr</a> · <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">금융위원회 fsc.go.kr</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span class="i18n-ko">무료 도구 · 공시·정책 발표 기준 · 참고용 (금융상품 가입 권유 아님)</span>
+    <span class="i18n-en">Free tool · based on public disclosures and policy releases · reference only (not financial advice)</span>
+  </div>
+</footer>
+
+<script>
+var state = { lang: 'ko', tab: 'deposit' };
+
+function setLang(lang){
+  state.lang = (lang === 'en') ? 'en' : 'ko';
+  document.documentElement.lang = state.lang;
+  document.getElementById('btn-ko').classList.toggle('is-current', state.lang === 'ko');
+  document.getElementById('btn-en').classList.toggle('is-current', state.lang === 'en');
+  try { localStorage.setItem('normiv_dep_lang', state.lang); } catch(e){}
+  syncSelects();
+  calc();
+}
+
+var OPT_TXT = {
+  ko: {
+    method: ['단리', '월복리'],
+    tax: ['일반과세 15.4% (소득세 14% + 지방소득세 1.4%)', '세금우대 9.5% (세금우대종합저축)', '비과세 0% (비과세 종합저축 등)'],
+    youth: ['일반형 · 기여금 6%', '우대형 · 기여금 15%', '지방 중소기업 · 기여금 25%']
+  },
+  en: {
+    method: ['Simple interest', 'Monthly compounding'],
+    tax: ['General 15.4% (income tax 14% + local 1.4%)', 'Tax-preferential 9.5%', 'Tax-free 0%'],
+    youth: ['General · 6% contribution', 'Preferential · 15% contribution', 'Local SME track · 25% contribution']
+  }
+};
+function applyOptions(el, labels){
+  if (!el) return;
+  for (var i = 0; i < el.options.length && i < labels.length; i++) el.options[i].textContent = labels[i];
+}
+function syncSelects(){
+  var t = OPT_TXT[state.lang] || OPT_TXT.ko;
+  applyOptions(document.getElementById('dep-method'), t.method);
+  applyOptions(document.getElementById('sav-method'), t.method);
+  applyOptions(document.getElementById('dep-tax'), t.tax);
+  applyOptions(document.getElementById('sav-tax'), t.tax);
+  applyOptions(document.getElementById('youth-type'), t.youth);
+}
+
+function setTab(name){
+  state.tab = name;
+  var tabs = ['deposit','savings','youth'];
+  for (var i = 0; i < tabs.length; i++){
+    var t = document.getElementById('tab-' + tabs[i]);
+    var p = document.getElementById('panel-' + tabs[i]);
+    if (t) { t.classList.toggle('is-on', tabs[i] === name); t.setAttribute('aria-selected', tabs[i] === name ? 'true' : 'false'); }
+    if (p) p.classList.toggle('is-on', tabs[i] === name);
+  }
+  calc();
+}
+
+function onlyDigits(v){ return String(v).replace(/[^0-9]/g, ''); }
+function fmtInput(el){
+  var d = onlyDigits(el.value);
+  d = d.replace(/^0+(?=\d)/, '');
+  el.value = d ? Number(d).toLocaleString('en-US') : '';
+  return true;
+}
+function toNum(v){
+  var t = String(v).replace(/,/g, '').trim();
+  if (t === '') return NaN;
+  var n = parseFloat(t);
+  return isFinite(n) ? n : NaN;
+}
+function fmtN(n){ return Math.round(n).toLocaleString('en-US'); }
+function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+
+/* ===== NORMIV_CALC_PURE_START =====
+   순수 계산 함수 (quickjs 단위 검증용) */
+function calcDeposit(principal, months, annualRate, method, taxPct){
+  var P = principal, n = months, r = annualRate / 100, t = taxPct / 100;
+  var gross;
+  if (method === 'compound') gross = P * (Math.pow(1 + r / 12, n) - 1);
+  else gross = P * r * n / 12;
+  var tax = gross * t;
+  var net = gross - tax;
+  return { gross: Math.round(gross), tax: Math.round(tax), net: Math.round(net), total: Math.round(P + net) };
+}
+function calcSavings(monthly, months, annualRate, method, taxPct){
+  var M = monthly, n = months, r = annualRate / 100, t = taxPct / 100;
+  var gross = 0, rm = r / 12;
+  for (var k = 1; k <= n; k++){
+    if (method === 'compound') gross += M * (Math.pow(1 + rm, k) - 1);
+    else gross += M * rm * k;
+  }
+  var tax = gross * t;
+  var net = gross - tax;
+  var principal = M * n;
+  return { principal: Math.round(principal), gross: Math.round(gross), tax: Math.round(tax), net: Math.round(net), total: Math.round(principal + net) };
+}
+function calcYouth(monthly, contribPct, annualRate){
+  var M = Math.min(monthly, 500000), n = 36, rm = annualRate / 100 / 12;
+  var principal = M * n;
+  var contrib = M * (contribPct / 100) * n;
+  var interest = 0;
+  for (var k = 1; k <= n; k++) interest += M * rm * k; /* 적금 단리 가정 */
+  return { monthly: M, principal: Math.round(principal), contrib: Math.round(contrib), interest: Math.round(interest), total: Math.round(principal + contrib + interest) };
+}
+/* ===== NORMIV_CALC_PURE_END ===== */
+
+function calc(){
+  /* 정기예금 */
+  var dp = toNum(document.getElementById('dep-principal').value);
+  var dm = clamp(Math.round(toNum(document.getElementById('dep-months').value) || 0), 1, 60);
+  var dr = clamp(toNum(document.getElementById('dep-rate').value) || 0, 0, 100);
+  var dmethod = document.getElementById('dep-method').value === 'compound' ? 'compound' : 'simple';
+  var dtax = parseFloat(document.getElementById('dep-tax').value) || 0;
+  var dobj = (isFinite(dp) && dp > 0) ? calcDeposit(dp, dm, dr, dmethod, dtax) : null;
+  document.getElementById('dep-out-net').textContent = dobj ? fmtN(dobj.total) : '–';
+  document.getElementById('dep-out-gross').textContent = dobj ? fmtN(dobj.gross) + '원' : '–';
+  document.getElementById('dep-out-tax').textContent = dobj ? fmtN(dobj.tax) + '원' : '–';
+  document.getElementById('dep-out-netint').textContent = dobj ? fmtN(dobj.net) + '원' : '–';
+  document.getElementById('dep-out-total').textContent = dobj ? fmtN(dobj.total) + '원' : '–';
+  if (dobj){
+    document.getElementById('dep-out-sub-ko').textContent = '원금 ' + fmtN(dp) + '원 · 기간 ' + dm + '개월 · 연이율 ' + dr + '% · ' + (dmethod === 'compound' ? '월복리' : '단리') + ' · 과세 ' + dtax + '%';
+    document.getElementById('dep-out-sub-en').textContent = 'Principal ' + fmtN(dp) + ' KRW · ' + dm + ' months · ' + dr + '% · ' + (dmethod === 'compound' ? 'monthly compound' : 'simple') + ' · tax ' + dtax + '%';
+  }
+
+  /* 정기적금 */
+  var sm = toNum(document.getElementById('sav-monthly').value);
+  var sn = clamp(Math.round(toNum(document.getElementById('sav-months').value) || 0), 1, 60);
+  var sr = clamp(toNum(document.getElementById('sav-rate').value) || 0, 0, 100);
+  var smethod = document.getElementById('sav-method').value === 'compound' ? 'compound' : 'simple';
+  var stax = parseFloat(document.getElementById('sav-tax').value) || 0;
+  var sobj = (isFinite(sm) && sm > 0) ? calcSavings(sm, sn, sr, smethod, stax) : null;
+  document.getElementById('sav-out-net').textContent = sobj ? fmtN(sobj.total) : '–';
+  document.getElementById('sav-out-gross').textContent = sobj ? fmtN(sobj.gross) + '원' : '–';
+  document.getElementById('sav-out-tax').textContent = sobj ? fmtN(sobj.tax) + '원' : '–';
+  document.getElementById('sav-out-netint').textContent = sobj ? fmtN(sobj.net) + '원' : '–';
+  document.getElementById('sav-out-total').textContent = sobj ? fmtN(sobj.total) + '원' : '–';
+  if (sobj){
+    document.getElementById('sav-out-sub-ko').textContent = '월 ' + fmtN(sm) + '원 × ' + sn + '개월 = 원금 ' + fmtN(sobj.principal) + '원 · 연이율 ' + sr + '% · ' + (smethod === 'compound' ? '월복리' : '단리') + ' · 과세 ' + stax + '%';
+    document.getElementById('sav-out-sub-en').textContent = fmtN(sm) + ' KRW/month × ' + sn + ' months = principal ' + fmtN(sobj.principal) + ' KRW · ' + sr + '% · ' + (smethod === 'compound' ? 'monthly compound' : 'simple') + ' · tax ' + stax + '%';
+  }
+
+  /* 청년미래적금 2027 */
+  var ym = toNum(document.getElementById('youth-monthly').value);
+  var ycontrib = parseFloat(document.getElementById('youth-type').value) || 6;
+  var yr = clamp(toNum(document.getElementById('youth-rate').value) || 0, 0, 100);
+  var yobj = (isFinite(ym) && ym > 0) ? calcYouth(Math.min(ym, 500000), ycontrib, yr) : null;
+  document.getElementById('youth-out-total').textContent = yobj ? fmtN(yobj.total) : '–';
+  document.getElementById('youth-out-principal').textContent = yobj ? fmtN(yobj.principal) + '원' : '–';
+  document.getElementById('youth-out-contrib').textContent = yobj ? fmtN(yobj.contrib) + '원' : '–';
+  document.getElementById('youth-out-interest').textContent = yobj ? fmtN(yobj.interest) + '원' : '–';
+  document.getElementById('youth-out-sum').textContent = yobj ? fmtN(yobj.total) + '원' : '–';
+  if (yobj){
+    document.getElementById('youth-out-sub-ko').textContent = '월 ' + fmtN(yobj.monthly) + '원 × 36개월 · 기여금 ' + ycontrib + '% · 은행 연이율 ' + yr + '%' + (ym > 500000 ? ' (월 최대 50만 원으로 제한 적용)' : '');
+    document.getElementById('youth-out-sub-en').textContent = fmtN(yobj.monthly) + ' KRW/month × 36 months · contribution ' + ycontrib + '% · bank rate ' + yr + '%' + (ym > 500000 ? ' (capped at 500,000/month)' : '');
+  }
+}
+
+(function init(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('normiv_dep_lang'); } catch(e){}
+  setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>

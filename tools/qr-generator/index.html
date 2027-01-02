@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 QR 코드 생성기 (URL·와이파이·연락처·텍스트) | Normiv 노르미브</title>
+<meta name="description" content="웹 주소(URL), Wi-Fi 접속, 연락처(vCard), 일반 텍스트로 무료 QR 코드를 만드세요. 색상 프리셋 4종, 크기 256/512/1024px, 즉시 미리보기와 PNG 다운로드. 모든 생성은 브라우저 안에서만 — 서버 전송 0, 가입 없음.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/tools/qr-generator/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/qr-generator/">
+<link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/qr-generator/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/qr-generator/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="무료 QR 코드 생성기 (URL·와이파이·연락처·텍스트) | Normiv">
+<meta property="og:description" content="URL·Wi-Fi·vCard 연락처·텍스트로 무료 QR 코드를 만들고 PNG로 저장하세요. 100% 브라우저 생성, 서버 전송 0.">
+<meta property="og:url" content="https://normiv.pages.dev/tools/qr-generator/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 QR 코드 생성기 | Normiv">
+<meta name="twitter:description" content="URL·와이파이·연락처·텍스트 QR을 브라우저에서 바로 만들고 PNG로 저장하세요.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../normiv_avatar_2_ivory_64.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노르미브">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6; --danger:#B3261E; --danger-tint:#FBEAE8;
+  --ok:#0B6E4F; --ok-tint:#E3F1EA; --warn:#7A5B12; --warn-tint:#FBF3DF; --gray-tint:#EEF0F2; --gray-ink:#48525E;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.lang-switch button{font:inherit;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang-switch button.is-current{background:var(--teal);border-color:var(--teal);color:#fff}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+.hero{padding:46px 0 18px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 12px}
+.hero h1 .en{display:block;font-family:var(--sans);font-size:.38em;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-top:8px}
+.lead{margin:0;max-width:780px;color:var(--muted);font-size:1.02rem}
+.calc{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{padding:26px 26px 22px}
+.calc h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tab{font:inherit;font-size:.92rem;font-weight:700;border:1.5px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tab:hover{border-color:var(--teal);color:var(--teal-dark)}
+.tab.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}
+.panel.is-on{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field-row .field{margin-bottom:0}
+.field label{font-size:.85rem;font-weight:600;color:var(--teal-deep)}
+.field input,.field select,.field textarea{font:inherit;font-size:1.02rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.field small{color:var(--muted);font-size:.78rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chip-lab{font-size:.78rem;color:var(--muted);align-self:center;margin-right:2px}
+.swatch{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.86rem;border:1.5px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.swatch i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
+.swatch:hover{border-color:var(--teal)}
+.swatch.is-on{border-color:var(--teal);background:var(--teal-tint);color:var(--teal-deep);font-weight:700}
+.size-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.qr-stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin-top:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:18px}
+.qr-frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:220px}
+.qr-frame canvas{display:block;width:100%;height:auto;max-width:280px;image-rendering:pixelated;image-rendering:-moz-crisp-edges}
+.qr-meta .k{display:block;font-size:.78rem;letter-spacing:.08em;color:var(--gold-deep);font-weight:700}
+.qr-meta .t{display:block;font-size:1.15rem;font-weight:700;margin:2px 0 6px;word-break:break-all}
+.qr-text{font-size:.84rem;color:var(--muted);word-break:break-all;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 12px;white-space:pre-wrap;max-height:120px;overflow:auto}
+.qr-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;border:none;border-radius:999px;padding:11px 18px;cursor:pointer;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-dark)}
+.btn-line{background:var(--white);color:var(--teal);border:1.5px solid rgba(0,100,94,.4);font-weight:600}
+.btn-line:hover{background:var(--teal-tint)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.qr-empty{font-size:.86rem;color:var(--muted)}
+.note{margin:14px 0 0;background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.86rem;color:var(--teal-deep)}
+.section{padding:34px 0 6px}
+.section h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.cards .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.cards strong{display:block;font-size:.98rem;margin-bottom:2px}
+.cards span{display:block;color:var(--muted);font-size:.86rem}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;font-size:.94rem;padding:13px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--teal);font-weight:700}
+.faq details p{margin:0 0 14px;font-size:.89rem;color:var(--muted)}
+.sources{margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.sources li{padding:3px 0;word-break:break-all}
+.sources a{color:var(--teal)}
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+html[lang="ko"] .i18n-en{display:none}
+html[lang="en"] .i18n-ko{display:none}
+@media (max-width:720px){
+  .header-cta{display:none}
+  .field-row{grid-template-columns:1fr}
+  .qr-stage{grid-template-columns:1fr}
+  .qr-frame canvas{max-width:240px}
+  .calc-body{padding:20px 16px}
+  .hero{padding:30px 0 8px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://normiv.pages.dev/tools/qr-generator/#app",
+      "name":"Free QR Code Generator (URL · Wi-Fi · vCard · Text)",
+      "alternateName":"무료 QR 코드 생성기",
+      "url":"https://normiv.pages.dev/tools/qr-generator/",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "inLanguage":["ko","en"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"Normiv","url":"https://normiv.pages.dev/","email":"globalbriefdaily1@gmail.com"},
+      "description":"Create a QR code for a URL, Wi-Fi network, contact (vCard) or plain text right in your browser. Four colour presets, sizes 256/512/1024 px, instant preview and PNG download. Everything is generated on your device — nothing is sent to a server."
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://normiv.pages.dev/tools/qr-generator/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"QR 코드를 만드는 데 비용이 드나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 노르미브 QR 코드 생성기는 완전 무료이며 가입·로그인이 필요 없습니다. QR 계산은 전부 이용자의 브라우저 안에서 이루어지고 이미지가 서버로 전송되지 않습니다."}},
+        {"@type":"Question","name":"와이파이 QR 코드는 어떻게 동작하나요?","acceptedAnswer":{"@type":"Answer","text":"WIFI:T:WPA;S:네트워크이름;P:암호;; 형식의 문자열을 QR에 담습니다. 휴대폰 카메라로 스캔하면 Wi-Fi에 바로 연결할 수 있습니다. 숨김 네트워크는 H:true로 표시합니다."}},
+        {"@type":"Question","name":"연락처(vCard) QR 코드는 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"이름·전화·이메일·회사를 vCard 3.0 형식으로 담습니다. 스캔하면 연락처 앱에 바로 저장할 수 있습니다."}},
+        {"@type":"Question","name":"QR 코드 색상을 바꿔도 스캔이 되나요?","acceptedAnswer":{"@type":"Answer","text":"QR은 어두운 모듈과 밝은 배경의 대비가 중요합니다. 이 도구의 색상 프리셋 4종은 모두 흰 배경 위의 짙은 색이라 스캔이 잘 됩니다. 배경을 어둡게 바꾸거나 대비가 낮으면 인식률이 떨어질 수 있습니다."}},
+        {"@type":"Question","name":"다운로드한 PNG를 인쇄해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 1024px로 저장하면 인쇄·명함·포스터에도 충분한 해상도입니다. QR 주변의 흰 여백(조용한 영역)을 잘라내지 않도록 주의하세요."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" class="is-current" onclick="setLang('ko')">KO</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="header-cta i18n-ko" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+      <a class="header-cta i18n-en" href="https://normiv.pages.dev/en/">Normiv hub →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow i18n-ko">NORMIV 무료 도구 · 100% 브라우저 생성 · 서버 전송 0 · 가입 없음</p>
+      <p class="eyebrow i18n-en">NORMIV FREE TOOL · 100% IN-BROWSER · NOTHING SENT TO A SERVER · NO SIGN-UP</p>
+      <h1 class="i18n-ko">무료 QR 코드 생성기<span class="en">FREE QR CODE GENERATOR · URL · WI-FI · VCARD · TEXT</span></h1>
+      <h1 class="i18n-en">Free QR Code Generator<span class="en">무료 QR 코드 생성기 · URL · WI-FI · VCARD · TEXT</span></h1>
+      <p class="lead i18n-ko"><strong>웹 주소(URL)</strong> · <strong>Wi-Fi 접속</strong> · <strong>연락처(vCard)</strong> · <strong>일반 텍스트</strong>로 QR 코드를 만들고 <strong>PNG로 저장</strong>하세요. 색상 프리셋 4종, 크기 256/512/1024px. QR 계산은 전부 이 브라우저 안에서 이루어집니다.</p>
+      <p class="lead i18n-en">Create a QR code from a <strong>URL</strong>, <strong>Wi-Fi network</strong>, <strong>contact (vCard)</strong> or <strong>plain text</strong> and save it as <strong>PNG</strong>. Four colour presets and sizes 256/512/1024 px. Everything is generated right in this browser.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="QR code generator">
+    <div class="calc" id="calc">
+      <div class="calc-body">
+        <h2 class="i18n-ko">QR 코드 만들기</h2>
+        <h2 class="i18n-en">Create your QR code</h2>
+        <p class="hint i18n-ko">아래에서 종류를 고르고 내용을 입력하면 QR이 바로 만들어집니다.</p>
+        <p class="hint i18n-en">Pick a type and type the content — the QR updates instantly.</p>
+
+        <div class="tabs" role="tablist" aria-label="QR 종류">
+          <button type="button" class="tab is-on" id="tab-url" role="tab" aria-selected="true" onclick="setTab('url')"><span class="i18n-ko">웹 주소 (URL)</span><span class="i18n-en">Website (URL)</span></button>
+          <button type="button" class="tab" id="tab-wifi" role="tab" aria-selected="false" onclick="setTab('wifi')"><span class="i18n-ko">Wi-Fi 접속</span><span class="i18n-en">Wi-Fi</span></button>
+          <button type="button" class="tab" id="tab-vcard" role="tab" aria-selected="false" onclick="setTab('vcard')"><span class="i18n-ko">연락처 (vCard)</span><span class="i18n-en">Contact (vCard)</span></button>
+          <button type="button" class="tab" id="tab-text" role="tab" aria-selected="false" onclick="setTab('text')"><span class="i18n-ko">일반 텍스트</span><span class="i18n-en">Plain text</span></button>
+        </div>
+
+        <!-- URL -->
+        <div class="panel is-on" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+          <div class="field">
+            <label for="in-url"><span class="i18n-ko">웹 주소 (URL)</span><span class="i18n-en">Website URL</span></label>
+            <input id="in-url" type="url" inputmode="url" autocomplete="off" placeholder="https://normiv.pages.dev/" value="https://normiv.pages.dev/" oninput="render()">
+            <small class="i18n-ko">https:// 또는 http://로 시작하는 주소를 넣으세요.</small>
+            <small class="i18n-en">Include https:// or http:// at the start.</small>
+          </div>
+        </div>
+
+        <!-- Wi-Fi -->
+        <div class="panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-ssid"><span class="i18n-ko">네트워크 이름 (SSID)</span><span class="i18n-en">Network name (SSID)</span></label>
+              <input id="in-ssid" type="text" autocomplete="off" placeholder="MyHomeWiFi" oninput="render()">
+            </div>
+            <div class="field">
+              <label for="in-wkey"><span class="i18n-ko">Wi-Fi 암호</span><span class="i18n-en">Wi-Fi key</span></label>
+              <input id="in-wkey" type="text" autocomplete="off" placeholder="••••••••" oninput="render()">
+              <small class="i18n-ko">QR 안에만 담기며 서버로 전송되지 않습니다.</small>
+              <small class="i18n-en">Stored only in the QR — never sent anywhere.</small>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="in-wsec"><span class="i18n-ko">보안 방식</span><span class="i18n-en">Security</span></label>
+              <select id="in-wsec" onchange="render()">
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">없음 (개방형) / Open</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-whidden"><span class="i18n-ko">숨김 네트워크</span><span class="i18n-en">Hidden network</span></label>
+              <select id="in-whidden" onchange="render()">
+                <option value="false">아니요 / No</option>
+                <option value="true">예 / Yes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- vCard -->
+        <div class="panel" id="panel-vcard" role="tabpanel" aria-labelledby="tab-vcard">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-name"><span class="i18n-ko">이름</span><span class="i18n-en">Name</span></label>
+              <input id="in-name" type="text" autocomplete="off" placeholder="홍길동" oninput="render()">
+            </div>
+            <div class="field">
+              <label for="in-tel"><span class="i18n-ko">전화번호</span><span class="i18n-en">Phone</span></label>
+              <input id="in-tel" type="tel" autocomplete="off" placeholder="010-0000-0000" oninput="render()">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="in-email"><span class="i18n-ko">이메일</span><span class="i18n-en">Email</span></label>
+              <input id="in-email" type="email" autocomplete="off" placeholder="name@example.com" oninput="render()">
+            </div>
+            <div class="field">
+              <label for="in-org"><span class="i18n-ko">회사 · 소속 (선택)</span><span class="i18n-en">Company / org (optional)</span></label>
+              <input id="in-org" type="text" autocomplete="off" placeholder="Normiv" oninput="render()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+          <div class="field">
+            <label for="in-text"><span class="i18n-ko">내용 (일반 텍스트)</span><span class="i18n-en">Content (plain text)</span></label>
+            <textarea id="in-text" autocomplete="off" placeholder="QR에 담을 문장을 입력하세요." oninput="render()"></textarea>
+          </div>
+        </div>
+
+        <h3 class="i18n-ko" style="font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px">색상 프리셋</h3>
+        <h3 class="i18n-en" style="font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px">Colour preset</h3>
+        <div class="chip-row" role="group" aria-label="색상 프리셋">
+          <button type="button" class="swatch is-on" data-fg="#111827" data-bg="#FFFFFF" onclick="setColor(this)"><i style="background:#111827"></i><span class="i18n-ko">잉크</span><span class="i18n-en">Ink</span></button>
+          <button type="button" class="swatch" data-fg="#00645E" data-bg="#FFFFFF" onclick="setColor(this)"><i style="background:#00645E"></i><span class="i18n-ko">노르미브 틸</span><span class="i18n-en">Normiv teal</span></button>
+          <button type="button" class="swatch" data-fg="#1D3A5F" data-bg="#FFFFFF" onclick="setColor(this)"><i style="background:#1D3A5F"></i><span class="i18n-ko">네이비</span><span class="i18n-en">Navy</span></button>
+          <button type="button" class="swatch" data-fg="#7A4F18" data-bg="#FFFDF7" onclick="setColor(this)"><i style="background:#7A4F18;border-color:#E6E1D6"></i><span class="i18n-ko">골드 브라운</span><span class="i18n-en">Gold brown</span></button>
+        </div>
+
+        <h3 class="i18n-ko" style="font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px">크기 (PNG)</h3>
+        <h3 class="i18n-en" style="font-family:var(--serif);font-size:1.05rem;margin:18px 0 8px">Size (PNG)</h3>
+        <div class="size-row" role="group" aria-label="크기">
+          <button type="button" class="swatch is-on" data-size="256" onclick="setSize(this)">256px</button>
+          <button type="button" class="swatch" data-size="512" onclick="setSize(this)">512px</button>
+          <button type="button" class="swatch" data-size="1024" onclick="setSize(this)">1024px</button>
+        </div>
+
+        <div class="qr-stage">
+          <div class="qr-frame">
+            <canvas id="qr-canvas" width="256" height="256" role="img" aria-label="QR 코드 미리보기"></canvas>
+          </div>
+          <div class="qr-meta">
+            <span class="k i18n-ko">미리보기</span><span class="k i18n-en">Preview</span>
+            <span class="t" id="qr-title">–</span>
+            <div class="qr-text" id="qr-preview">–</div>
+            <div class="qr-actions">
+              <button type="button" class="btn" id="qr-download" onclick="downloadPng()"><span class="i18n-ko">PNG 다운로드</span><span class="i18n-en">Download PNG</span></button>
+              <button type="button" class="btn btn-line" onclick="copyPayload()"><span class="i18n-ko">내용 복사</span><span class="i18n-en">Copy content</span></button>
+            </div>
+            <p class="qr-empty i18n-ko" id="qr-msg-ko">내용을 입력하면 QR 코드가 바로 만들어집니다.</p>
+            <p class="qr-empty i18n-en" id="qr-msg-en">Enter some content to generate your QR code.</p>
+          </div>
+        </div>
+
+        <p class="note i18n-ko">※ 이 페이지는 QR 이미지·내용을 어디에도 전송하지 않습니다. 새로고침하면 입력한 내용이 사라집니다.</p>
+        <p class="note i18n-en">※ This page does not send your content or image anywhere. Refreshing clears what you typed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2 class="i18n-ko">QR 코드, 이렇게 쓰세요</h2>
+      <h2 class="i18n-en">How to use your QR code</h2>
+      <ul class="cards">
+        <li><span class="num">1</span><strong class="i18n-ko">웹 주소 QR</strong><strong class="i18n-en">URL QR</strong><span class="i18n-ko">명함·전단·포스터에 홈페이지나 예약 페이지 주소를 담습니다.</span><span class="i18n-en">Put a website or booking link on cards, flyers and posters.</span></li>
+        <li><span class="num">2</span><strong class="i18n-ko">Wi-Fi QR</strong><strong class="i18n-en">Wi-Fi QR</strong><span class="i18n-ko">손님에게 암호를 알려주지 않고도 스캔 한 번으로 Wi-Fi에 연결하게 합니다.</span><span class="i18n-en">Guests connect with one scan — no need to share the key.</span></li>
+        <li><span class="num">3</span><strong class="i18n-ko">연락처(vCard) QR</strong><strong class="i18n-en">vCard QR</strong><span class="i18n-ko">스캔하면 이름·전화·이메일이 연락처 앱에 바로 저장됩니다.</span><span class="i18n-en">Scanning saves name, phone and email straight into contacts.</span></li>
+        <li><span class="num">4</span><strong class="i18n-ko">텍스트 QR</strong><strong class="i18n-en">Text QR</strong><span class="i18n-ko">짧은 안내 문구·일련번호·쿠폰 코드를 담아 인쇄할 수 있습니다.</span><span class="i18n-en">Share a short note, serial number or coupon code in print.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2 class="i18n-ko">자주 묻는 질문</h2>
+      <h2 class="i18n-en">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary class="i18n-ko">무료인가요? 가입해야 하나요?</summary><summary class="i18n-en">Is it free? Do I need to sign up?</summary>
+          <p class="i18n-ko">완전 무료이며 가입·로그인이 필요 없습니다. QR 계산은 모두 브라우저 안에서 이루어지고 이미지가 서버로 전송되지 않습니다.</p>
+          <p class="i18n-en">It is completely free and needs no sign-up or login. All QR generation happens in your browser; nothing is uploaded.</p></details>
+        <details><summary class="i18n-ko">와이파이 QR 코드는 어떻게 동작하나요?</summary><summary class="i18n-en">How does a Wi-Fi QR code work?</summary>
+          <p class="i18n-ko">WIFI:T:WPA;S:네트워크이름;P:암호;; 형식의 문자열을 QR에 담습니다. 휴대폰 카메라로 스캔하면 Wi-Fi에 바로 연결됩니다.</p>
+          <p class="i18n-en">The QR stores a string in the form WIFI:T:WPA;S:network;P:key;;. A phone camera scan connects to the network directly.</p></details>
+        <details><summary class="i18n-ko">연락처 QR은 어떻게 저장되나요?</summary><summary class="i18n-en">How is a contact QR saved?</summary>
+          <p class="i18n-ko">이름·전화·이메일·회사를 vCard 3.0 형식으로 담습니다. 스캔하면 연락처 앱에 바로 저장할 수 있습니다.</p>
+          <p class="i18n-en">Name, phone, email and company are stored as vCard 3.0 — a scan saves it straight into your contacts app.</p></details>
+        <details><summary class="i18n-ko">색상을 바꿔도 스캔이 되나요?</summary><summary class="i18n-en">Will a coloured QR still scan?</summary>
+          <p class="i18n-ko">QR은 어두운 모듈과 밝은 배경의 대비가 중요합니다. 프리셋 4종은 모두 흰 배경 위의 짙은 색이라 스캔이 잘 됩니다. 대비가 낮으면 인식률이 떨어질 수 있습니다.</p>
+          <p class="i18n-en">QR needs contrast between dark modules and a light background. All four presets are dark on white, so they scan well; low contrast may fail.</p></details>
+        <details><summary class="i18n-ko">PNG를 인쇄해도 되나요?</summary><summary class="i18n-en">Can I print the PNG?</summary>
+          <p class="i18n-ko">네. 1024px로 저장하면 인쇄·명함·포스터에도 충분합니다. QR 주변의 흰 여백은 잘라내지 마세요.</p>
+          <p class="i18n-en">Yes. At 1024 px it is sharp enough for print, cards and posters. Do not crop the white margin around the code.</p></details>
+      </div>
+      <ul class="sources">
+        <li class="i18n-ko">QR 인코딩: MIT 라이선스 오픈소스 라이브러리(qrcode-generator)를 같은 사이트 안에 내장 — 외부 CDN 호출 없음.</li>
+        <li class="i18n-en">QR encoding: MIT-licensed open-source library (qrcode-generator) bundled on this site — no external CDN calls.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="https://normiv.pages.dev/">normiv.pages.dev</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span class="i18n-ko">무료 도구 · 100% 브라우저 생성 · 서버 전송 0</span>
+    <span class="i18n-en">Free tool · 100% in-browser · nothing sent to a server</span>
+  </div>
+</footer>
+
+<script src="qrcode-generator.js"></script>
+<script>
+var state = { lang: 'ko', tab: 'url', fg: '#111827', bg: '#FFFFFF', size: 256, payload: '', has: false };
+
+var TAB_TITLE = { ko: { url: '웹 주소 QR', wifi: 'Wi-Fi 접속 QR', vcard: '연락처 QR (vCard)', text: '텍스트 QR' }, en: { url: 'Website URL QR', wifi: 'Wi-Fi QR', vcard: 'Contact QR (vCard)', text: 'Text QR' } };
+
+function setLang(lang){
+  state.lang = (lang === 'en') ? 'en' : 'ko';
+  document.documentElement.lang = state.lang;
+  document.getElementById('btn-ko').classList.toggle('is-current', state.lang === 'ko');
+  document.getElementById('btn-en').classList.toggle('is-current', state.lang === 'en');
+  try { localStorage.setItem('normiv_qr_lang', state.lang); } catch(e){}
+  render();
+}
+
+function setTab(name){
+  state.tab = name;
+  var tabs = ['url','wifi','vcard','text'];
+  for (var i = 0; i < tabs.length; i++){
+    var t = document.getElementById('tab-' + tabs[i]);
+    var p = document.getElementById('panel-' + tabs[i]);
+    if (t) { t.classList.toggle('is-on', tabs[i] === name); t.setAttribute('aria-selected', tabs[i] === name ? 'true' : 'false'); }
+    if (p) p.classList.toggle('is-on', tabs[i] === name);
+  }
+  render();
+}
+
+function setColor(btn){
+  var all = document.querySelectorAll('.swatch[data-fg]');
+  for (var i = 0; i < all.length; i++) all[i].classList.toggle('is-on', all[i] === btn);
+  state.fg = btn.getAttribute('data-fg');
+  state.bg = btn.getAttribute('data-bg');
+  render();
+}
+
+function setSize(btn){
+  var all = document.querySelectorAll('.swatch[data-size]');
+  for (var i = 0; i < all.length; i++) all[i].classList.toggle('is-on', all[i] === btn);
+  state.size = parseInt(btn.getAttribute('data-size'), 10) || 256;
+  render();
+}
+
+function escWifi(s){ return String(s).replace(/([\\;,":])/g, '\\$1'); }
+function vEsc(s){ return String(s).replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n'); }
+
+function buildPayload(){
+  var t = state.tab;
+  if (t === 'url'){
+    var u = String(document.getElementById('in-url').value || '').trim();
+    return u;
+  }
+  if (t === 'wifi'){
+    var ssid = String(document.getElementById('in-ssid').value || '').trim();
+    if (!ssid) return '';
+    var sec = document.getElementById('in-wsec').value || 'WPA';
+    var key = String(document.getElementById('in-wkey').value || '');
+    var hidden = document.getElementById('in-whidden').value === 'true';
+    return 'WIFI:T:' + sec + ';S:' + escWifi(ssid) + ';' + (sec === 'nopass' ? '' : 'P:' + escWifi(key) + ';') + (hidden ? 'H:true;' : '') + ';';
+  }
+  if (t === 'vcard'){
+    var nm = String(document.getElementById('in-name').value || '').trim();
+    var tel = String(document.getElementById('in-tel').value || '').trim();
+    var em = String(document.getElementById('in-email').value || '').trim();
+    var org = String(document.getElementById('in-org').value || '').trim();
+    if (!nm && !tel && !em && !org) return '';
+    var L = ['BEGIN:VCARD', 'VERSION:3.0'];
+    L.push('N:;' + vEsc(nm) + ';;;');
+    L.push('FN:' + vEsc(nm || org || tel || em));
+    if (org) L.push('ORG:' + vEsc(org));
+    if (tel) L.push('TEL;TYPE=CELL:' + vEsc(tel));
+    if (em) L.push('EMAIL:' + vEsc(em));
+    L.push('END:VCARD');
+    return L.join('\n');
+  }
+  return String(document.getElementById('in-text').value || '');
+}
+
+function clearCanvas(){
+  var c = document.getElementById('qr-canvas');
+  var ctx = c.getContext('2d');
+  c.width = state.size; c.height = state.size;
+  ctx.fillStyle = state.bg; ctx.fillRect(0, 0, c.width, c.height);
+}
+
+function drawQR(text){
+  /* qrcode-generator: UTF-8 바이트로 인코딩 · 오류정정 M · 타입 자동 */
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+  var qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  var count = qr.getModuleCount();
+  var c = document.getElementById('qr-canvas');
+  var ctx = c.getContext('2d');
+  var px = state.size;
+  c.width = px; c.height = px;
+  ctx.fillStyle = state.bg; ctx.fillRect(0, 0, px, px);
+  var quiet = 4;
+  var total = count + quiet * 2;
+  var cell = Math.max(1, Math.floor(px / total));
+  var offset = Math.floor((px - cell * count) / 2);
+  ctx.fillStyle = state.fg;
+  for (var r = 0; r < count; r++){
+    for (var cc = 0; cc < count; cc++){
+      if (qr.isDark(r, cc)) ctx.fillRect(offset + cc * cell, offset + r * cell, cell, cell);
+    }
+  }
+}
+
+function render(){
+  var p = buildPayload();
+  state.payload = p;
+  state.has = !!p;
+  var msgKo = document.getElementById('qr-msg-ko');
+  var msgEn = document.getElementById('qr-msg-en');
+  var titleEl = document.getElementById('qr-title');
+  var prev = document.getElementById('qr-preview');
+  var btn = document.getElementById('qr-download');
+  if (!p){
+    state.has = false;
+    clearCanvas();
+    titleEl.textContent = '–';
+    prev.textContent = '–';
+    btn.disabled = true;
+    msgKo.style.display = ''; msgEn.style.display = '';
+    return;
+  }
+  try { drawQR(p); } catch (e){ state.has = false; btn.disabled = true; return; }
+  state.has = true;
+  btn.disabled = false;
+  var T = TAB_TITLE[state.lang] || TAB_TITLE.ko;
+  titleEl.textContent = T[state.tab] + ' · ' + state.size + 'px';
+  prev.textContent = p;
+  msgKo.style.display = 'none'; msgEn.style.display = 'none';
+}
+
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function fileName(){
+  var d = new Date();
+  return 'normiv-qr-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.png';
+}
+
+function downloadPng(){
+  if (!state.has) return;
+  var c = document.getElementById('qr-canvas');
+  var name = fileName();
+  var doDownload = function(url, revoke){
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if (revoke) setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e){} }, 4000);
+  };
+  var hit = function(){
+    try { if (window.NormivStats && window.NormivStats.hit) window.NormivStats.hit('download'); } catch (e){}
+  };
+  if (c.toBlob){
+    c.toBlob(function(blob){
+      if (!blob){ doDownload(c.toDataURL('image/png'), false); hit(); return; }
+      doDownload(URL.createObjectURL(blob), true);
+      hit();
+    }, 'image/png');
+  } else {
+    doDownload(c.toDataURL('image/png'), false);
+    hit();
+  }
+}
+
+function copyPayload(){
+  if (!state.payload) return;
+  var done = function(){
+    var m = document.getElementById('qr-msg-' + (state.lang === 'en' ? 'en' : 'ko'));
+    try { navigator.clipboard && navigator.clipboard.writeText(state.payload); } catch (e){}
+    m.style.display = ''; m.textContent = state.lang === 'en' ? 'Content copied.' : '내용을 복사했습니다.';
+  };
+  done();
+}
+
+(function init(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('normiv_qr_lang'); } catch(e){}
+  setLang(q === 'en' ? 'en' : (q === 'ko' ? 'ko' : (saved === 'en' ? 'en' : 'ko')));
+  setTab('url');
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>

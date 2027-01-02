@@ -165,6 +165,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://normiv.pages.dev/tools/deposit-interest/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/deposit-interest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/deposit-interest/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/deposit-interest/"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/tools/qr-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/qr-generator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/qr-generator/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/qr-generator/"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://normiv.pages.dev/app/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/app/?lang=en"/>

@@ -102,6 +102,51 @@
 
   window.NormivChat = { open: openChat, hide: hideChat, show: showChat, ready: chatReady };
 
+  /* ---------- v42 실제 방문·다운로드 카운터 (normiv-stats Worker + KV · 0원 · 개인정보 0) ---------- */
+  var STATS_API = 'https://normiv-stats.globalbriefdaily1.workers.dev';
+  var STATS_VISIT_KEY = 'normiv_stat_visit';
+
+  function statsHit(type){
+    try {
+      fetch(STATS_API + '/hit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: type }),
+        keepalive: true
+      }).then(function () { statsLoad(); }).catch(function () {});
+    } catch (e) {}
+  }
+  function statsFill(els, d){
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var map = { today: d.today, total: d.total, downloads: d.downloads };
+      for (var k in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+        var b = el.querySelector('[data-nv-stat="' + k + '"]');
+        if (b && typeof map[k] === 'number' && isFinite(map[k])) b.textContent = map[k].toLocaleString('en-US');
+      }
+      el.classList.add('is-live');
+    }
+  }
+  function statsLoad(){
+    var els = document.querySelectorAll('[data-nv-stats]');
+    if (!els.length) return;
+    try {
+      fetch(STATS_API + '/stats', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { if (d && typeof d.today === 'number') statsFill(els, d); })
+        .catch(function () { /* 실패·오프라인: 가짜 숫자 대신 대시(-) 유지 */ });
+    } catch (e) {}
+  }
+  function statsVisitOnce(){
+    try {
+      if (window.sessionStorage.getItem(STATS_VISIT_KEY) === '1') return;
+      window.sessionStorage.setItem(STATS_VISIT_KEY, '1');
+    } catch (e) {}
+    statsHit('visit');
+  }
+  window.NormivStats = { hit: statsHit, refresh: statsLoad };
+
   /* ---------- 앱 설치 (PWA · v35) ---------- */
   var installModal = null, installOv = null, installReturnFocus = null;
 
@@ -228,8 +273,15 @@
     var t = e.target && e.target.closest ? e.target.closest('[data-nv-install]') : null;
     if (!t) return;
     e.preventDefault();
+    statsHit('download');
     startInstall();
   });
+
+  /* v42 — 회사소개서 PDF(a[download])·QR 다운로드 버튼([data-nv-download]) 클릭 시 다운로드 +1 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[download], [data-nv-download]') : null;
+    if (a) statsHit('download');
+  }, true);
 
   function isStandalone() {
     try {
@@ -567,7 +619,22 @@
       '.nv-im-close{margin-top:14px;width:100%;border:0;border-radius:13px;padding:12px;background:#F1EFE9;color:#3E4750;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}' +
       '.nv-im-close:active{background:#E4E0D5}' +
       '.is-installed .nv-install-ico{display:none}' +
-      'html.nv-install-open,html.nv-install-open body{overflow:hidden}';
+      'html.nv-install-open,html.nv-install-open body{overflow:hidden}' +
+      /* v42 stats pill + pickle invite banner */
+      '.nv-stats-wrap{display:flex;justify-content:center;padding:6px 16px 0}' +
+      '.nv-stats{margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;padding:6px 14px;border:1px solid #E6E1D6;border-radius:999px;background:#FFFFFF;font-size:11.5px;font-weight:600;color:#5B6470;line-height:1.4;white-space:nowrap}' +
+      '.nv-stats b{color:#00645E;font-weight:800;font-variant-numeric:tabular-nums}' +
+      '.nv-stats-dot{color:#C9C3B4;font-weight:400}' +
+      '.pickle-bn{margin:26px auto 0;max-width:760px;padding:0 16px}' +
+      '.pickle-bn-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 18px;border:1px solid #E6E1D6;border-left:3px solid #B3996D;border-radius:14px;background:#FFFFFF}' +
+      '.pickle-bn-tx{flex:1 1 240px;min-width:0}' +
+      '.pickle-bn-eb{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#806A3F}' +
+      '.pickle-bn-t{margin:0 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:#063F3D;line-height:1.4}' +
+      '.pickle-bn-d{margin:0;font-size:12px;line-height:1.5;color:#5B6470;word-break:keep-all}' +
+      '.pickle-bn-btn{flex:none;display:inline-block;text-decoration:none;background:#00645E;color:#fff;font-size:12.5px;font-weight:700;padding:10px 15px;border-radius:999px;line-height:1.1}' +
+      '.pickle-bn-btn:active{background:#004A46}' +
+      '.pickle-bn-note{margin:6px 2px 0;font-size:10.5px;line-height:1.45;color:#8A929B}' +
+      '@media (max-width:520px){.nv-stats{font-size:10.5px;padding:5px 11px;gap:2px 6px}.pickle-bn-btn{width:100%;text-align:center}}';
     var st = document.createElement('style');
     st.id = 'nv-pwa-style';
     st.textContent = css;
@@ -809,6 +876,8 @@
     injectTabbar();
     loadChat();
     syncInstallLabels();
+    statsVisitOnce();
+    statsLoad();
     if (isStandalone() || isHidden()) return;
     var ua = window.navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
