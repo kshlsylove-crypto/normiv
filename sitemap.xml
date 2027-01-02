@@ -61,12 +61,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://normiv.pages.dev/news/vol-07/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/vol-07/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-07/"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://normiv.pages.dev/news/vol-06/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/vol-06/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-06/"/>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://normiv.pages.dev/news/vol-05/</loc>
