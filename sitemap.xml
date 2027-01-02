@@ -45,7 +45,7 @@
     <loc>https://normiv.pages.dev/entertainment/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/entertainment/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/entertainment/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -180,6 +180,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/qr-generator/"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/tools/photo-editor/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/tools/photo-editor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://normiv.pages.dev/tools/photo-editor/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/tools/photo-editor/"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>

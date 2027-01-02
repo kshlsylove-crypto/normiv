@@ -180,6 +180,20 @@
       '.nvp-form--compact .nvp-ico{width:16px;height:16px}' +
       '.nvp-form--compact .nvp-input{height:36px;font-size:14px}' +
       '.nvp-form--compact .nvp-submit{height:34px;padding:0 14px;font-size:12.5px}' +
+      /* v44 — 문서 첨부 요약·번역 (TXT·MD·CSV 로컬 읽기 → AI 도우미 · 원문 서버 저장 0) */
+      '.nvp-docbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:9px 0 0;max-width:100%;box-sizing:border-box}' +
+      '.nvp-docbtn{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid #C9DBD8;background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.15;color:#0B4A46;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-docbtn:hover,.nvp-docbtn:focus-visible{background:#E3EFED}' +
+      '.nvp-docbtn:active{background:#D6E8E5}' +
+      '.nvp-docnote{font-size:10.5px;line-height:1.4;color:#5B6B6A;word-break:keep-all}' +
+      '.nvp-docinfo{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 9px;border-radius:12px;background:#F4FAF8;border:1px solid #CFE3DF;box-sizing:border-box}' +
+      '.nvp-docinfo[hidden]{display:none}' +
+      '.nvp-docname{flex:1 1 100%;min-width:0;font-size:11.5px;font-weight:800;color:#063F3D;word-break:break-all}' +
+      '.nvp-doctask{flex:none;border:0;border-radius:999px;background:#00645E;color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;line-height:1.15;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+      '.nvp-doctask:active{background:#004A46}' +
+      '.nvp-docclear{flex:none;border:1px solid #C9DBD8;border-radius:999px;background:#fff;color:#3E5E5A;font-family:inherit;font-size:11.5px;font-weight:700;padding:7px 10px;line-height:1.15;cursor:pointer}' +
+      '.nvp-docmsg{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.5;color:#7A4A12;background:#FBF3DF;border:1px solid #EBD9A8;border-radius:10px;padding:8px 10px;word-break:keep-all}' +
+      '.nvp-aidoc{margin:0 0 8px;font-size:11px;font-weight:700;color:#0B4A46;background:#E7F3F1;border-radius:8px;padding:6px 9px;word-break:break-all}' +
       /* mobile */
       '@media (max-width:640px){' +
       '.nv-portal{padding:12px 0 12px}' +
@@ -424,11 +438,11 @@
   var AI_FALLBACK_MSG = '오늘 무료 AI 도우미 한도가 모두 찼어요. 아래 실시간 상담 또는 네이버·구글 검색을 이용해 주세요.';
   var AI_ERR_MSG = 'AI 도우미에 연결하지 못했어요. 잠시 후 다시 시도하거나 실시간 상담을 이용해 주세요.';
   var AI_STOP = { '어디': 1, '있어요': 1, '있나요': 1, '뭐예요': 1, '뭐에요': 1, '무엇': 1, '이거': 1, '그거': 1, '어떻게': 1, '얼마예요': 1, '얼마': 1, '알려줘': 1, '궁금해요': 1, '뭔가요': 1, '뭔지': 1, '하나요': 1, '되나요': 1, '인가요': 1, '있을까요': 1, '뭘': 1, '좀': 1, '해줘': 1, '알고': 1, '싶어요': 1 };
-  var AI = { state: 'idle', q: '', answer: '', model: '', error: '', seq: 0, mode: 'full', auto: false };
+  var AI = { state: 'idle', q: '', answer: '', model: '', error: '', seq: 0, mode: 'full', auto: false, docKey: '', doc: '' };
 
   function resetAI() {
     AI.seq++;
-    AI.state = 'idle'; AI.q = ''; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = 'full'; AI.auto = false;
+    AI.state = 'idle'; AI.q = ''; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = 'full'; AI.auto = false; AI.docKey = ''; AI.doc = '';
   }
 
   /* v39 — 현재 선택 언어(ko/en/ja/zh): i18n 훅 → localStorage → <html lang> 순서로 읽어 body.lang에 실어 보낸다 */
@@ -474,6 +488,7 @@
     h += '<div class="nvp-ai-head"><span class="nvp-ai-name">' + esc(L('ai.name', '✨ 노르미브 AI 도우미')) + '</span><span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
       '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : esc(L('ai.generated', 'AI 생성 안내'))) + '</span></div>';
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(AI.q) + '</p>';
+    if (AI.doc) h += '<p class="nvp-aidoc">' + esc(AI.doc) + '</p>';
     if (AI.state === 'loading') {
       h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
     } else if (AI.state === 'answer') {
@@ -525,6 +540,7 @@
     h += '<div class="nvp-ai-head"><span class="nvp-ai-name">' + esc(L('ai.name', '✨ 노르미브 AI 도우미')) + '</span><span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
       '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : esc(L('ai.generated', 'AI 생성 안내'))) + '</span></div>';
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(q) + '</p>';
+    if (AI.doc) h += '<p class="nvp-aidoc">' + esc(AI.doc) + '</p>';
     if (AI.state === 'loading') {
       h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.autoLoading', '✨ 노르미브 AI 도우미가 답변을 찾고 있어요...')) + '</div>';
     } else if (AI.state === 'answer') {
@@ -533,7 +549,7 @@
     } else {
       h += '<div class="nvp-ai-ans" data-nvp-ai-msg>' + esc(AI.error || aiFallback()) + '</div>';
     }
-    var rel = relatedFor(q);
+    var rel = AI.docKey ? [] : relatedFor(q);
     if (rel.length) {
       h += '<div class="nvp-ai-rel"><p class="nvp-ai-rel-t">' + esc(L('ai.related', '관련 노르미브')) + '</p><div class="nvp-ai-rel-list">';
       rel.forEach(function (it) {
@@ -558,18 +574,25 @@
 
   /* v39 — mode: 'full'(패널 전체 = AI 답변 카드) | 'inline'(결과 상단 = AI 요약 카드). 생략하면 내부 결과 유무로 자동 선택.
      - 같은 질문·같은 화면으로 이미 요청 중이거나 답변이 있으면 다시 부르지 않는다(중복 호출 방지). */
-  function askAI(q, mode, isAuto) {
+  function askAI(q, mode, isAuto, doc) {
     q = String(q || '').replace(/\s+/g, ' ').trim();
     if (!q) { try { S.input.focus(); } catch (e) {} return; }
+    var docKey = '', docPayload = null;
+    if (doc && doc.text) {
+      docKey = String(doc.task || 'summary') + '|' + String(doc.name || '') + '|' + String(doc.text).length;
+      docPayload = { doc: { name: String(doc.name || 'document'), text: String(doc.text) }, task: String(doc.task || 'summary') };
+    }
     var hits = idx.data ? search(q) : [];
+    if (docPayload) mode = 'full';
     if (mode !== 'full' && mode !== 'inline') mode = hits.length ? 'inline' : 'full';
-    if (AI.state !== 'idle' && AI.q === q && AI.mode === mode && (AI.state === 'loading' || AI.state === 'answer')) {
+    if (AI.state !== 'idle' && AI.q === q && AI.mode === mode && AI.docKey === docKey && (AI.state === 'loading' || AI.state === 'answer')) {
       if (S.open) render(); else openPanel();
       return;
     }
     AI.seq++;
     var mySeq = AI.seq;
-    AI.q = q; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = mode; AI.auto = !!isAuto;
+    AI.q = q; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = mode; AI.auto = !!isAuto; AI.docKey = docKey;
+    AI.doc = docPayload ? (L('doc.chip', '📎 {name} · {n}자', { name: docPayload.doc.name, n: (doc.chars || docPayload.doc.text.length) }) + ' · ' + docTaskLabel(docPayload.task)) : '';
     if (q.length > AI_MAX_Q) {
       AI.state = 'error';
       AI.error = L('ai.tooLong', '질문은 200자 이하로 입력해 주세요. (현재 {n}자) 짧게 줄여 다시 물어보거나, 아래 실시간 상담·검색 버튼을 이용해 주세요.', { n: q.length });
@@ -584,11 +607,13 @@
       done = true;
       if (mySeq !== AI.seq) return;
       AI.state = 'error'; AI.error = aiErr(); render();
-    }, 22000);
+    }, docPayload ? 45000 : 22000);
     fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q, lang: aiLang() })
+      body: docPayload
+        ? JSON.stringify({ question: q, lang: aiLang(), doc: docPayload.doc, task: docPayload.task })
+        : JSON.stringify({ question: q, lang: aiLang() })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: null }; });
     }).then(function (res) {
@@ -612,9 +637,151 @@
     });
   }
 
+
+  /* ======================================================================
+     4-C. v44 — 검색 AI 창 문서 첨부 (요약 / 핵심 3줄 / 영어 번역)
+          · .txt · .md · .csv 만 브라우저 로컬에서 텍스트 추출(최대 3,000자 자동 절단)
+          · .pdf · .docx · .hwp 는 서버 미전송 원칙에 따라 안내만 표시
+          · 파일 원문은 서버에 저장하지 않는다 — 추출한 텍스트만 normiv-ai-helper에 전달
+     ====================================================================== */
+  var DOC_MAX = 3000;
+  var DOC = { name: '', text: '', chars: 0, truncated: false, msg: '' };
+
+  /* NORMIV_DOC_CORE_START — 순수 함수(quickjs 테스트 대상) */
+  var DOC_EXT_OK = { txt: 1, md: 1, csv: 1 };
+  var DOC_EXT_NO = { pdf: 1, docx: 1, hwp: 1, hwpx: 1 };
+  var DOC_MAX_CHARS = 3000;
+  function docExt(name) {
+    var m = /\.([a-z0-9]+)$/i.exec(String(name || ''));
+    return m ? m[1].toLowerCase() : '';
+  }
+  function docAcceptable(name, mime) {
+    var ext = docExt(name);
+    if (DOC_EXT_NO[ext]) return false;
+    if (DOC_EXT_OK[ext]) return true;
+    return /^text\//i.test(String(mime || ''));
+  }
+  function normalizeDocText(raw) {
+    return String(raw == null ? '' : raw).replace(/\r\n?/g, '\n')
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ')
+      .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function truncateDoc(raw, max) {
+    var lim = max || DOC_MAX_CHARS;
+    var t = normalizeDocText(raw);
+    var cut = t.length > lim;
+    return { text: cut ? t.slice(0, lim) : t, chars: cut ? lim : t.length, truncated: cut };
+  }
+  /* NORMIV_DOC_CORE_END */
+  function docTaskLabel(task) {
+    if (task === 'key3') return L('doc.task.key3', '핵심 3줄');
+    if (task === 'translate') return L('doc.task.translate', '영어 번역');
+    return L('doc.task.summary', '요약');
+  }
+  function resetDoc() {
+    DOC.name = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.msg = '';
+    renderDocBar();
+  }
+  function renderDocBar() {
+    var bars = $$('[data-nvp-docbar]');
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var btn = bar.querySelector('[data-nvp-doc-pick]');
+      if (btn) btn.textContent = '📎 ' + L('doc.btn', '문서 요약·번역');
+      var nt = bar.querySelector('.nvp-docnote');
+      if (nt) nt.textContent = L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (TXT·MD·CSV · 최대 3,000자)');
+      var info = bar.querySelector('[data-nvp-docinfo]');
+      if (!info) continue;
+      var h = '';
+      if (DOC.msg) h += '<p class="nvp-docmsg">' + esc(DOC.msg) + '</p>';
+      if (DOC.text) {
+        var meta = L('doc.loaded', '{name} · {n}자', { name: DOC.name, n: DOC.chars });
+        if (DOC.truncated) meta += ' · ' + L('doc.truncated', '3,000자로 자동 잘림');
+        h += '<span class="nvp-docname">📎 ' + esc(meta) + '</span>' +
+          '<button type="button" class="nvp-doctask" data-nvp-doc-task="summary">' + esc(L('doc.task.summary', '요약')) + '</button>' +
+          '<button type="button" class="nvp-doctask" data-nvp-doc-task="key3">' + esc(L('doc.task.key3', '핵심 3줄')) + '</button>' +
+          '<button type="button" class="nvp-doctask" data-nvp-doc-task="translate">' + esc(L('doc.task.translate', '영어 번역')) + '</button>' +
+          '<button type="button" class="nvp-docclear" data-nvp-doc-clear>' + esc(L('doc.clear', '빼기')) + '</button>';
+      }
+      info.innerHTML = h;
+      info.hidden = !h;
+    }
+  }
+  function handleDocFile(file) {
+    if (!file) return;
+    DOC.msg = ''; DOC.text = ''; DOC.chars = 0; DOC.truncated = false; DOC.name = file.name || 'document';
+    if (!docAcceptable(file.name, file.type)) {
+      DOC.msg = L('doc.unsupported', '현재는 TXT·MD·CSV 파일 본문 바로 요약을 지원해요. PDF·문서 내용은 텍스트를 복사해 붙여 넣어 주세요.');
+      renderDocBar();
+      openPanel();
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var tr = truncateDoc(reader.result, DOC_MAX);
+      if (!tr.text) {
+        DOC.msg = L('doc.empty', '파일에 읽을 수 있는 텍스트가 없어요.');
+        renderDocBar();
+        openPanel();
+        return;
+      }
+      DOC.truncated = tr.truncated;
+      DOC.text = tr.text;
+      DOC.chars = tr.chars;
+      DOC.msg = '';
+      renderDocBar();
+      openPanel();
+      render();
+    };
+    reader.onerror = function () {
+      DOC.msg = L('doc.readErr', '파일을 읽지 못했어요. 다른 파일로 시도해 주세요.');
+      renderDocBar();
+      openPanel();
+    };
+    reader.readAsText(file);
+  }
+  function askDocAI(task) {
+    if (!DOC.text) return;
+    var name = DOC.name || 'document';
+    var q;
+    if (task === 'key3') q = L('doc.q.key3', '첨부한 문서 「{name}」의 핵심을 3줄로 정리해 주세요.', { name: name });
+    else if (task === 'translate') q = L('doc.q.translate', '첨부한 문서 「{name}」을 자연스러운 영어로 번역해 주세요.', { name: name });
+    else q = L('doc.q.summary', '첨부한 문서 「{name}」을 요약해 주세요.', { name: name });
+    if (q.length > AI_MAX_Q) q = q.slice(0, AI_MAX_Q);
+    askAI(q, 'full', true, { name: name, text: DOC.text, chars: DOC.chars, task: task || 'summary' });
+  }
+  function ensureDocBar(wrap) {
+    if (!wrap || wrap.querySelector('[data-nvp-docbar]')) return;
+    var bar = document.createElement('div');
+    bar.className = 'nvp-docbar';
+    bar.setAttribute('data-nvp-docbar', '');
+    bar.innerHTML = '<button type="button" class="nvp-docbtn" data-nvp-doc-pick>📎 ' + esc(L('doc.btn', '문서 요약·번역')) + '</button>' +
+      '<span class="nvp-docnote">' + esc(L('doc.privacy', '파일 원문은 서버에 저장하지 않아요 (TXT·MD·CSV · 최대 3,000자)')) + '</span>' +
+      '<input type="file" data-nvp-docfile accept=".txt,.md,.csv,.pdf,.docx,.hwp,text/plain,text/markdown,text/csv" hidden aria-label="' + esc(L('doc.aria', '문서 파일 선택')) + '">' +
+      '<div class="nvp-docinfo" data-nvp-docinfo hidden></div>';
+    var form = wrap.querySelector('[data-nvp-form]');
+    if (form && form.parentNode === wrap) wrap.insertBefore(bar, form.nextSibling);
+    else wrap.appendChild(bar);
+    var pick = bar.querySelector('[data-nvp-doc-pick]');
+    var input = bar.querySelector('[data-nvp-docfile]');
+    if (pick && input) pick.addEventListener('click', function () { try { input.click(); } catch (e) {} });
+    if (input) input.addEventListener('change', function () {
+      var f = input.files && input.files[0];
+      handleDocFile(f);
+      try { input.value = ''; } catch (e) {}
+    });
+    bar.addEventListener('click', function (e) {
+      var t1 = e.target && e.target.closest ? e.target.closest('[data-nvp-doc-task]') : null;
+      if (t1) { askDocAI(t1.getAttribute('data-nvp-doc-task')); return; }
+      var t2 = e.target && e.target.closest ? e.target.closest('[data-nvp-doc-clear]') : null;
+      if (t2) { resetDoc(); return; }
+    });
+  }
+
   function focusPortal() {
     var box = document.querySelector('.nv-portal');
     if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { box.scrollIntoView(); } }
+    else if (S.form && S.form.scrollIntoView) { try { S.form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { S.form.scrollIntoView(); } }
     if (S.input) {
       try { S.input.focus({ preventScroll: true }); } catch (e) { S.input.focus(); }
       if (!S.open) openPanel();
@@ -807,6 +974,7 @@
     if (!panel || !input) return;
     if (!panel.id) panel.id = 'nvpPanel';
     S.wrap = wrap; S.form = form; S.input = input; S.panel = panel;
+    ensureDocBar(wrap);
     input.setAttribute('aria-controls', panel.id);
     input.setAttribute('role', 'combobox');
     input.setAttribute('aria-autocomplete', 'list');
@@ -903,6 +1071,12 @@
       var ai = e.target && e.target.closest ? e.target.closest('[data-nvp-ai-open]') : null;
       if (ai) {
         window.setTimeout(focusPortal, 60);
+        return;
+      }
+      var dop = e.target && e.target.closest ? e.target.closest('[data-nvp-doc-open]') : null;
+      if (dop) {
+        var db = document.querySelector('[data-nvp-docbar] [data-nvp-doc-pick]');
+        if (db) { openPanel(); try { db.click(); } catch (er) {} }
         return;
       }
       var t = e.target && e.target.closest ? e.target.closest('[data-nvp-q]') : null;
@@ -1113,7 +1287,7 @@
     bindGlobal();
     loadIndex().then(function () { if (S.open) render(); });
     wxInit();
-    document.addEventListener('normiv:langchange', function () { if (S.open) render(); if (window.__nvWxRerender) window.__nvWxRerender(); });
+    document.addEventListener('normiv:langchange', function () { renderDocBar(); if (S.open) render(); if (window.__nvWxRerender) window.__nvWxRerender(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

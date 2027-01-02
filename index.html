@@ -299,6 +299,42 @@
     </div>
   </section>
 
+<!-- v44 상황·목적별 3묶음 바로가기 -->
+<section class="nv-purpose" data-nv-purpose aria-labelledby="nvPurposeT" aria-label="상황별 바로가기" data-i18n-aria="purpose.aria">
+  <div class="nv-purpose-in">
+    <div class="nvp2-head">
+      <h2 class="nvp2-t" id="nvPurposeT" data-i18n="purpose.title">어떤 상황이세요?</h2>
+      <span class="nvp2-note" data-i18n="purpose.note">상황을 고르면 맞는 도구·AI로 바로 연결돼요</span>
+    </div>
+    <div class="nvp2-grid">
+      <article class="nvp2-card nvp2-money">
+        <h3 class="nvp2-card-t" data-i18n="purpose.money.t">💰 내 돈 챙길 때</h3>
+        <div class="nvp2-links">
+          <a class="nvp2-link" href="/tools/rent-tax-credit/" data-i18n="purpose.money.1">월세 환급 얼마?</a>
+          <a class="nvp2-link" href="/tools/deposit-interest/" data-i18n="purpose.money.2">적금 만기 얼마?</a>
+          <a class="nvp2-link" href="/tools/weekly-holiday-pay/" data-i18n="purpose.money.3">주휴수당 얼마?</a>
+          <a class="nvp2-link" href="/tools/year-end-deduction-check/" data-i18n="purpose.money.4">연말정산 빠진 거 있나?</a>
+        </div>
+      </article>
+      <article class="nvp2-card nvp2-now">
+        <h3 class="nvp2-card-t" data-i18n="purpose.now.t">🧰 지금 바로 필요할 때</h3>
+        <div class="nvp2-links">
+          <a class="nvp2-link" href="/tools/qr-generator/" data-i18n="purpose.now.1">와이파이·명함 QR 만들기</a>
+          <a class="nvp2-link" href="/tools/photo-editor/" data-i18n="purpose.now.2">사진 합치고 꾸미기</a>
+          <a class="nvp2-link" href="/tools/powerbank-check/" data-i18n="purpose.now.3">비행기 배터리 되나?</a>
+        </div>
+      </article>
+      <article class="nvp2-card nvp2-worry">
+        <h3 class="nvp2-card-t" data-i18n="purpose.worry.t">💬 궁금하거나 고민될 때</h3>
+        <div class="nvp2-links">
+          <button type="button" class="nvp2-link nvp2-btn" data-nvp-ai-open data-i18n="purpose.worry.1">연애·직장 고민 털어놓기</button>
+          <button type="button" class="nvp2-link nvp2-btn" data-nvp-doc-open data-i18n="purpose.worry.2">문서 3줄 요약·번역</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
   <!-- ============================= HERO ============================= -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true"></div>
@@ -323,7 +359,7 @@
         </div>
         <div class="hero-facts" role="list" aria-label="한눈에 보는 노르미브" data-i18n-aria="hero.factsAria">
           <div role="listitem"><strong>03</strong><span data-i18n="hero.fact1">그룹 부문</span></div>
-          <div role="listitem"><strong>06</strong><span data-i18n="hero.fact2">무료 웹 도구</span></div>
+          <div role="listitem"><strong>09</strong><span data-i18n="hero.fact2">무료 웹 도구</span></div>
           <div role="listitem"><strong>06</strong><span data-i18n="hero.fact3">글로벌 템플릿</span></div>
           <div role="listitem"><strong>10</strong><span data-i18n="hero.fact4">크몽 서비스</span></div>
         </div>
@@ -632,6 +668,13 @@
           <p data-i18n="hub.tool.qr.desc">URL·Wi-Fi·연락처(vCard)·텍스트로 무료 QR 코드를 만들고 PNG로 저장합니다. 서버 전송 0.</p>
           <div class="tool-actions">
             <a class="tool-btn" href="/tools/qr-generator/"><span data-i18n="tool.btn.qr">생성기 열기</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-head"><h3 data-i18n="tool.photo.title">무료 사진 합성·콜라주 편집기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.photo.desc">사진 1~4장을 가로·세로로 이어붙이거나 2×2 그리드로 합치고, 텍스트·스티커·필터로 꾸며 1:1·4:5·9:16 PNG로 저장합니다. 서버 전송 0.</p>
+          <div class="tool-actions">
+            <a class="tool-btn" href="/tools/photo-editor/"><span data-i18n="tool.btn.photo">편집기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>

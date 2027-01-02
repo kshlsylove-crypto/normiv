@@ -15,13 +15,15 @@
   body{background:var(--ivory);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
   button{font-family:inherit}
   .hidden{display:none !important}
-  header.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;padding:11px 18px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.06em;font-size:14px}
+  header.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;padding:11px 18px;box-shadow:0 1px 0 rgba(0,0,0,.12);flex-wrap:nowrap;white-space:nowrap;min-width:0}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.06em;font-size:14px;white-space:nowrap;min-width:0}
+  .brand .brand-name{flex:none}
+  .brand .tag-short{display:none}
   .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--teal-l);display:inline-block}
-  .brand .tag{font-weight:600;letter-spacing:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:1px 9px;font-size:11.5px}
-  #sessionBox{display:flex;align-items:center;gap:10px;font-size:12.5px}
-  #timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px}
-  #btnLogout{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .brand .tag{font-weight:600;letter-spacing:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:1px 9px;font-size:11.5px;white-space:nowrap}
+  #sessionBox{display:flex;align-items:center;gap:10px;font-size:12.5px;white-space:nowrap;flex:none}
+  #timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  #btnLogout{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
   #btnLogout:hover{background:rgba(255,255,255,.14)}
   main{max-width:1060px;margin:0 auto;padding:22px 16px 60px}
   .card{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:22px 22px 20px;box-shadow:0 2px 10px rgba(0,70,62,.05)}
@@ -108,7 +110,7 @@
   .hb.gold .ht i{background:var(--gold)}
   .hb .hn{text-align:right;font-weight:800;color:var(--teal-d);font-variant-numeric:tabular-nums}
   .hb .hp{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
-  .trend{display:flex;align-items:flex-end;gap:5px;padding:6px 2px 2px;overflow-x:auto}
+  .trend{display:flex;align-items:flex-end;gap:5px;padding:6px 2px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%;box-sizing:border-box}
   .tcol{flex:1 1 0;min-width:24px;display:flex;flex-direction:column;align-items:center;gap:3px}
   .tbars{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:96px;width:100%}
   .tbars i{display:block;width:8px;min-height:2px;border-radius:3px 3px 0 0;background:var(--teal)}
@@ -132,6 +134,19 @@
     .hb{grid-template-columns:minmax(64px,96px) 1fr 44px 40px;font-size:11.8px}
   }
   footer.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:26px}
+  /* v44 — 모바일 상단 바 한 줄 정렬(NORMIV · 관리자 · 29:13 · 잠금) */
+  @media (max-width:480px){
+    header.bar{padding:9px 10px;gap:6px}
+    .brand{font-size:12px;gap:5px;letter-spacing:.02em}
+    .brand .dot{width:8px;height:8px}
+    .brand .tag{font-size:10px;padding:1px 7px}
+    .brand .tag-full{display:none}
+    .brand .tag-short{display:inline}
+    #sessionBox{gap:5px;font-size:11px}
+    #timer{padding:2px 7px}
+    #timer .t-full{display:none}
+    #btnLogout{padding:3px 8px;font-size:11px;border-radius:6px}
+  }
   @media (max-width:720px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .item{flex-wrap:wrap}
@@ -143,7 +158,7 @@
 </head>
 <body>
 <header class="bar">
-  <div class="brand"><span class="dot"></span>NORMI V<span class="tag">관리자 허브 · 대외비</span></div>
+  <div class="brand"><span class="dot"></span><span class="brand-name">NORMIV</span><span class="tag"><span class="tag-full">관리자 허브 · 대외비</span><span class="tag-short">관리자</span></span></div>
   <div id="sessionBox" class="hidden"><span id="timer" title="세션 남은 시간">--:--</span><button id="btnLogout" type="button">잠금</button></div>
 </header>
 
@@ -241,7 +256,7 @@
   function tickTimer() {
     var left = Math.max(0, expAt - Math.floor(Date.now() / 1000));
     var m = Math.floor(left / 60), s = left % 60;
-    $('timer').textContent = '세션 ' + m + ':' + (s < 10 ? '0' : '') + s;
+    $('timer').innerHTML = '<span class="t-full">세션 </span>' + m + ':' + (s < 10 ? '0' : '') + s;
     if (left <= 0) { clearSession(); showLogin('세션이 만료되었습니다. 다시 로그인해 주세요.'); }
   }
   function startTimer() {
@@ -520,6 +535,11 @@
     html += '<div class="pcard"><h3>⑥ 국가 · 기기 비율</h3><p class="phint">Cloudflare 국가 코드 2자리 · mobile/desktop 2분류만</p>' + cHtml + '</div>';
 
     $('statsBody').innerHTML = html;
+    /* v44 — 최근 14일 추이 가로 스크롤 컨테이너를 기본 우측 끝(최신일 01/02)으로 */
+    try {
+      var trEl = $('statsBody').querySelector('.trend');
+      if (trEl) trEl.scrollLeft = trEl.scrollWidth;
+    } catch (e) {}
   }
 
   /* ── 대시보드 렌더 ────────────────────────────────────── */

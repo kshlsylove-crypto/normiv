@@ -230,6 +230,7 @@
     hit: statsHit,
     refresh: statsLoad,
     search: statsSearch,
+    download: function () { statsHit('download'); },
     track: function (key) { if (key) statsHit('click', { key: String(key) }); }
   };
 
