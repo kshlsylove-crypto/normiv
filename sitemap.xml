@@ -67,9 +67,17 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://normiv.pages.dev/news/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://normiv.pages.dev/news/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/"/>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://normiv.pages.dev/news/vol-08/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/news/vol-08/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-08/"/>
+    <lastmod>2027-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://normiv.pages.dev/news/vol-07/</loc>
@@ -77,7 +85,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/news/vol-07/"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://normiv.pages.dev/news/vol-06/</loc>
