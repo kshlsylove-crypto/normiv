@@ -235,6 +235,19 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
 .nvp2-link::after{content:"\2192";flex:none;font-size:12px;font-weight:800;color:var(--teal);opacity:.75}
 .nvp2-link:active{background:var(--teal-tint)}
 .nvp2-btn{-webkit-appearance:none;appearance:none}
+
+/* v47 생활 허브 카드 (앱 홈) */
+.nv-hubs{padding:12px 14px 0;font-family:var(--sans)}
+.nv-hubs .nv-hubs-grid{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nv-hubs .nv-hub-card{display:flex;flex-direction:column;gap:2px;padding:12px 13px 11px;border-radius:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--teal);text-decoration:none;color:var(--ink);box-shadow:0 8px 18px -14px rgba(6,63,61,.22)}
+.nv-hubs .nv-hub-us{border-left-color:var(--gold)}
+.nv-hubs .nvh-badge{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--gold-deep)}
+.nv-hubs .nvh-t{font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--teal-deep);word-break:keep-all}
+.nv-hubs .nvh-d{font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.nv-hubs .nvh-go{margin-top:3px;font-size:11px;font-weight:800;color:var(--teal)}
+@media (max-width:420px){
+  .nv-hubs .nv-hubs-grid{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:640px){
   .nvp2-grid{grid-template-columns:minmax(0,1fr);gap:8px}
   .nv-purpose{padding:12px 14px 0}
@@ -371,6 +384,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
           <a class="nvp2-link" href="/tools/deposit-interest/" data-i18n="purpose.money.2">적금 만기 얼마?</a>
           <a class="nvp2-link" href="/tools/weekly-holiday-pay/" data-i18n="purpose.money.3">주휴수당 얼마?</a>
           <a class="nvp2-link" href="/tools/year-end-deduction-check/" data-i18n="purpose.money.4">연말정산 빠진 거 있나?</a>
+          <a class="nvp2-link" href="/real-estate/" data-i18n="purpose.money.5">부동산 중개보수·공식 정보</a>
         </div>
       </article>
       <article class="nvp2-card nvp2-now">
@@ -379,6 +393,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
           <a class="nvp2-link" href="/tools/qr-generator/" data-i18n="purpose.now.1">와이파이·명함 QR 만들기</a>
           <a class="nvp2-link" href="/tools/photo-editor/" data-i18n="purpose.now.2">사진 합치고 꾸미기</a>
           <a class="nvp2-link" href="/tools/powerbank-check/" data-i18n="purpose.now.3">비행기 배터리 되나?</a>
+          <a class="nvp2-link" href="/used-safe/" data-i18n="purpose.now.4">안전 중고거래 체크리스트</a>
         </div>
       </article>
       <article class="nvp2-card nvp2-worry">
@@ -391,6 +406,26 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     </div>
   </div>
 </section>
+
+    <!-- v47 생활 허브: 부동산 공식 허브 · 안전 중고거래 허브 -->
+    <section class="nv-hubs" aria-label="노르미브 생활 허브">
+      <div class="nv-hubs-wrap">
+        <div class="nv-hubs-grid">
+          <a class="nv-hub-card nv-hub-re" href="/real-estate/" data-nv-track="hub_realestate">
+            <span class="nvh-badge" data-i18n="realestate.badge">공식 기관 링크 · 중개 없음</span>
+            <strong class="nvh-t" data-i18n="realestate.title">🏠 전국 부동산 공식 정보 허브</strong>
+            <span class="nvh-d" data-i18n="realestate.desc">실거래가·청약·LH·브이월드·토지이음·안심전세 공식 링크와 주택 중개보수 참고 계산기</span>
+            <span class="nvh-go" data-i18n="realestate.cta">부동산 허브 열기 →</span>
+          </a>
+          <a class="nv-hub-card nv-hub-us" href="/used-safe/" data-nv-track="hub_usedsafe">
+            <span class="nvh-badge" data-i18n="usedsafe.badge">안전 가이드 · 사기 조회</span>
+            <strong class="nvh-t" data-i18n="usedsafe.title">🛡️ 안전 중고거래 체크리스트·사기 조회</strong>
+            <span class="nvh-d" data-i18n="usedsafe.desc">경찰청·더치트 사기 이력 조회 링크와 거래 전 10항목 체크리스트 (체크 상태는 기기에만 저장)</span>
+            <span class="nvh-go" data-i18n="usedsafe.cta">안전거래 허브 열기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- 원형 퀵 아이콘 4개 -->
     <nav class="quick" aria-label="빠른 도구" data-i18n-aria="app.quickAria">
@@ -440,6 +475,8 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     <nav class="qlinks" aria-label="빠른 링크" data-i18n-aria="app.qlinksAria">
       <button class="qlink qlink-ai" type="button" data-nvp-ai-open data-i18n="app.qlink.ai">✨ AI 도우미</button>
       <a class="qlink qlink-wc" href="/entertainment/worldcup/" data-i18n="wc.qlink" data-nv-track="worldcup_link">💘 이상형 월드컵</a>
+      <a class="qlink" href="/real-estate/" data-i18n="app.qlink.realestate">🏠 부동산</a>
+      <a class="qlink" href="/used-safe/" data-i18n="app.qlink.usedsafe">🛡️ 안전중고</a>
       <a class="qlink" href="/news/" data-i18n="app.qlink.news">전체뉴스</a>
       <a class="qlink" href="/store/#kmong-993018" data-i18n="app.qlink.payroll">급여대장</a>
       <a class="qlink" href="/tools/year-end-deduction-check/" data-i18n="app.qlink.yearend">연말정산</a>
@@ -629,6 +666,12 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
     <a class="drw-item" href="/briefings/">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v13h-15z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></svg></span><span class="drw-lb" data-i18n="drawer.brief">브리핑</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
+    <a class="drw-item" href="/real-estate/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.2V21h13V9.2"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="drw-lb" data-i18n="drawer.realestate">🏠 부동산 공식 허브</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
+    <a class="drw-item" href="/used-safe/">
+      <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="drw-lb" data-i18n="drawer.usedsafe">🛡️ 안전 중고거래 허브</span><span class="drw-chev" aria-hidden="true">›</span>
+    </a>
     <a class="drw-item" href="/">
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg></span><span class="drw-lb" data-i18n="app.more.profile.t">공식 회사소개서</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
@@ -645,7 +688,7 @@ html.nv-drawer-open,html.nv-drawer-open body{overflow:hidden}
       <span class="drw-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.3v2.2"/></svg></span><span class="drw-lb" data-i18n="app.drawer.admin">관리자</span><span class="drw-chev" aria-hidden="true">›</span>
     </a>
   </nav>
-  <div class="drw-foot">NORMIV · 노르미브</div>
+  <div class="drw-foot">NORMIV · 노르미브 · <a href="/legal/" data-i18n="footer.legal">이용약관 · 개인정보처리방침</a></div>
 </aside>
 
 <div class="toast" id="nvToast" role="status" aria-live="polite"></div>

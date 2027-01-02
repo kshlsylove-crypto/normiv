@@ -10,7 +10,8 @@
 // v45 — 이상형 월드컵(/entertainment/worldcup/)·홈·앱 메인 배너·오늘 쇼츠 5편 반영을 기존 Android 캐시에 강제 반영하기 위해 v12 → v13
 // v46 — 검색 문서 첨부 확장(워드 DOCX·한글 HWPX·엑셀 XLSX·PDF·구형 HWP 로컬 파싱: search.js·assets/doc-parser.js·로컬 벤더 번들)
 //       + /entertainment/worldcup/ Tawk.to 자동 말풍선 숨김(pwa.js) 반영을 기존 Android 캐시에 강제 반영하기 위해 v13 → v14
-const CACHE_NAME = 'normiv-pwa-v14';
+// v47 — 부동산 공식 허브(/real-estate/)·안전 중고거래 허브(/used-safe/)·약관 허브(/legal/)·허브/앱 생활 허브 카드 반영을 기존 Android 캐시에 강제 반영하기 위해 v14 → v15
+const CACHE_NAME = 'normiv-pwa-v15';
 // Cloudflare Pages는 /offline.html → /offline(308)로 정규화하므로 캐시 키는 최종 URL인 /offline을 쓴다.
 // (리다이렉트된 응답은 cache.addAll에서 거부되므로 리다이렉트 없는 최종 주소를 프리캐시한다.)
 const OFFLINE_URL = '/offline';
@@ -21,6 +22,9 @@ const PRECACHE_URLS = [
   '/tools/qr-generator/',
   '/tools/photo-editor/',
   '/entertainment/worldcup/',
+  '/real-estate/',
+  '/used-safe/',
+  '/legal/',
   '/store/',
   '/search.js',
   '/assets/doc-parser.js',

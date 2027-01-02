@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용약관 · 개인정보처리방침 · 오픈소스 라이선스 | Normiv 노르미브</title>
+<meta name="description" content="노르미브(Normiv) 정적 웹사이트·PWA의 이용약관, 개인정보처리방침(IP·이름·문서 원문 서버 미저장·익명 통계·Tawk.to 안내), 오픈소스 라이선스 고지(fflate·qrcode-generator·cfb·pdf.js).">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Normiv">
+<meta name="theme-color" content="#00645E">
+<link rel="canonical" href="https://normiv.pages.dev/legal/">
+<link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/legal/">
+<link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/legal/">
+<link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Normiv · 노르미브">
+<meta property="og:title" content="이용약관 · 개인정보처리방침 · 오픈소스 라이선스 | Normiv">
+<meta property="og:description" content="노르미브 정적 웹사이트·PWA 이용약관, 개인정보처리방침, 오픈소스 라이선스 고지.">
+<meta property="og:url" content="https://normiv.pages.dev/legal/">
+<meta property="og:image" content="https://normiv.pages.dev/normiv_avatar_2_ivory_512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="이용약관 · 개인정보처리방침 · 오픈소스 라이선스 | Normiv">
+<meta name="twitter:description" content="노르미브 이용약관·개인정보처리방침·오픈소스 라이선스.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../normiv_avatar_2_ivory_64.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노르미브">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --teal:#00645E; --teal-dark:#004A46; --teal-deep:#063F3D;
+  --teal-tint:#E3EFED; --gold:#B3996D; --gold-deep:#806A3F; --gold-light:#DDD3BE;
+  --ink:#1B1F24; --muted:#5B6470; --line:#E6E1D6;
+  --warn:#7A5B12; --warn-tint:#FBF3DF; --gray-tint:#EEF0F2; --gray-ink:#48525E;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,system-ui,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px rgba(6,63,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:50}
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand-name{font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand-ko{font-size:.72rem;color:var(--muted);letter-spacing:.2em}
+.header-right{display:flex;align-items:center;gap:10px}
+.header-cta{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+.header-cta:hover{background:var(--teal-dark)}
+.hero{padding:44px 0 10px}
+.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.25;margin:0 0 10px;word-break:keep-all}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:.98rem}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.jump a{display:inline-block;text-decoration:none;font-size:.86rem;font-weight:700;color:var(--teal-deep);background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+.jump a:hover{border-color:var(--teal);background:var(--teal-tint)}
+.doc{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 26px 22px;margin:18px 0 0;scroll-margin-top:84px}
+.doc h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+.doc .eff{font-size:.8rem;color:var(--gold-deep);font-weight:700;margin:0 0 14px}
+.doc h3{font-size:1rem;font-weight:800;margin:20px 0 6px;color:var(--teal-deep);letter-spacing:-.01em}
+.doc p{margin:0 0 8px;font-size:.92rem;color:#2B323A;overflow-wrap:anywhere}
+.doc ul{margin:4px 0 10px;padding-left:20px;font-size:.92rem;color:#2B323A}
+.doc li{margin:3px 0;overflow-wrap:anywhere}
+.callout{background:var(--teal-tint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 14px;font-size:.86rem;color:var(--teal-deep);margin:10px 0 14px}
+.warnbox{background:var(--warn-tint);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 14px;font-size:.86rem;color:var(--warn);margin:10px 0 14px}
+.table-scroll{overflow-x:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--gray-tint);font-weight:700;color:var(--gray-ink);white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;background:var(--gray-tint);border-radius:5px;padding:1px 5px;word-break:break-all}
+.totop{display:block;text-align:right;font-size:.8rem;margin-top:14px;text-decoration:none;color:var(--muted)}
+.totop:hover{color:var(--teal)}
+.note{font-size:.82rem;color:var(--muted)}
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--white);padding:22px 0 30px;font-size:.84rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.site-footer a{color:var(--teal);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .header-cta{display:none}
+  .doc{padding:20px 16px 16px}
+  .hero{padding:28px 0 6px}
+  table{font-size:.76rem;table-layout:fixed;width:100%}
+  th{white-space:normal}
+  th,td{padding:6px 6px;word-break:break-word}
+  td code{word-break:break-all}
+  th:nth-child(1){width:21%}
+  th:nth-child(2){width:12%}
+  th:nth-child(3){width:22%}
+  th:nth-child(4){width:27%}
+  th:nth-child(5){width:18%}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://normiv.pages.dev/legal/#page",
+  "name": "노르미브(Normiv) 이용약관 · 개인정보처리방침 · 오픈소스 라이선스",
+  "url": "https://normiv.pages.dev/legal/",
+  "inLanguage": "ko",
+  "isPartOf": {"@type": "WebSite", "name": "Normiv", "url": "https://normiv.pages.dev/"},
+  "publisher": {"@type": "Organization", "name": "Normiv", "url": "https://normiv.pages.dev/", "email": "globalbriefdaily1@gmail.com"},
+  "dateModified": "2027-01-03"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#terms">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://normiv.pages.dev/" aria-label="Normiv 노르미브 홈">
+      <img src="../normiv_avatar_2_ivory_512.png" alt="" width="34" height="34">
+      <span><span class="brand-name">NORMIV</span><br><span class="brand-ko">노르미브</span></span>
+    </a>
+    <div class="header-right">
+      <a class="header-cta" href="https://normiv.pages.dev/">노르미브 허브 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">NORMIV LEGAL · 정적 웹사이트 · PWA 기준</p>
+      <h1>이용약관 · 개인정보처리방침 · 오픈소스 라이선스</h1>
+      <p class="lead">노르미브(Normiv)가 운영하는 정적 웹사이트와 설치형 웹앱(PWA, normiv.pages.dev)에 적용되는 기본 문서입니다. 회원가입·로그인 없이 무료로 이용하며, 입력값과 문서 원문은 서버에 저장하지 않습니다.</p>
+      <div class="jump" role="navigation" aria-label="문서 바로가기">
+        <a href="#terms">이용약관</a>
+        <a href="#privacy">개인정보처리방침</a>
+        <a href="#oss">오픈소스 라이선스</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 이용약관 ===================== -->
+  <section class="doc" id="terms">
+    <div class="wrap" style="padding:0">
+      <h2>이용약관</h2>
+      <p class="eff">시행일: 2027년 1월 3일</p>
+
+      <h3>제1조 (목적)</h3>
+      <p>이 약관은 노르미브(Normiv, 이하 “운영자”)가 운영하는 정적 웹사이트 및 설치형 웹앱(이하 “서비스”)의 이용 조건과 절차, 운영자와 이용자의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+
+      <h3>제2조 (정의)</h3>
+      <ul>
+        <li>“서비스”란 normiv.pages.dev 도메인에서 제공하는 웹페이지와 PWA(브라우저에 설치하는 앱 형태), 그 밖에 운영자가 제공하는 무료 도구·뉴스·엔터테인먼트·공식 정보 허브·AI 도우미 등을 말합니다.</li>
+        <li>“이용자”란 서비스에 접속하여 서비스를 이용하는 모든 사람을 말합니다.</li>
+        <li>“콘텐츠”란 운영자가 서비스에 게시한 글·도표·계산 결과·이미지·디자인 등을 말합니다.</li>
+      </ul>
+
+      <h3>제3조 (서비스의 내용 및 제공 방식)</h3>
+      <ul>
+        <li>서비스는 회원가입·로그인 절차 없이 누구나 무료로 이용할 수 있습니다.</li>
+        <li>계산기·QR 코드 생성기·사진 편집기·문서 요약 등 무료 도구의 계산과 처리는 원칙적으로 이용자의 브라우저(기기) 안에서 이루어지며, 입력값·파일 원문을 운영자 서버에 저장하지 않습니다.</li>
+        <li>운영자는 서비스의 전부 또는 일부를 별도 고지 없이 변경·중단할 수 있으며, 무료로 제공되는 서비스에 대해 특정 기능의 계속 제공을 보장하지 않습니다.</li>
+      </ul>
+
+      <h3>제4조 (정보 제공 및 AI 답변의 한계)</h3>
+      <div class="warnbox">서비스의 뉴스·가이드·계산 결과·AI 답변은 일반적인 정보 제공을 목적으로 하며, 의료·법률·세무·투자·회계 등 전문 자문이 아닙니다.</div>
+      <ul>
+        <li>뉴스·안내 콘텐츠는 공식 기관 자료를 바탕으로 작성되지만, 법령·제도·요금·일정은 바뀔 수 있으므로 실제 신청·계약·납부 전에는 반드시 해당 기관의 공식 정보를 확인해야 합니다.</li>
+        <li>AI 도우미의 답변은 인공지능이 생성한 것으로, 사실과 다르거나 빠진 내용이 있을 수 있습니다. 중요한 판단에는 AI 답변만 의존하지 마세요.</li>
+        <li>공식 기관으로 연결되는 링크는 각 기관이 직접 운영하며, 운영자는 해당 기관의 내용·변경·이용 가능 여부를 통제하지 않습니다.</li>
+      </ul>
+
+      <h3>제5조 (계산·도구 결과의 한계)</h3>
+      <ul>
+        <li>세금·급여·이자·중개보수 등 계산 결과는 공개된 법령·요율·공식 안내를 바탕으로 한 참고용 금액입니다.</li>
+        <li>실제 부과·지급·계약 금액은 개인의 조건과 기관·기관의 최종 기준에 따라 달라질 수 있습니다.</li>
+        <li>운영자는 계산 결과의 정확성을 높이기 위해 노력하지만, 이를 근거로 한 결정과 그 결과에 대해 책임을 지지 않습니다.</li>
+      </ul>
+
+      <h3>제6조 (이용자의 의무)</h3>
+      <ul>
+        <li>이용자는 관련 법령과 이 약관을 지켜야 하며, 서비스를 불법·부정한 목적으로 이용하거나 서비스의 정상 운영을 방해해서는 안 됩니다.</li>
+        <li>이용자는 링크를 통해 이동한 외부 사이트의 약관과 개인정보처리방침을 직접 확인해야 합니다.</li>
+        <li>AI 도우미 등에 타인의 개인정보나 민감한 정보를 입력하지 않도록 주의해야 합니다.</li>
+      </ul>
+
+      <h3>제7조 (지식재산권)</h3>
+      <ul>
+        <li>서비스의 콘텐츠·디자인·상표에 대한 권리는 운영자 또는 정당한 권리자에게 있습니다.</li>
+        <li>서비스에 포함된 오픈소스 소프트웨어는 각 라이선스 조건에 따라 이용됩니다(아래 “오픈소스 라이선스” 참고).</li>
+        <li>이용자는 운영자의 사전 동의 없이 서비스의 콘텐츠를 복제·배포·상업적으로 이용해서는 안 됩니다. 다만 개인적인 이용과 출처를 밝힌 인용은 가능합니다.</li>
+      </ul>
+
+      <h3>제8조 (면책)</h3>
+      <ul>
+        <li>운영자는 천재지변, 통신 장애, 클라우드 사업자의 장애, 제3자 서비스의 변경·중단 등 운영자의 합리적인 통제를 벗어난 사유로 서비스를 제공하지 못한 경우 책임을 지지 않습니다.</li>
+        <li>운영자는 이용자가 서비스의 정보를 이용하여 한 거래·신청·투자·계약 등에 대해 책임을 지지 않습니다.</li>
+        <li>외부 링크 사이트에서 발생한 손해나 분쟁은 해당 사이트의 약관에 따릅니다.</li>
+      </ul>
+
+      <h3>제9조 (약관의 변경)</h3>
+      <p>운영자는 필요한 경우 이 약관을 변경할 수 있으며, 변경된 약관은 시행일과 함께 이 페이지에 게시합니다. 시행일 이후 서비스를 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.</p>
+
+      <h3>제10조 (준거법 및 분쟁)</h3>
+      <p>이 약관은 대한민국 법률에 따라 해석되며, 서비스 이용과 관련한 분쟁은 관련 법령에 따른 관할 법원에서 해결합니다.</p>
+
+      <h3>제11조 (문의)</h3>
+      <p>서비스 이용에 관한 문의는 <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>으로 해 주세요.</p>
+      <a class="totop" href="#terms">↑ 이용약관 처음으로</a>
+    </div>
+  </section>
+
+  <!-- ===================== 개인정보처리방침 ===================== -->
+  <section class="doc" id="privacy">
+    <div class="wrap" style="padding:0">
+      <h2>개인정보처리방침</h2>
+      <p class="eff">시행일: 2027년 1월 3일</p>
+
+      <div class="callout">노르미브는 회원가입·로그인 절차가 없으며, 이름·전화번호·주소 같은 개인정보를 입력받지 않습니다. IP 원문, 이름, 문서 원문은 서버에 저장하지 않습니다.</div>
+
+      <h3>1. 수집하지 않는 정보</h3>
+      <p>운영자는 서비스 제공을 위해 이름, 전화번호, 주소, 이메일 주소 등 이용자를 식별할 수 있는 개인정보를 요구하거나 수집하지 않습니다. 만 14세 미만 아동의 개인정보도 수집하지 않습니다.</p>
+
+      <h3>2. 기기(브라우저) 안에서만 처리하는 정보</h3>
+      <ul>
+        <li>계산기 입력값, QR 코드에 담은 내용, 사진 편집 이미지, 문서 요약·번역에 첨부한 파일의 원문은 이용자의 브라우저 안에서만 처리되며 운영자 서버로 전송·저장되지 않습니다.</li>
+        <li>문서 파싱에 쓰는 오픈소스 라이브러리도 사이트에 직접 포함되어 있고 외부 서버로 파일을 보내지 않습니다.</li>
+      </ul>
+
+      <h3>3. AI 도우미 이용 시 전송되는 정보</h3>
+      <ul>
+        <li>통합검색의 AI 도우미를 사용하면 질문 내용(최대 200자)과 함께 첨부한 문서의 텍스트(앞부분 최대 3,000자)가 답변 생성을 위해 Cloudflare Workers AI로 전송됩니다.</li>
+        <li>운영자는 이 내용을 별도로 저장하지 않으며, 답변 생성 목적으로만 사용합니다. 다만 민감한 개인정보는 입력하지 마세요.</li>
+      </ul>
+
+      <h3>4. 익명 통계</h3>
+      <p>운영자는 서비스 개선을 위해 Cloudflare Workers와 KV에 아래 항목만 익명으로 집계합니다.</p>
+      <ul>
+        <li>방문 수(일별·누적), 다운로드 수</li>
+        <li>방문한 페이지 경로(60자 이내)</li>
+        <li>유입 경로: 이전 페이지 주소의 도메인만 youtube · instagram · threads · x · tiktok · naver · google · direct · other로 분류한 값(원문 주소 미전송)</li>
+        <li>기기 구분: mobile / desktop 2가지</li>
+        <li>국가: Cloudflare가 제공하는 2자리 국가 코드</li>
+        <li>클릭한 버튼·배너의 짧은 식별 키</li>
+        <li>검색어: 최대 30자로 정리한 값. 이메일·전화번호·숫자 6자리 이상 등 개인정보 패턴이 보이면 브라우저와 서버 양쪽에서 저장을 차단합니다.</li>
+      </ul>
+      <p>IP 원문, 이름, 쿠키, 이용자 ID, 기기 지문은 저장하지 않습니다. 방문 수의 중복 집계를 막기 위한 표시는 브라우저의 sessionStorage에만 임시로 남습니다.</p>
+
+      <h3>5. 실시간 채팅(Tawk.to) 안내</h3>
+      <ul>
+        <li>서비스에는 무료 실시간 상담 위젯(Tawk.to)이 적용되어 있으며, 위젯은 페이지를 열면 자동으로 불러와집니다(일부 페이지는 상담을 열 때만 불러옵니다).</li>
+        <li>이 과정에서 Tawk.to가 접속 정보와 쿠키를 처리할 수 있으며, 채팅으로 입력한 내용은 Tawk.to의 개인정보처리방침에 따라 처리됩니다.</li>
+        <li>Tawk.to 개인정보처리방침: <a href="https://www.tawk.to/privacy-policy/" target="_blank" rel="noopener">tawk.to/privacy-policy</a></li>
+      </ul>
+
+      <h3>6. 그 밖의 외부 서비스</h3>
+      <ul>
+        <li>호스팅·서버 기능: Cloudflare Pages, Cloudflare Workers / KV, Cloudflare Workers AI</li>
+        <li>날씨 표시: Open-Meteo (기본 도시의 날씨를 불러오며, “내 위치” 버튼을 눌렀을 때만 브라우저의 위치 권한으로 좌표를 날씨 조회에 이용합니다. 위치는 저장하지 않습니다.)</li>
+        <li>외부 링크: YouTube, Instagram, Threads, X, 정부·공공기관 공식 사이트 등 — 클릭하면 해당 사이트의 정책이 적용됩니다.</li>
+      </ul>
+
+      <h3>7. 브라우저 저장소와 쿠키</h3>
+      <ul>
+        <li>운영자는 언어 설정, 앱 설치 안내 숨김, 체크리스트 상태(안전 중고거래 허브), 통계 중복 방지 표시 등을 이용자의 브라우저 저장소(localStorage · sessionStorage)에 저장합니다.</li>
+        <li>체크리스트 상태는 서버로 전송되지 않으며, 브라우저 설정에서 사이트 데이터를 지우거나 체크 초기화 버튼으로 삭제할 수 있습니다.</li>
+        <li>운영자가 직접 발급하는 쿠키는 없으며, Tawk.to 등 제3자 위젯이 쿠키를 사용할 수 있습니다.</li>
+      </ul>
+
+      <h3>8. 이용자의 권리</h3>
+      <p>이용자는 브라우저 설정에서 저장된 데이터를 언제든지 삭제할 수 있습니다. 그 밖에 개인정보 처리에 관한 문의는 아래 연락처로 해 주세요.</p>
+
+      <h3>9. 개인정보처리방침의 변경</h3>
+      <p>이 방침이 변경되면 시행일과 함께 이 페이지에 게시합니다.</p>
+
+      <h3>10. 문의처</h3>
+      <p>이메일: <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></p>
+      <a class="totop" href="#privacy">↑ 개인정보처리방침 처음으로</a>
+    </div>
+  </section>
+
+  <!-- ===================== 오픈소스 라이선스 ===================== -->
+  <section class="doc" id="oss">
+    <div class="wrap" style="padding:0">
+      <h2>오픈소스 라이선스</h2>
+      <p class="eff">기준: 2027년 1월 3일 · 사이트에 실제 포함된 파일 기준</p>
+      <p>노르미브는 아래 오픈소스 소프트웨어를 외부 CDN 호출 없이 사이트 안에 직접 포함(번들)하여 사용합니다. 각 소프트웨어의 저작권은 원저작자에게 있으며, 라이선스 조건에 따라 사용합니다.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>라이브러리</th><th>버전</th><th>라이선스</th><th>용도</th><th>사이트 내 경로</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>fflate</td><td>0.8.4</td><td>MIT License</td>
+              <td>워드(.docx)·한글(.hwpx)·엑셀(.xlsx)의 ZIP 해제, 구형 .hwp 본문 압축 해제</td>
+              <td><code>assets/vendor/fflate.js</code></td>
+            </tr>
+            <tr>
+              <td>qrcode-generator</td><td>—</td><td>MIT License</td>
+              <td>QR 코드 생성 (무료 QR 코드 생성기)</td>
+              <td><code>tools/qr-generator/qrcode-generator.js</code></td>
+            </tr>
+            <tr>
+              <td>cfb (SheetJS Community Edition)</td><td>1.2.2</td><td>Apache License 2.0</td>
+              <td>구형 .hwp(한글 5.0 바이너리) OLE 복합 문서 읽기</td>
+              <td><code>assets/vendor/cfb.min.js</code></td>
+            </tr>
+            <tr>
+              <td>pdf.js (pdfjs-dist)</td><td>3.11.174</td><td>Apache License 2.0</td>
+              <td>텍스트가 담긴 PDF 앞 10페이지의 글자 추출</td>
+              <td><code>assets/vendor/pdf.min.js</code><br><code>assets/vendor/pdf.worker.min.js</code><br><code>assets/vendor/pdfjs/cmaps/</code> (한국어 CMap 포함 168개)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>저작권 고지</h3>
+      <ul>
+        <li><strong>fflate</strong> — MIT License · Copyright (c) 2026 Arjun Barrett · 라이선스 전문: <code>assets/vendor/LICENSE-fflate.txt</code></li>
+        <li><strong>qrcode-generator</strong> — MIT License · Copyright (c) 2009 Kazuhiko Arase · 라이선스 고지는 <code>tools/qr-generator/qrcode-generator.js</code> 파일 머리말에 포함</li>
+        <li><strong>cfb</strong> — Apache License 2.0 · 라이선스 전문: <code>assets/vendor/LICENSE-cfb.txt</code></li>
+        <li><strong>pdf.js (pdfjs-dist)</strong> — Apache License 2.0 · Mozilla Foundation · 라이선스 전문: <code>assets/vendor/LICENSE-pdfjs.txt</code></li>
+      </ul>
+      <p class="note">전체 제3자 고지 문서는 <code>assets/vendor/THIRD_PARTY_NOTICES.txt</code>에 있습니다. 라이브러리는 npm 레지스트리의 공식 배포본을 수정 없이 복사해 포함했습니다.</p>
+      <a class="totop" href="#oss">↑ 오픈소스 라이선스 처음으로</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Normiv (노르미브). All rights reserved.</span>
+    <span><a href="/">노르미브 허브</a> · <a href="/real-estate/">부동산 공식 허브</a> · <a href="/used-safe/">안전 중고거래 허브</a> · <a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+    <span>시행일 2027-01-03</span>
+  </div>
+</footer>
+
+<script src="/pwa.js" defer></script>
+</body>
+</html>

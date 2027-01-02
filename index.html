@@ -243,6 +243,8 @@
       <a href="#tools" data-i18n="nav.tools">무료 도구</a>
       <a href="news/" class="nav-news" title="노르미브 뉴스 (Vol. 07)" data-i18n="nav.news" data-i18n-title="nav.newsTitle">뉴스</a>
       <a href="entertainment/" class="nav-ent" title="노르미브 엔터테인먼트" data-i18n="nav.ent" data-i18n-title="nav.entTitle">엔터</a>
+      <a href="real-estate/" class="nav-re" data-i18n="nav.realestate">부동산</a>
+      <a href="used-safe/" class="nav-us" data-i18n="nav.usedsafe">안전중고</a>
       <a href="#contact" data-i18n="nav.contact">문의</a>
     </nav>
     <div class="header-right">
@@ -253,7 +255,7 @@
   </div>
   <div class="mobile-quicknav-bar">
   <nav class="mobile-quicknav wrap" aria-label="모바일 빠른 메뉴" data-i18n-aria="quick.aria">
-    <a href="#divisions" data-i18n="quick.divisions">그룹</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions" data-i18n="quick.solutions">솔루션</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools" data-i18n="quick.tools">무료 도구</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="news/" data-i18n="quick.news">뉴스</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="entertainment/" data-i18n="quick.ent">엔터</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact" data-i18n="quick.contact">문의</a>
+    <a href="#divisions" data-i18n="quick.divisions">그룹</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions" data-i18n="quick.solutions">솔루션</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools" data-i18n="quick.tools">무료 도구</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="news/" data-i18n="quick.news">뉴스</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="entertainment/" data-i18n="quick.ent">엔터</a><span class="mq-dot" aria-hidden="true">·</span><a href="real-estate/" data-i18n="nav.realestate">부동산</a><span class="mq-dot" aria-hidden="true">·</span><a href="used-safe/" data-i18n="nav.usedsafe">안전중고</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact" data-i18n="quick.contact">문의</a>
   </nav>
 </div>
 </header>
@@ -329,6 +331,7 @@
           <a class="nvp2-link" href="/tools/deposit-interest/" data-i18n="purpose.money.2">적금 만기 얼마?</a>
           <a class="nvp2-link" href="/tools/weekly-holiday-pay/" data-i18n="purpose.money.3">주휴수당 얼마?</a>
           <a class="nvp2-link" href="/tools/year-end-deduction-check/" data-i18n="purpose.money.4">연말정산 빠진 거 있나?</a>
+          <a class="nvp2-link" href="/real-estate/" data-i18n="purpose.money.5">부동산 중개보수·공식 정보</a>
         </div>
       </article>
       <article class="nvp2-card nvp2-now">
@@ -337,6 +340,7 @@
           <a class="nvp2-link" href="/tools/qr-generator/" data-i18n="purpose.now.1">와이파이·명함 QR 만들기</a>
           <a class="nvp2-link" href="/tools/photo-editor/" data-i18n="purpose.now.2">사진 합치고 꾸미기</a>
           <a class="nvp2-link" href="/tools/powerbank-check/" data-i18n="purpose.now.3">비행기 배터리 되나?</a>
+          <a class="nvp2-link" href="/used-safe/" data-i18n="purpose.now.4">안전 중고거래 체크리스트</a>
         </div>
       </article>
       <article class="nvp2-card nvp2-worry">
@@ -346,6 +350,26 @@
           <button type="button" class="nvp2-link nvp2-btn" data-nvp-doc-open data-i18n="purpose.worry.2">문서 3줄 요약·번역</button>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- v47 생활 허브: 부동산 공식 허브 · 안전 중고거래 허브 -->
+<section class="nv-hubs" aria-label="노르미브 생활 허브">
+  <div class="nv-hubs-wrap">
+    <div class="nv-hubs-grid">
+      <a class="nv-hub-card nv-hub-re" href="/real-estate/" data-nv-track="hub_realestate">
+        <span class="nvh-badge" data-i18n="realestate.badge">공식 기관 링크 · 중개 없음</span>
+        <strong class="nvh-t" data-i18n="realestate.title">🏠 전국 부동산 공식 정보 허브</strong>
+        <span class="nvh-d" data-i18n="realestate.desc">실거래가·청약·LH·브이월드·토지이음·안심전세 공식 링크와 주택 중개보수 참고 계산기</span>
+        <span class="nvh-go" data-i18n="realestate.cta">부동산 허브 열기 →</span>
+      </a>
+      <a class="nv-hub-card nv-hub-us" href="/used-safe/" data-nv-track="hub_usedsafe">
+        <span class="nvh-badge" data-i18n="usedsafe.badge">안전 가이드 · 사기 조회</span>
+        <strong class="nvh-t" data-i18n="usedsafe.title">🛡️ 안전 중고거래 체크리스트·사기 조회</strong>
+        <span class="nvh-d" data-i18n="usedsafe.desc">경찰청·더치트 사기 이력 조회 링크와 거래 전 10항목 체크리스트 (체크 상태는 기기에만 저장)</span>
+        <span class="nvh-go" data-i18n="usedsafe.cta">안전거래 허브 열기 →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -534,7 +558,7 @@
           <div class="vc-step"><strong>수익화 · 전환</strong><span>도구·상품·맞춤 서비스</span></div>
         </div>
       </div>
-      <p class="group-cross"><span class="gx-label">NORMIV GROUP · 다른 부문</span><a class="gx-link" href="news/">노르미브 뉴스 <span aria-hidden="true">→</span></a><a class="gx-link gx-link--ent" href="entertainment/">노르미브 엔터테인먼트 <span aria-hidden="true">→</span></a><a class="gx-link gx-link--wc" href="entertainment/worldcup/" data-nv-track="worldcup_link">💘 이상형 월드컵 <span aria-hidden="true">→</span></a></p>
+      <p class="group-cross"><span class="gx-label">NORMIV GROUP · 다른 부문</span><a class="gx-link" href="news/">노르미브 뉴스 <span aria-hidden="true">→</span></a><a class="gx-link gx-link--ent" href="entertainment/">노르미브 엔터테인먼트 <span aria-hidden="true">→</span></a><a class="gx-link gx-link--wc" href="entertainment/worldcup/" data-nv-track="worldcup_link">💘 이상형 월드컵 <span aria-hidden="true">→</span></a><a class="gx-link" href="real-estate/" data-i18n="gx.realestate">🏠 부동산 공식 허브 <span aria-hidden="true">→</span></a><a class="gx-link" href="used-safe/" data-i18n="gx.usedsafe">🛡️ 안전 중고거래 <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -1182,6 +1206,8 @@
         <p class="fc-title" data-i18n="footer.col2.title">뉴스 · 엔터테인먼트</p>
         <a href="news/" data-i18n="footer.col2.news">노르미브 뉴스 (Vol. 07)</a>
         <a href="entertainment/" data-i18n="footer.col2.ent">노르미브 엔터테인먼트</a>
+        <a href="real-estate/" data-i18n="footer.col2.realestate">부동산 공식 허브</a>
+        <a href="used-safe/" data-i18n="footer.col2.usedsafe">안전 중고거래 허브</a>
         <a href="briefings/" data-i18n="footer.col2.briefings">브리핑 아카이브</a>
         <a href="#media" data-i18n="footer.col2.media">미디어 네트워크</a>
       </nav>
@@ -1195,7 +1221,7 @@
     </div>
     <div class="footer-bottom">
       <span data-i18n="footer.copy">© 2026 노르미브(Normiv). 모든 권리 보유.</span>
-      <span class="footer-pdf"><a href="normiv_company_profile_ko.pdf" download>KO PDF</a><span aria-hidden="true">·</span><a href="normiv_company_profile_en.pdf" download>EN PDF</a><span aria-hidden="true">·</span><a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
+      <span class="footer-pdf"><a href="normiv_company_profile_ko.pdf" download>KO PDF</a><span aria-hidden="true">·</span><a href="normiv_company_profile_en.pdf" download>EN PDF</a><span aria-hidden="true">·</span><a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a><span aria-hidden="true">·</span><a href="/legal/" data-i18n="footer.legal">이용약관 · 개인정보처리방침</a></span>
       <span class="footer-note" data-i18n="footer.note">기업 수준의 AI · 자동화 · 데이터 솔루션 · 공식 회사소개서 2026</span>
     </div>
   </div>
