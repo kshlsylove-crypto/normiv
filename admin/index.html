@@ -91,6 +91,46 @@
   .item .due{flex:0 0 88px;color:var(--muted);font-size:12px}
   .notice{font-size:11.5px;color:var(--muted);margin:8px 2px 0}
   .errbox{background:var(--redp);border:1px solid #EAC0B8;color:var(--red);border-radius:10px;padding:12px 14px;font-size:13px}
+  /* v43 — 상단 탭(사업계획 | 익명 통계) + 익명 통계 카드/막대그래프 */
+  .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap;align-items:center}
+  .tab{border:1.5px solid #B9D8D3;background:#fff;color:var(--teal-d);border-radius:11px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.2;font-family:inherit}
+  .tab.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .tabs .refresh{margin-left:auto;border:1.5px solid #C9D6D3;background:#fff;color:var(--muted);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard{background:#fff;border:1px solid var(--hair);border-radius:13px;padding:14px 14px 12px;min-width:0}
+  .pcard h3{margin:0 0 2px;font-size:13.5px;color:var(--teal-d);letter-spacing:-.01em}
+  .pcard .phint{margin:0 0 9px;font-size:11px;color:var(--muted);line-height:1.5}
+  .hb{display:grid;grid-template-columns:minmax(78px,112px) 1fr 54px 46px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--hair);font-size:12.3px}
+  .hb:first-child{border-top:0}
+  .hb .hl{font-weight:700;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hb .ht{height:9px;background:#EEF4F2;border-radius:5px;overflow:hidden}
+  .hb .ht i{display:block;height:100%;background:var(--teal);border-radius:5px;min-width:2px}
+  .hb.gold .ht i{background:var(--gold)}
+  .hb .hn{text-align:right;font-weight:800;color:var(--teal-d);font-variant-numeric:tabular-nums}
+  .hb .hp{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
+  .trend{display:flex;align-items:flex-end;gap:5px;padding:6px 2px 2px;overflow-x:auto}
+  .tcol{flex:1 1 0;min-width:24px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .tbars{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:96px;width:100%}
+  .tbars i{display:block;width:8px;min-height:2px;border-radius:3px 3px 0 0;background:var(--teal)}
+  .tbars i.dl{background:var(--gold)}
+  .tcol .tday{font-size:9.5px;color:var(--muted);white-space:nowrap}
+  .tcol .tv{font-size:10.5px;font-weight:800;color:var(--teal-d);line-height:1.15;text-align:center}
+  .tcol .tv small{display:block;font-size:9.5px;font-weight:700;color:var(--gold-d)}
+  .rank{margin:0;padding:0;list-style:none}
+  .rank li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--hair);font-size:12.5px}
+  .rank li:first-child{border-top:0}
+  .rank .rk{flex:0 0 20px;font-weight:800;color:var(--gold-d);text-align:right;font-variant-numeric:tabular-nums}
+  .rank .rq{flex:1 1 auto;min-width:0;word-break:break-all}
+  .rank .rn{flex:none;font-weight:800;color:var(--teal-d);font-variant-numeric:tabular-nums}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+  .chip{background:var(--teal-p);border:1px solid #B9D8D3;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--teal-d)}
+  .chip b{font-weight:800}
+  .empty-note{font-size:12px;color:var(--muted);padding:8px 0;margin:0}
+  .privnote{font-size:11.5px;color:var(--muted);margin:12px 2px 0;line-height:1.55}
+  @media (max-width:720px){
+    .grid2{grid-template-columns:1fr}
+    .hb{grid-template-columns:minmax(64px,96px) 1fr 44px 40px;font-size:11.8px}
+  }
   footer.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:26px}
   @media (max-width:720px){
     .kpis{grid-template-columns:repeat(2,1fr)}
@@ -134,16 +174,30 @@
       <div><span class="badge">내부 자료 · 대외비</span></div>
     </div>
 
-    <div id="kpis" class="kpis"></div>
-    <div id="strip" class="strip"></div>
+    <nav class="tabs" id="adminTabs" role="tablist" aria-label="관리자 허브 메뉴">
+      <button type="button" class="tab is-on" id="tabPlan" role="tab" aria-selected="true" data-tab="plan">📊 사업계획</button>
+      <button type="button" class="tab" id="tabStats" role="tab" aria-selected="false" data-tab="stats">📈 익명 통계</button>
+      <button type="button" class="refresh hidden" id="btnStatsRefresh">↻ 새로고침</button>
+    </nav>
 
-    <div class="dl">
-      <button type="button" id="btnXlsx">📊 사업계획 엑셀 (.xlsx) 다운로드</button>
-      <button type="button" id="btnPdf" class="alt">📄 요약 리포트 PDF 다운로드</button>
-      <span id="dlMsg"></span>
+    <div id="panePlan">
+      <div id="kpis" class="kpis"></div>
+      <div id="strip" class="strip"></div>
+
+      <div class="dl">
+        <button type="button" id="btnXlsx">📊 사업계획 엑셀 (.xlsx) 다운로드</button>
+        <button type="button" id="btnPdf" class="alt">📄 요약 리포트 PDF 다운로드</button>
+        <span id="dlMsg"></span>
+      </div>
+
+      <div id="dashBody"></div>
     </div>
 
-    <div id="dashBody"></div>
+    <div id="paneStats" class="hidden">
+      <div id="statsBody"></div>
+      <p class="privnote">🔒 익명 집계 숫자만 저장합니다 — IP 원문 · 이름 · 쿠키 · 사용자 ID · 기기 지문 저장 0. 유입 경로는 참조 호스트만 분류하고 원문 URL은 버립니다. 검색어는 최대 30자로 정규화하며 이메일·전화번호·숫자 6자리 이상 패턴은 저장하지 않습니다.</p>
+    </div>
+
     <footer class="foot">노르미브(Normiv) 내부 자료 · 대외비 — 무단 배포 금지 · 서버 인증(Cloudflare Worker) 후 제공</footer>
   </section>
 </main>
@@ -153,6 +207,7 @@
   'use strict';
   // 관리자 허브 API Worker (공개 정보 — 비밀은 서버 Secret에만 있음)
   var API_BASE = 'https://normiv-admin-api.globalbriefdaily1.workers.dev';
+  var STATS_API = 'https://normiv-stats.globalbriefdaily1.workers.dev';
   var TOKEN_KEY = 'normiv_admin_session_v1';
 
   var token = null, expAt = 0, timerId = null, lockTimer = null, planData = null;
@@ -229,6 +284,7 @@
     $('viewDash').classList.remove('hidden');
     $('sessionBox').classList.remove('hidden');
     $('loginMsg').textContent = '';
+    setTab('plan');
     startTimer();
   }
 
@@ -319,6 +375,152 @@
   }
   $('btnXlsx').addEventListener('click', function () { dl('xlsx'); });
   $('btnPdf').addEventListener('click', function () { dl('pdf'); });
+
+  /* ── v43 상단 탭 (사업계획 | 익명 통계) ─────────────────── */
+  var currentTab = 'plan';
+
+  function setTab(tab) {
+    currentTab = tab === 'stats' ? 'stats' : 'plan';
+    var isPlan = currentTab === 'plan';
+    $('panePlan').classList.toggle('hidden', !isPlan);
+    $('paneStats').classList.toggle('hidden', isPlan);
+    $('btnStatsRefresh').classList.toggle('hidden', isPlan);
+    $('tabPlan').classList.toggle('is-on', isPlan);
+    $('tabStats').classList.toggle('is-on', !isPlan);
+    $('tabPlan').setAttribute('aria-selected', isPlan ? 'true' : 'false');
+    $('tabStats').setAttribute('aria-selected', isPlan ? 'false' : 'true');
+    if (isPlan) {
+      if (planData) renderPlan(planData);
+    } else {
+      $('dashTitle').textContent = '노르미브 익명 통계';
+      $('dashSub').textContent = '방문·다운로드·유입 경로·클릭·검색어·국가/기기 — 익명 집계 숫자만 저장 (IP·쿠키·사용자 ID 저장 0)';
+      loadAnalytics();
+    }
+  }
+  $('tabPlan').addEventListener('click', function () { setTab('plan'); });
+  $('tabStats').addEventListener('click', function () { setTab('stats'); });
+  $('btnStatsRefresh').addEventListener('click', function () { if (currentTab === 'stats') loadAnalytics(); });
+
+  /* ── v43 익명 통계 대시보드 (관리자 로그인 세션 Bearer 로 normiv-stats /admin/analytics 조회) ── */
+  var REF_LABEL = { youtube: 'YouTube', instagram: 'Instagram', threads: 'Threads', x: 'X (Twitter)', tiktok: 'TikTok', naver: '네이버', google: 'Google', direct: '직접 유입', other: '기타' };
+  var CLICK_LABEL = { pickle_invite: '피클 초대 배너', kmong_998388: '크몽 #998388 CTA', qr_download: 'QR PNG 다운로드', app_install: '앱 설치' };
+  var CTRY_LABEL = { KR: '한국', US: '미국', JP: '일본', CN: '중국', TW: '대만', GB: '영국', DE: '독일', FR: '프랑스', CA: '캐나다', AU: '호주', VN: '베트남', TH: '태국', SG: '싱가포르', HK: '홍콩', IN: '인도', XX: '미확인' };
+
+  function flagOf(cc) {
+    try {
+      if (!/^[A-Z]{2}$/.test(cc) || cc === 'XX') return '';
+      return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) + ' ';
+    } catch (e) { return ''; }
+  }
+  function pctOf(n, sum) { return sum > 0 ? (n / sum * 100).toFixed(1) + '%' : '0.0%'; }
+  function hbRow(label, count, sum, gold) {
+    var w = sum > 0 ? Math.max(2, Math.round(count / sum * 100)) : 0;
+    return '<div class="hb' + (gold ? ' gold' : '') + '"><span class="hl" title="' + esc(label) + '">' + esc(label) + '</span>' +
+      '<span class="ht"><i style="width:' + w + '%"></i></span><span class="hn">' + fmt(count) + '</span><span class="hp">' + pctOf(count, sum) + '</span></div>';
+  }
+  function hbList(items, labelFn, gold) {
+    if (!items || !items.length) return '<p class="empty-note">아직 집계된 항목이 없습니다.</p>';
+    var sum = 0;
+    items.forEach(function (x) { sum += Number(x.count || 0); });
+    return items.map(function (x) { return hbRow(labelFn(x), Number(x.count || 0), sum, gold); }).join('');
+  }
+
+  async function loadAnalytics() {
+    var body = $('statsBody');
+    body.innerHTML = '<div class="pcard">익명 통계를 불러오는 중…</div>';
+    var res;
+    try {
+      res = await fetch(STATS_API + '/admin/analytics', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' });
+    } catch (e) {
+      body.innerHTML = '<div class="errbox">통계 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.</div>';
+      return;
+    }
+    if (res.status === 401) { clearSession(); showLogin('세션이 만료되었습니다. 다시 로그인해 주세요.'); return; }
+    if (!res.ok) { body.innerHTML = '<div class="errbox">통계를 불러오지 못했습니다. (' + res.status + ')</div>'; return; }
+    var d = null;
+    try { d = await res.json(); } catch (e) { d = null; }
+    if (!d || d.ok !== true) { body.innerHTML = '<div class="errbox">통계 응답 형식이 올바르지 않습니다.</div>'; return; }
+    renderAnalytics(d);
+  }
+
+  function renderAnalytics(d) {
+    var t = d.totals || {};
+    var refs = d.refs || [], pages = d.pages || [], clicks = d.clicks || [], countries = d.countries || [], searches = d.searches || [];
+    var dev = d.devices || {};
+    var daily = d.daily || [];
+    var html = '';
+
+    html += '<div class="kpis">' + [
+      ['오늘 방문', fmt(t.visits_today), 'KST ' + esc(d.today || ''), ''],
+      ['누적 방문', fmt(t.visits_total), esc('집계 시작 ' + (d.since || '')), ''],
+      ['다운로드', fmt(t.downloads_total), '오늘 ' + fmt(t.downloads_today) + ' · 앱·PDF·QR', 'gold'],
+      ['검색 제출', fmt(t.searches_total), '개인정보 의심 스킵 ' + fmt(t.searches_skipped), 'gold']
+    ].map(function (k) {
+      return '<div class="kpi ' + k[3] + '"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div><div class="s">' + esc(k[2]) + '</div></div>';
+    }).join('') + '</div>';
+
+    var topRef = refs[0], topPage = pages[0], topSearch = searches[0];
+    html += '<div class="strip">' + [
+      '<span>클릭 합계 <b>' + fmt(t.clicks_total) + '</b></span>',
+      '<span>1위 유입 <b>' + esc(topRef ? (REF_LABEL[topRef.key] || topRef.key) + ' ' + fmt(topRef.count) : '–') + '</b></span>',
+      '<span>1위 페이지 <b>' + esc(topPage ? topPage.key + ' ' + fmt(topPage.count) : '–') + '</b></span>',
+      '<span>1위 검색어 <b>' + esc(topSearch ? topSearch.q + ' ' + fmt(topSearch.count) + '회' : '–') + '</b></span>'
+    ].join('') + '</div>';
+
+    var maxD = 1;
+    daily.forEach(function (x) { maxD = Math.max(maxD, Number(x.visits || 0), Number(x.downloads || 0)); });
+    var upd = '';
+    try { upd = new Date(d.generated_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { upd = ''; }
+    var trend = '';
+    daily.forEach(function (x) {
+      var v = Number(x.visits || 0), dl = Number(x.downloads || 0);
+      var hv = Math.max(2, Math.round(v / maxD * 96));
+      var hd = dl > 0 ? Math.max(2, Math.round(dl / maxD * 96)) : 2;
+      var dt = String(x.date || '').slice(5).replace('-', '/');
+      trend += '<div class="tcol" title="' + esc(x.date) + ' 방문 ' + fmt(v) + ' · 다운로드 ' + fmt(dl) + '">' +
+        '<span class="tv">' + fmt(v) + (dl > 0 ? '<small>↓' + fmt(dl) + '</small>' : '') + '</span>' +
+        '<span class="tbars"><i style="height:' + hv + 'px"></i><i class="dl" style="height:' + hd + 'px;opacity:' + (dl > 0 ? '1' : '0.15') + '"></i></span>' +
+        '<span class="tday">' + esc(dt) + '</span></div>';
+    });
+    html += '<div class="pcard" style="margin-bottom:12px"><h3>① 최근 14일 추이 — 방문 · 다운로드</h3>' +
+      '<p class="phint"><span style="color:#00645E">■</span> 방문(위 숫자) · <span style="color:#B8860B">■</span> 다운로드(↓ 숫자) · KST 기준 · 최대 ' + fmt(maxD) + (upd ? ' · 조회 ' + esc(upd) : '') + '</p>' +
+      '<div class="trend">' + trend + '</div></div>';
+
+    // 유입 경로 / 인기 페이지
+    html += '<div class="grid2" style="margin-bottom:12px">';
+    html += '<div class="pcard"><h3>② 유입 경로</h3><p class="phint">document.referrer 호스트만 분류 · 원문 URL 미저장</p>' +
+      hbList(refs, function (x) { return REF_LABEL[x.key] || x.key; }, false) + '</div>';
+    html += '<div class="pcard"><h3>③ 인기 페이지 · 도구</h3><p class="phint">정규화된 경로별 방문 수</p>' +
+      hbList(pages, function (x) { return x.key; }, false) + '</div>';
+    html += '</div>';
+
+    // 배너·링크 클릭 / 인기 검색어 TOP 15
+    html += '<div class="grid2" style="margin-bottom:12px">';
+    html += '<div class="pcard"><h3>④ 배너·링크 클릭</h3><p class="phint">피클 초대 · 크몽 CTA · QR 다운로드 · 앱 설치 등</p>' +
+      hbList(clicks, function (x) { return CLICK_LABEL[x.key] || x.key; }, true) + '</div>';
+    var sHtml = '';
+    if (!searches.length) sHtml = '<p class="empty-note">아직 집계된 검색어가 없습니다.</p>';
+    else {
+      sHtml = '<ol class="rank">' + searches.map(function (x, i) {
+        return '<li><span class="rk">' + (i + 1) + '</span><span class="rq">' + esc(x.q) + '</span><span class="rn">' + fmt(x.count) + '</span></li>';
+      }).join('') + '</ol>';
+    }
+    html += '<div class="pcard"><h3>⑤ 인기 검색어 TOP 15</h3><p class="phint">정규화(소문자·공백 정리·최대 30자) · 개인정보 패턴 저장 스킵</p>' + sHtml + '</div>';
+    html += '</div>';
+
+    // 국가·기기 비율
+    var devM = Number(dev.mobile || 0), devD = Number(dev.desktop || 0), devSum = devM + devD;
+    var cHtml = '';
+    if (devSum > 0) {
+      cHtml += '<div class="chips" style="margin-bottom:8px">' +
+        '<span class="chip">📱 모바일 <b>' + fmt(devM) + '</b> (' + pctOf(devM, devSum) + ')</span>' +
+        '<span class="chip">💻 데스크톱 <b>' + fmt(devD) + '</b> (' + pctOf(devD, devSum) + ')</span></div>';
+    }
+    cHtml += hbList(countries, function (x) { return flagOf(x.key) + (CTRY_LABEL[x.key] || '') + ' ' + x.key; }, false);
+    html += '<div class="pcard"><h3>⑥ 국가 · 기기 비율</h3><p class="phint">Cloudflare 국가 코드 2자리 · mobile/desktop 2분류만</p>' + cHtml + '</div>';
+
+    $('statsBody').innerHTML = html;
+  }
 
   /* ── 대시보드 렌더 ────────────────────────────────────── */
   async function loadPlan() {

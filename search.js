@@ -91,6 +91,8 @@
       '.nvp-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:9700;background:#fff;border:1px solid #D6E4E1;border-radius:18px;box-shadow:0 26px 54px -20px rgba(6,63,61,.45);overflow:hidden;text-align:left}' +
       '.nvp-panel[hidden]{display:none}' +
       '.nvp-panel-in{max-height:min(62vh,500px,var(--nvp-max,500px));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 10px;box-sizing:border-box}' +
+      /* v43 — AI 답변 화면은 고정 높이 스크롤 상자를 없애고 카드 끝까지 페이지 스크롤로 자연스럽게 열람(하단 잘림 0) */
+      '.nvp-panel-in[data-nvp-ai-view]{max-height:none;overflow-y:visible;padding:12px 12px 18px}' +
       '.nvp-ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 8px}' +
       '.nvp-ph-t{font-size:12.5px;font-weight:800;color:#063F3D;letter-spacing:-.01em}' +
       '.nvp-ph-c{font-size:11px;color:#6B7F7E;white-space:nowrap}' +
@@ -130,13 +132,13 @@
       '.nvp-ai-open:active{background:#E3EFED}' +
       '.nvp-ai-beta{flex:none;font-size:10px;font-weight:800;color:#063F3D;background:#FFE9A8;border-radius:999px;padding:3px 7px;line-height:1.4;white-space:nowrap}' +
       '.nvp-ai-note{margin:0 2px 9px;font-size:11px;line-height:1.45;color:#566B6A;word-break:keep-all}' +
-      '.nvp-ai-card{border:1px solid #CFE3DF;border-radius:16px;background:#F6FBFA;padding:12px 11px 11px;box-sizing:border-box;max-width:100%}' +
+      '.nvp-ai-card{border:1px solid #CFE3DF;border-radius:16px;background:#F6FBFA;padding:14px 13px 13px;box-sizing:border-box;max-width:100%}' +
       '.nvp-ai-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}' +
       '.nvp-ai-name{font-size:12.5px;font-weight:800;color:#063F3D;letter-spacing:-.01em}' +
       '.nvp-ai-model{font-size:10.5px;color:#6B7F7E;word-break:break-all}' +
       '.nvp-ai-q{margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.45;color:#0B4A46;word-break:keep-all}' +
       '.nvp-ai-q b{color:#00645E;margin-right:4px}' +
-      '.nvp-ai-ans{margin:0;padding:10px 11px;border-radius:12px;background:#fff;border:1px solid #E0EBE8;font-size:13px;line-height:1.62;color:#1B1F24;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}' +
+      '.nvp-ai-ans{margin:0;padding:13px 14px;border-radius:12px;background:#fff;border:1px solid #E0EBE8;font-size:13.5px;line-height:1.72;color:#1B1F24;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;overflow:visible}' +
       '.nvp-ai-load{display:flex;align-items:center;gap:8px;padding:12px 11px;border-radius:12px;background:#fff;border:1px solid #E0EBE8;font-size:12.5px;font-weight:600;color:#0B4A46;line-height:1.4}' +
       '.nvp-ai-spin{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #CFE3DF;border-top-color:#00645E;animation:nvp-spin .8s linear infinite}' +
       '@keyframes nvp-spin{to{transform:rotate(360deg)}}' +
@@ -197,6 +199,7 @@
       '.nvp-dock::-webkit-scrollbar{display:none}' +
       '.nvp-dock a{font-size:11.5px;padding:4px 9px 4px 4px}' +
       '.nvp-panel-in{max-height:min(66vh,520px,var(--nvp-max,520px));padding:10px 10px 8px}' +
+      '.nvp-panel-in[data-nvp-ai-view]{max-height:none;padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}' +
       '.nvp-title{font-size:13.5px}' +
       '}' +
       '@media (max-width:360px){.nvp-submit{padding:0 12px}}';
@@ -782,6 +785,8 @@
     var q = String(S.q || '').replace(/\s+/g, ' ').trim();
     if (!q) { try { S.input.focus(); } catch (e) {} return; }
     addRecent(q);
+    /* v43 — 익명 통계: 검색어 집계 (개인정보 패턴은 pwa.js에서 로컬 1차 차단 후 전송) */
+    try { if (window.NormivStats && window.NormivStats.search) window.NormivStats.search(q); } catch (e) {}
     if (!idx.data) {
       if (idx.error) { askAI(q, 'full', true); return; }
       loadIndex().then(function () { submitSearch(); });

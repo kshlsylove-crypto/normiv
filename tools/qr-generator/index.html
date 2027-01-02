@@ -315,7 +315,7 @@ html[lang="en"] .i18n-ko{display:none}
             <span class="t" id="qr-title">–</span>
             <div class="qr-text" id="qr-preview">–</div>
             <div class="qr-actions">
-              <button type="button" class="btn" id="qr-download" onclick="downloadPng()"><span class="i18n-ko">PNG 다운로드</span><span class="i18n-en">Download PNG</span></button>
+              <button type="button" class="btn" id="qr-download" data-nv-track="qr_download" onclick="downloadPng()"><span class="i18n-ko">PNG 다운로드</span><span class="i18n-en">Download PNG</span></button>
               <button type="button" class="btn btn-line" onclick="copyPayload()"><span class="i18n-ko">내용 복사</span><span class="i18n-en">Copy content</span></button>
             </div>
             <p class="qr-empty i18n-ko" id="qr-msg-ko">내용을 입력하면 QR 코드가 바로 만들어집니다.</p>

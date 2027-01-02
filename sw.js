@@ -1,11 +1,12 @@
-/* 노르미브 (Normiv) 서비스 워커 — v42 PWA · 앱 홈(/app/)·도구·스토어·통합검색 인덱스 프리캐시
+/* 노르미브 (Normiv) 서비스 워커 — v43 PWA · 앱 홈(/app/)·도구·스토어·통합검색 인덱스 프리캐시
    - HTML 문서: Network-first (실패 시 캐시 → /offline.html)
    - 정적 자산(CSS·JS·이미지·폰트·아이콘·search-index.json): Stale-while-revalidate
    - 외부 도메인(tawk.to · api.open-meteo.com · normiv-ai-helper.globalbriefdaily1.workers.dev AI 도우미 API 포함) · POST 등 비-GET 요청 · 분석/결제/제휴 링크는 캐시하지 않음 */
 // v40 — 노르미브 뉴스 Vol. 07 발행(search-index.json 105건·news/vol-07)을 기존 Android 캐시에 강제 반영하기 위해 v7 → v8
 // v41 — 앱(/app/) 드로어·전체 시트 「관리자」 링크 추가를 기존 Android 캐시에 강제 반영하기 위해 v8 → v9
 // v42 — 무료 도구 2종(예·적금 이자 계산기·QR 코드 생성기)·실제 방문/다운로드 통계·피클 초대 배너를 기존 Android 캐시에 강제 반영하기 위해 v9 → v10
-const CACHE_NAME = 'normiv-pwa-v10';
+// v43 — 익명 통계 대시보드(/admin/)·익명 통계 훅(pwa.js)·AI 답변 카드 잘림 수정(search.js)을 기존 Android 캐시에 강제 반영하기 위해 v10 → v11
+const CACHE_NAME = 'normiv-pwa-v11';
 // Cloudflare Pages는 /offline.html → /offline(308)로 정규화하므로 캐시 키는 최종 URL인 /offline을 쓴다.
 // (리다이렉트된 응답은 cache.addAll에서 거부되므로 리다이렉트 없는 최종 주소를 프리캐시한다.)
 const OFFLINE_URL = '/offline';

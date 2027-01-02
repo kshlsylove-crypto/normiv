@@ -102,19 +102,100 @@
 
   window.NormivChat = { open: openChat, hide: hideChat, show: showChat, ready: chatReady };
 
-  /* ---------- v42 실제 방문·다운로드 카운터 (normiv-stats Worker + KV · 0원 · 개인정보 0) ---------- */
+  /* ---------- v43 익명 통계 (normiv-stats Worker + KV · 0원 · 개인정보 0) ----------
+     방문: path · 유입경로(document.referrer 호스트만 분류한 카테고리) · 기기(mobile/desktop) 익명 전송
+     클릭: [data-nv-track] · 피클 초대 · 크몽 CTA · 앱 설치 · QR/파일 다운로드 hook
+     검색: search.js submit 시 정규화 검색어(최대 30자) — 개인정보 패턴이면 로컬에서 먼저 차단(전송 안 함) */
   var STATS_API = 'https://normiv-stats.globalbriefdaily1.workers.dev';
   var STATS_VISIT_KEY = 'normiv_stat_visit';
+  var statsLastSearch = { q: '', t: 0 };
 
-  function statsHit(type){
+  function statsDevice(){
+    try {
+      var ua = window.navigator.userAgent || '';
+      if (/iPad|iPhone|iPod|Android|Mobile|Mobi/i.test(ua)) return 'mobile';
+      return 'desktop';
+    } catch (e) { return 'desktop'; }
+  }
+  function statsRef(){
+    try {
+      var r = document.referrer || '';
+      if (!r) return 'direct';
+      var u = new URL(r);
+      if (!u.hostname || u.hostname === window.location.hostname) return 'direct';
+      var h = u.hostname.toLowerCase().replace(/^www\./, '');
+      if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$|(^|\.)youtube-nocookie\.com$/.test(h)) return 'youtube';
+      if (/(^|\.)instagram\.com$/.test(h)) return 'instagram';
+      if (/(^|\.)threads\.net$|(^|\.)threads\.com$/.test(h)) return 'threads';
+      if (/(^|\.)x\.com$|(^|\.)twitter\.com$|(^|\.)t\.co$/.test(h)) return 'x';
+      if (/(^|\.)tiktok\.com$/.test(h)) return 'tiktok';
+      if (/(^|\.)naver\.com$|(^|\.)naver\.me$/.test(h)) return 'naver';
+      if (/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+      return 'other';
+    } catch (e) { return 'other'; }
+  }
+  function statsPath(){
+    try {
+      var p = window.location.pathname || '/';
+      return p.length > 60 ? '/other' : p;
+    } catch (e) { return '/'; }
+  }
+  function statsSend(payload){
     try {
       fetch(STATS_API + '/hit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: type }),
+        body: JSON.stringify(payload),
         keepalive: true
-      }).then(function () { statsLoad(); }).catch(function () {});
+      }).then(function () {
+        if (payload.type === 'visit' || payload.type === 'download') statsLoad();
+      }).catch(function () {});
     } catch (e) {}
+  }
+  function statsHit(type, extra){
+    var p = { type: type };
+    if (extra && typeof extra === 'object') {
+      for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k];
+    }
+    if (p.type === 'visit') { p.path = statsPath(); p.ref = statsRef(); p.device = statsDevice(); }
+    statsSend(p);
+  }
+  function statsNormQuery(q){
+    return String(q == null ? '' : q).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function statsLooksPII(q){
+    if (/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i.test(q)) return true;
+    if (/0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/.test(q)) return true;
+    if (/\+?\d{2,3}[-.\s]\d{3,4}[-.\s]\d{4}/.test(q)) return true;
+    if (/\d{6,}/.test(q)) return true;
+    var d = (q.match(/\d/g) || []).length;
+    if (d >= 10) return true;
+    return false;
+  }
+  function statsSearch(q){
+    var s = statsNormQuery(q);
+    if (!s) return;
+    if (statsLooksPII(s)) return;              /* 개인정보 패턴은 전송조차 하지 않음 (로컬 1차 필터) */
+    s = s.slice(0, 30).trim();
+    if (!s) return;
+    var now = Date.now();
+    if (statsLastSearch.q === s && now - statsLastSearch.t < 3000) return;   /* 중복 전송 방지 */
+    statsLastSearch.q = s; statsLastSearch.t = now;
+    statsSend({ type: 'search', query: s });
+  }
+  function statsClickKey(el){
+    if (!el || !el.closest) return null;
+    var t = el.closest('[data-nv-track]');
+    if (t) { var k = t.getAttribute('data-nv-track'); if (k) return k; }
+    if (el.closest('[data-nv-install]')) return 'app_install';
+    var a = el.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (/pickle\.com\/i\//i.test(href)) return 'pickle_invite';
+      var mk = href.match(/kmong\.com\/gig\/(\d{1,9})/i);
+      if (mk) return 'kmong_' + mk[1];
+    }
+    return null;
   }
   function statsFill(els, d){
     for (var i = 0; i < els.length; i++) {
@@ -145,7 +226,19 @@
     } catch (e) {}
     statsHit('visit');
   }
-  window.NormivStats = { hit: statsHit, refresh: statsLoad };
+  window.NormivStats = {
+    hit: statsHit,
+    refresh: statsLoad,
+    search: statsSearch,
+    track: function (key) { if (key) statsHit('click', { key: String(key) }); }
+  };
+
+  /* v43 클릭 훅 — [data-nv-track] · 피클 초대 · 크몽 CTA · 앱 설치 (캡처 단계에서 한 번만 기록) */
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    var key = statsClickKey(e.target);
+    if (key && /^[a-z0-9_]{1,40}$/.test(key)) statsHit('click', { key: key });
+  }, true);
 
   /* ---------- 앱 설치 (PWA · v35) ---------- */
   var installModal = null, installOv = null, installReturnFocus = null;
