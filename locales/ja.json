@@ -312,7 +312,7 @@
   "ai.askBtn": "✨ Normiv AIアシスタントに聞く",
   "ai.beta": "0円ベータ",
   "ai.name": "✨ Normiv AIアシスタント",
-  "ai.idleNote": "検索欄に質問を入力すると、AIがNormivの情報をもとにお答えします。（例：週休手当の計算ツールはどこ？）",
+  "ai.idleNote": "検索欄に質問を入力して検索を押すと、AIがすぐにお答えします。（例：週休手当の計算ツールはどこ？）",
   "ai.generated": "AI生成の案内",
   "ai.loading": "Normiv の情報から回答を作成中…",
   "ai.meta": "AIが生成した案内です。重要な数値・契約条件は、必ず公式機関やリアルタイム相談でご確認ください。",
@@ -416,5 +416,11 @@
   "footer.col3.title": "チャンネル・お問い合わせ",
   "footer.col3.contact": "お問い合わせと協業のご案内",
   "footer.copy": "© 2026 Normiv. All rights reserved.",
-  "footer.note": "企業水準のAI・自動化・データソリューション・公式会社案内 2026"
+  "footer.note": "企業水準のAI・自動化・データソリューション・公式会社案内 2026",
+  "ai.sumBtn": "✨ AIですぐ要約・追加回答を見る",
+  "ai.autoLoading": "✨ Normiv AIアシスタントが回答を探しています...",
+  "ai.zeroHead": "✨ Normiv AIアシスタントがお答えします",
+  "ai.zeroTitle": "「{q}」に該当するNormivの資料はありません",
+  "ai.zeroDesc": "検索ボタンを押すか Enter を押すと、✨ Normiv AIアシスタントがすぐに回答します。",
+  "ai.collapse": "AI要約を閉じる"
 }

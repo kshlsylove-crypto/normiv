@@ -312,7 +312,7 @@
   "ai.askBtn": "✨ Ask the Normiv AI Assistant",
   "ai.beta": "Free beta",
   "ai.name": "✨ Normiv AI Assistant",
-  "ai.idleNote": "Type a question in the search box and the AI answers from Normiv's own content. (e.g. Where is the weekly holiday pay calculator?)",
+  "ai.idleNote": "Type a question and press Search — the AI answers right away. (e.g. Where is the weekly holiday pay calculator?)",
   "ai.generated": "AI-generated answer",
   "ai.loading": "Building an answer from Normiv's content…",
   "ai.meta": "This is an AI-generated answer. Always confirm important figures and contract terms with the official source or live chat.",
@@ -416,5 +416,11 @@
   "footer.col3.title": "Channels · Contact",
   "footer.col3.contact": "Contact & Next Steps",
   "footer.copy": "© 2026 Normiv. All rights reserved.",
-  "footer.note": "Enterprise-Grade AI, Automation & Data Solutions · Official Company Profile 2026"
+  "footer.note": "Enterprise-Grade AI, Automation & Data Solutions · Official Company Profile 2026",
+  "ai.sumBtn": "✨ Instant AI summary & extra answer",
+  "ai.autoLoading": "✨ Normiv AI Assistant is finding an answer...",
+  "ai.zeroHead": "✨ Normiv AI Assistant will answer",
+  "ai.zeroTitle": "No Normiv content for “{q}”",
+  "ai.zeroDesc": "Press Search or Enter and the ✨ Normiv AI Assistant answers right away.",
+  "ai.collapse": "Hide AI summary"
 }

@@ -1,5 +1,11 @@
-/* 노르미브 (Normiv) v37 — 포털형 통합검색 · 실시간 날씨 · 메일·포털 독 · AI 도우미 · 외부 포털 검색
+/* 노르미브 (Normiv) v39 — 포털형 통합검색 · 실시간 날씨 · 메일·포털 독 · AI 자동응답 도우미 · 외부 포털 검색
    0원 · 정적 search-index.json + 클라이언트 JS만으로 동작 (유료 API·서버·키 없음)
+   0-v39) 검색 버튼/엔터(submit) → 버튼 클릭 없이 ✨ 노르미브 AI 도우미 자동 호출:
+      · 내부 결과 0건(일반 질문) → 패널 전체가 AI 답변 카드 (로딩: ✨ 노르미브 AI 도우미가 답변을 찾고 있어요...)
+        + 하단 네이버·구글·유튜브 검색 + 실시간 상담 연결
+      · 내부 결과 있음 → 결과 상단에 AI 자동 요약 카드(인라인) + 결과 목록 유지
+      · 타이핑 중에는 내부 96건 즉시 필터만(중복 호출 방지 · 같은 질문·같은 화면은 재요청 안 함)
+      · body.lang에 현재 언어(ko/en/ja/zh)를 함께 전송(i18n 훅 → localStorage → <html lang>)
    0) v37 — ✨ 노르미브 AI 도우미(0원 베타): 검색 패널의 「AI 도우미에게 물어보기」 버튼 →
       Cloudflare Worker(Workers Free·Workers AI 무료 한도) POST /ask 호출 → 답변 카드
       (AI 생성 안내 1줄 + 관련 노르미브 도구·뉴스 링크 + 실시간 상담 열기 + 외부 검색 버튼)
@@ -149,6 +155,10 @@
       '.nvp-ai-act--chat:active{background:#004A46}' +
       '.nvp-ai-act--back{background:#E7F1EF;color:#00645E}' +
       '.nvp-ai-act--back:active{background:#D6E8E5}' +
+      /* v39 — 결과 상단 인라인 AI 요약 카드 · 0건 일반 질문 AI 안내 */
+      '.nvp-ai-sum{margin:0 0 10px}' +
+      '.nvp-zero-ai{padding:12px 6px 6px}' +
+      '.nvp-zero-ask{display:inline-flex;flex:none;margin-top:12px;padding:11px 14px;font-size:12.5px}' +
       /* v37 — 외부 포털 원탭 검색 (네이버·구글·유튜브) */
       '.nvp-ext{margin-top:10px;padding-top:9px;border-top:1px solid #E7EEEC}' +
       '.nvp-ext-lb{display:block;margin:0 2px 6px;font-size:11px;font-weight:800;color:#566B6A;letter-spacing:.02em}' +
@@ -231,7 +241,14 @@
 
   function L(key, fb, vars) {
     try { if (window.normivI18n && window.normivI18n.t) { var v = window.normivI18n.t(key, null, vars); if (v != null && v !== '') return v; } } catch (e) {}
-    return fb == null ? '' : String(fb);
+    var out = fb == null ? '' : String(fb);
+    /* v39 — i18n 미로드 시에도 기본 문구의 {q}·{n} 치환 */
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return out;
   }
   var CAT_LABEL = { news: '뉴스', tools: '도구', store: '스토어', ent: '엔터' };
   var CATS = ['all', 'news', 'tools', 'store', 'ent'];
@@ -251,7 +268,7 @@
      2. 검색 인덱스
      ====================================================================== */
   var idx = { data: null, loading: null, error: false };
-  var S = { q: '', cat: 'all', open: false, wrap: null, form: null, input: null, panel: null, all: [] };
+  var S = { q: '', cat: 'all', open: false, wrap: null, form: null, input: null, panel: null, all: [], submitted: false };
 
   function loadIndex() {
     if (idx.data) return Promise.resolve(idx.data);
@@ -404,11 +421,27 @@
   var AI_FALLBACK_MSG = '오늘 무료 AI 도우미 한도가 모두 찼어요. 아래 실시간 상담 또는 네이버·구글 검색을 이용해 주세요.';
   var AI_ERR_MSG = 'AI 도우미에 연결하지 못했어요. 잠시 후 다시 시도하거나 실시간 상담을 이용해 주세요.';
   var AI_STOP = { '어디': 1, '있어요': 1, '있나요': 1, '뭐예요': 1, '뭐에요': 1, '무엇': 1, '이거': 1, '그거': 1, '어떻게': 1, '얼마예요': 1, '얼마': 1, '알려줘': 1, '궁금해요': 1, '뭔가요': 1, '뭔지': 1, '하나요': 1, '되나요': 1, '인가요': 1, '있을까요': 1, '뭘': 1, '좀': 1, '해줘': 1, '알고': 1, '싶어요': 1 };
-  var AI = { state: 'idle', q: '', answer: '', model: '', error: '', seq: 0 };
+  var AI = { state: 'idle', q: '', answer: '', model: '', error: '', seq: 0, mode: 'full', auto: false };
 
   function resetAI() {
     AI.seq++;
-    AI.state = 'idle'; AI.q = ''; AI.answer = ''; AI.model = ''; AI.error = '';
+    AI.state = 'idle'; AI.q = ''; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = 'full'; AI.auto = false;
+  }
+
+  /* v39 — 현재 선택 언어(ko/en/ja/zh): i18n 훅 → localStorage → <html lang> 순서로 읽어 body.lang에 실어 보낸다 */
+  function aiLang() {
+    try {
+      if (window.normivI18n && window.normivI18n.getLang) {
+        var g = String(window.normivI18n.getLang() || '').toLowerCase();
+        if (g === 'ko' || g === 'en' || g === 'ja' || g === 'zh') return g;
+      }
+    } catch (e) {}
+    try {
+      var s = String(window.localStorage.getItem('normiv_lang') || '').toLowerCase();
+      if (s === 'ko' || s === 'en' || s === 'ja' || s === 'zh') return s;
+    } catch (e) {}
+    var h = String(document.documentElement.lang || '').toLowerCase().slice(0, 2);
+    return (h === 'ko' || h === 'en' || h === 'ja' || h === 'zh') ? h : 'ko';
   }
 
   /* 다른 곳에서 더 찾아보기 — 네이버 · 구글 · 유튜브 원탭 (항상 결과 하단) */
@@ -426,9 +459,32 @@
 
   function aiBarHTML() {
     return '<div class="nvp-ai-bar" data-nvp-ai-bar>' +
-      '<button type="button" class="nvp-ai-open" data-nvp-ai>' + esc(L('ai.askBtn', '✨ 노르미브 AI 도우미에게 물어보기')) + '</button>' +
+      '<button type="button" class="nvp-ai-open" data-nvp-ai>' + esc(L('ai.sumBtn', '✨ AI로 바로 요약·추가 답변 보기')) + '</button>' +
       '<span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
       '</div>';
+  }
+
+  /* v39 — 내부 결과가 있을 때 결과 상단에 붙는 AI 요약 카드 (검색 버튼/엔터로 자동 호출) */
+  function aiSumHTML() {
+    var h = '';
+    h += '<div class="nvp-ai-card nvp-ai-sum" data-nvp-ai-sum>';
+    h += '<div class="nvp-ai-head"><span class="nvp-ai-name">' + esc(L('ai.name', '✨ 노르미브 AI 도우미')) + '</span><span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
+      '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : esc(L('ai.generated', 'AI 생성 안내'))) + '</span></div>';
+    h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(AI.q) + '</p>';
+    if (AI.state === 'loading') {
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
+    } else if (AI.state === 'answer') {
+      h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
+      h += '<p class="nvp-ai-meta">' + esc(L('ai.meta', 'AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.')) + '</p>';
+    } else {
+      h += '<div class="nvp-ai-ans" data-nvp-ai-msg>' + esc(AI.error || aiFallback()) + '</div>';
+    }
+    h += '<div class="nvp-ai-acts">' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--chat" data-nvp-ask>' + esc(L('ai.chat', '실시간 상담 열기 →')) + '</button>' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--back" data-nvp-aiback>' + esc(L('ai.collapse', 'AI 요약 접기')) + '</button>' +
+      '</div>';
+    h += '</div>';
+    return h;
   }
 
   function aiIdleHintHTML() {
@@ -467,7 +523,7 @@
       '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : esc(L('ai.generated', 'AI 생성 안내'))) + '</span></div>';
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(q) + '</p>';
     if (AI.state === 'loading') {
-      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.autoLoading', '✨ 노르미브 AI 도우미가 답변을 찾고 있어요...')) + '</div>';
     } else if (AI.state === 'answer') {
       h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
       h += '<p class="nvp-ai-meta">' + esc(L('ai.meta', 'AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.')) + '</p>';
@@ -497,12 +553,20 @@
     return h;
   }
 
-  function askAI(q) {
+  /* v39 — mode: 'full'(패널 전체 = AI 답변 카드) | 'inline'(결과 상단 = AI 요약 카드). 생략하면 내부 결과 유무로 자동 선택.
+     - 같은 질문·같은 화면으로 이미 요청 중이거나 답변이 있으면 다시 부르지 않는다(중복 호출 방지). */
+  function askAI(q, mode, isAuto) {
     q = String(q || '').replace(/\s+/g, ' ').trim();
     if (!q) { try { S.input.focus(); } catch (e) {} return; }
+    var hits = idx.data ? search(q) : [];
+    if (mode !== 'full' && mode !== 'inline') mode = hits.length ? 'inline' : 'full';
+    if (AI.state !== 'idle' && AI.q === q && AI.mode === mode && (AI.state === 'loading' || AI.state === 'answer')) {
+      if (S.open) render(); else openPanel();
+      return;
+    }
     AI.seq++;
     var mySeq = AI.seq;
-    AI.q = q; AI.answer = ''; AI.model = ''; AI.error = '';
+    AI.q = q; AI.answer = ''; AI.model = ''; AI.error = ''; AI.mode = mode; AI.auto = !!isAuto;
     if (q.length > AI_MAX_Q) {
       AI.state = 'error';
       AI.error = L('ai.tooLong', '질문은 200자 이하로 입력해 주세요. (현재 {n}자) 짧게 줄여 다시 물어보거나, 아래 실시간 상담·검색 버튼을 이용해 주세요.', { n: q.length });
@@ -521,7 +585,7 @@
     fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q, lang: (window.normivI18n && window.normivI18n.getLang) ? window.normivI18n.getLang() : 'ko' })
+      body: JSON.stringify({ question: q, lang: aiLang() })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: null }; });
     }).then(function (res) {
@@ -571,8 +635,9 @@
 
   function render() {
     if (!S.panel) return;
-    /* v37 — AI 도우미 답변 화면 (패널 전체를 답변 카드로) */
-    if (AI.state !== 'idle') {
+    /* v37 — AI 도우미 답변 화면 (패널 전체를 답변 카드로)
+       v39 — mode 'full'(일반 질문 0건 자동응답 등)만 패널 전체. 'inline'(내부 결과 있음)은 결과 화면 상단에 aiSumHTML() */
+    if (AI.state !== 'idle' && AI.mode !== 'inline') {
       S.panel.innerHTML = '<div class="nvp-panel-in" data-nvp-ai-view>' + aiCardHTML() + '</div>';
       fitPanel();
       return;
@@ -623,37 +688,50 @@
     var MAX = cat === 'all' ? 8 : 14;
 
     html += '<div class="nvp-panel-in">';
-    html += '<div class="nvp-ph"><span class="nvp-ph-t">' + esc(L('search.results', '‘{q}’ 검색 결과 {n}건', { q: q.trim(), n: all.length })) + '</span>' +
-      '<span class="nvp-ph-c">' + (all.length ? esc(L('search.sort', '관련도 순')) : '') + '</span></div>';
-    html += '<div class="nvp-tabs" role="tablist" aria-label="' + esc(L('search.tabsAria', '결과 분류')) + '">';
-    CATS.forEach(function (c) {
-      html += '<button type="button" role="tab" aria-selected="' + (cat === c ? 'true' : 'false') + '" class="nvp-tab' + (cat === c ? ' is-on' : '') + '" data-nvp-cat="' + c + '">' +
-        esc(catTxt(c)) + '<b>' + counts[c] + '</b></button>';
-    });
-    html += '</div>';
-
-    /* v37 — 결과 상단: 노르미브 AI 도우미 0원 베타 버튼 */
-    html += aiBarHTML();
-
     if (!all.length) {
-      html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.empty', '‘{q}’에 대한 검색 결과가 없어요', { q: q.trim() })) + '</p>' +
-        '<p class="nvp-empty-d">' + esc(L('search.empty.desc', '찾는 내용이 없나요? 실시간 상담으로 직접 물어보세요.')) + '</p></div>';
-      html += extSearchHTML(q);
-      html += askHTML(true);
-    } else if (!list.length) {
-      html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.emptyCat', '이 분류에는 결과가 없어요')) + '</p>' +
-        '<p class="nvp-empty-d">' + esc(L('search.emptyCat.desc', '다른 분류를 누르거나 실시간 상담으로 물어보세요.')) + '</p></div>';
-      html += extSearchHTML(q);
-      html += askHTML(false);
-    } else {
-      html += '<div class="nvp-list" role="list">' + list.slice(0, MAX).map(function (it) {
-        return '<div role="listitem">' + itemHTML(it, q) + '</div>';
-      }).join('') + '</div>';
-      if (list.length > MAX) {
-        html += '<p class="nvp-more">' + esc(L('search.more', '상위 {n}건 표시 · 검색어를 더 구체적으로 입력해 보세요', { n: MAX })) + '</p>';
+      /* v39 — 일반 질문(내부 0건): 0건 빈 벽 대신 AI 자동응답 안내. 검색 버튼/엔터 → 패널 전체가 AI 답변 카드 */
+      html += '<div class="nvp-ph"><span class="nvp-ph-t">' + esc(L('ai.zeroHead', '✨ 노르미브 AI 도우미가 답해 드려요')) + '</span>' +
+        '<span class="nvp-ph-c">' + esc(L('ai.beta', '0원 베타')) + '</span></div>';
+      if (AI.state !== 'idle' && AI.mode === 'inline') {
+        html += aiSumHTML();
+      } else {
+        html += '<div class="nvp-empty nvp-zero-ai" data-nvp-zero-ai>' +
+          '<p class="nvp-empty-t">' + esc(L('ai.zeroTitle', '‘{q}’ 관련 노르미브 자료가 없어요', { q: q.trim() })) + '</p>' +
+          '<p class="nvp-empty-d">' + esc(L('ai.zeroDesc', '검색 버튼을 누르거나 엔터를 치면 ✨ 노르미브 AI 도우미가 바로 답해 드려요.')) + '</p>' +
+          '<button type="button" class="nvp-ai-open nvp-zero-ask" data-nvp-ai>' + esc(L('ai.askBtn', '✨ 노르미브 AI 도우미에게 물어보기')) + '</button>' +
+          '</div>';
       }
       html += extSearchHTML(q);
-      html += askHTML(false);
+      html += askHTML(true);
+    } else {
+      html += '<div class="nvp-ph"><span class="nvp-ph-t">' + esc(L('search.results', '‘{q}’ 검색 결과 {n}건', { q: q.trim(), n: all.length })) + '</span>' +
+        '<span class="nvp-ph-c">' + esc(L('search.sort', '관련도 순')) + '</span></div>';
+      html += '<div class="nvp-tabs" role="tablist" aria-label="' + esc(L('search.tabsAria', '결과 분류')) + '">';
+      CATS.forEach(function (c) {
+        html += '<button type="button" role="tab" aria-selected="' + (cat === c ? 'true' : 'false') + '" class="nvp-tab' + (cat === c ? ' is-on' : '') + '" data-nvp-cat="' + c + '">' +
+          esc(catTxt(c)) + '<b>' + counts[c] + '</b></button>';
+      });
+      html += '</div>';
+
+      /* v39 — 결과 상단: 검색 버튼/엔터로 자동 호출된 AI 요약 카드(인라인) 또는 「AI로 바로 요약·추가 답변 보기」 버튼 */
+      if (AI.state !== 'idle' && AI.mode === 'inline') html += aiSumHTML();
+      else html += aiBarHTML();
+
+      if (!list.length) {
+        html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.emptyCat', '이 분류에는 결과가 없어요')) + '</p>' +
+          '<p class="nvp-empty-d">' + esc(L('search.emptyCat.desc', '다른 분류를 누르거나 실시간 상담으로 물어보세요.')) + '</p></div>';
+        html += extSearchHTML(q);
+        html += askHTML(false);
+      } else {
+        html += '<div class="nvp-list" role="list">' + list.slice(0, MAX).map(function (it) {
+          return '<div role="listitem">' + itemHTML(it, q) + '</div>';
+        }).join('') + '</div>';
+        if (list.length > MAX) {
+          html += '<p class="nvp-more">' + esc(L('search.more', '상위 {n}건 표시 · 검색어를 더 구체적으로 입력해 보세요', { n: MAX })) + '</p>';
+        }
+        html += extSearchHTML(q);
+        html += askHTML(false);
+      }
     }
     html += '</div>';
     S.panel.innerHTML = html;
@@ -689,10 +767,30 @@
   }
   function setQuery(q, focusInput) {
     if (q !== S.q && AI.state !== 'idle') resetAI();
+    S.submitted = false;
     S.q = q;
     if (S.input) { S.input.value = q; if (focusInput) { try { S.input.focus({ preventScroll: true }); } catch (e) {} } }
     S.cat = 'all';
     if (!S.open) openPanel(); else render();
+  }
+
+  /* v39 — 검색 버튼/엔터(submit): 내부 96건 결과와 상관없이 AI 도우미를 자동 호출한다.
+     · 내부 결과 0건(일반 질문) → 패널 전체가 AI 답변 카드 (로딩: ✨ 노르미브 AI 도우미가 답변을 찾고 있어요... → 답변 카드 + 외부검색 + 실시간 상담)
+     · 내부 결과 있음 → 결과 목록 유지 + 상단에 AI 자동 요약 카드(인라인)
+     · 같은 질문을 다시 누르면 askAI의 중복 호출 방지로 재요청하지 않는다. */
+  function submitSearch() {
+    var q = String(S.q || '').replace(/\s+/g, ' ').trim();
+    if (!q) { try { S.input.focus(); } catch (e) {} return; }
+    addRecent(q);
+    if (!idx.data) {
+      if (idx.error) { askAI(q, 'full', true); return; }
+      loadIndex().then(function () { submitSearch(); });
+      return;
+    }
+    S.submitted = true;
+    S.cat = 'all';
+    S.all = search(q);
+    askAI(q, S.all.length ? 'inline' : 'full', true);
   }
 
   function bindPortal(form) {
@@ -716,7 +814,7 @@
       if (!S.open) { S.q = input.value; if (!S.q.trim()) S.cat = 'all'; openPanel(); }
     });
     input.addEventListener('input', function () {
-      if (S.input.value !== S.q) S.cat = 'all';
+      if (S.input.value !== S.q) { S.cat = 'all'; S.submitted = false; }
       if (S.input.value !== S.q && AI.state !== 'idle') resetAI();
       S.q = input.value;
       if (!idx.data) loadIndex().then(function () { if (S.open) render(); });
@@ -729,24 +827,20 @@
         if (first) { e.preventDefault(); first.focus(); }
       }
     });
+    /* v39 — 엔터/검색 버튼: 최상위 결과로 이동하지 않고 AI 도우미를 자동 호출해 답변 카드를 바로 띄운다 */
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var q = input.value.trim();
+      var q = input.value.replace(/\s+/g, ' ').trim();
       if (!q) { try { input.focus(); } catch (er) {} return; }
       S.q = input.value;
       openPanel();
-      render();
-      if (S.all.length) {
-        addRecent(q);
-        var top = S.all[0];
-        if (top.ext) window.open(top.url, '_blank', 'noopener');
-        else window.location.href = top.url;
-      }
+      submitSearch();
     });
     panel.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('[data-nvp-cat],[data-nvp-ask],[data-nvp-q],[data-nvp-clear-recent],[data-nvp-hit],[data-nvp-ai],[data-nvp-aiback],[data-nvp-ai-focus]') : null;
       if (!t) return;
       if (t.hasAttribute('data-nvp-ai')) {
+        /* 내부 결과 있으면 인라인 요약, 0건이면 패널 전체 AI 답변 카드(askAI가 자동 선택) */
         addRecent(S.q);
         askAI(S.q);
         return;

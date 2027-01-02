@@ -312,7 +312,7 @@
   "ai.askBtn": "✨ 向 Normiv AI 助手提问",
   "ai.beta": "0 元测试版",
   "ai.name": "✨ Normiv AI 助手",
-  "ai.idleNote": "在搜索框输入问题，AI 会依据 Normiv 的内容作答。（例：周休津贴计算器在哪里？）",
+  "ai.idleNote": "在搜索框输入问题并按搜索，AI 会立即作答。（例：周休津贴计算器在哪里？）",
   "ai.generated": "AI 生成内容",
   "ai.loading": "正在依据 Normiv 内容生成回答…",
   "ai.meta": "这是 AI 生成的内容。重要数字与合同条款请务必向官方机构或实时咨询核实。",
@@ -416,5 +416,11 @@
   "footer.col3.title": "频道 · 咨询",
   "footer.col3.contact": "咨询与合作指南",
   "footer.copy": "© 2026 Normiv. 版权所有。",
-  "footer.note": "企业级 AI · 自动化 · 数据解决方案 · 官方公司介绍 2026"
+  "footer.note": "企业级 AI · 自动化 · 数据解决方案 · 官方公司介绍 2026",
+  "ai.sumBtn": "✨ 立即查看 AI 摘要与补充回答",
+  "ai.autoLoading": "✨ Normiv AI 助手正在寻找答案...",
+  "ai.zeroHead": "✨ Normiv AI 助手来回答",
+  "ai.zeroTitle": "没有找到与“{q}”相关的 Normiv 内容",
+  "ai.zeroDesc": "点击搜索或按回车，✨ Normiv AI 助手会立即回答。",
+  "ai.collapse": "收起 AI 摘要"
 }
