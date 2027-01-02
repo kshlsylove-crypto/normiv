@@ -2,7 +2,7 @@
    - HTML 문서: Network-first (실패 시 캐시 → /offline.html)
    - 정적 자산(CSS·JS·이미지·폰트·아이콘·search-index.json): Stale-while-revalidate
    - 외부 도메인(tawk.to · api.open-meteo.com · normiv-ai-helper.globalbriefdaily1.workers.dev AI 도우미 API 포함) · POST 등 비-GET 요청 · 분석/결제/제휴 링크는 캐시하지 않음 */
-const CACHE_NAME = 'normiv-pwa-v5';
+const CACHE_NAME = 'normiv-pwa-v6';
 // Cloudflare Pages는 /offline.html → /offline(308)로 정규화하므로 캐시 키는 최종 URL인 /offline을 쓴다.
 // (리다이렉트된 응답은 cache.addAll에서 거부되므로 리다이렉트 없는 최종 주소를 프리캐시한다.)
 const OFFLINE_URL = '/offline';
@@ -12,6 +12,12 @@ const PRECACHE_URLS = [
   '/store/',
   '/search.js',
   '/search-index.json',
+  '/i18n.js',
+  '/i18n.css',
+  '/locales/ko.json',
+  '/locales/en.json',
+  '/locales/ja.json',
+  '/locales/zh.json',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -46,6 +52,7 @@ function isStaticAsset(url, request) {
   if (dest === 'style' || dest === 'script' || dest === 'image' || dest === 'font') return true;
   // v36 — 통합검색 인덱스(정적 JSON)도 오프라인에서 쓰도록 캐시 대상에 포함
   if (url.pathname === '/search-index.json') return true;
+  if (url.pathname.indexOf('/locales/') === 0 && /\.json$/i.test(url.pathname)) return true;
   return /\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname);
 }
 

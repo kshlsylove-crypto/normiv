@@ -159,7 +159,7 @@
       for (var i = 0; i < T.installOs.length; i++) {
         body += '<div class="nv-im-step' + (i === cur ? ' is-cur' : '') + '">' +
           '<div class="nv-im-os"><span>' + T.installOs[i] + '</span>' +
-          (i === cur ? '<span class="nv-im-cur-tag">✓ ' + (LANG === 'en' ? 'This device' : '이 기기') + '</span>' : '') +
+          (i === cur ? '<span class="nv-im-cur-tag">✓ ' + pvEsc(pvT('pwa.thisDevice', LANG === 'en' ? 'This device' : '이 기기')) + '</span>' : '') +
           '</div><p>' + T.installSteps[i] + '</p></div>';
       }
       body += '</div><p class="nv-im-note">' + T.installNote + '</p>';
@@ -363,7 +363,96 @@
       foot: 'NORMIV — practical tools for everyday life'
     }
   };
-  var T = TXT[LANG];
+  function pvT(key, fallback) {
+    try { if (window.normivI18n && window.normivI18n.t) { var v = window.normivI18n.t(key, null); if (v != null && v !== '') return v; } } catch (e) {}
+    return fallback;
+  }
+  function pvEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
+  }
+  var bannerMode = 'install';
+  function buildT() {
+    var code = 'ko';
+    try {
+      if (window.normivI18n && window.normivI18n.getLang) code = window.normivI18n.getLang();
+      else if (/^en/i.test(document.documentElement.lang || '')) code = 'en';
+    } catch (e) {}
+    if (code === 'en') { LANG = 'en'; return TXT.en; }
+    if (code === 'ko') { LANG = 'ko'; return TXT.ko; }
+    var has = false;
+    try { has = !!(window.normivI18n && window.normivI18n.hasLocale && window.normivI18n.hasLocale(code)); } catch (e) {}
+    if (!has) { LANG = 'ko'; return TXT.ko; }
+    LANG = code;
+    var b = TXT.ko;
+    return {
+      tabbar: pvT('pwa.tabbar', b.tabbar),
+      tabs: [
+        { key: 'home', label: pvT('pwa.tab.home', b.tabs[0].label), href: '/app/', icon: 'home' },
+        { key: 'news', label: pvT('pwa.tab.news', b.tabs[1].label), href: '/news/', icon: 'news' },
+        { key: 'tools', label: pvT('pwa.tab.tools', b.tabs[2].label), href: '/tools/', icon: 'tools' },
+        { key: 'store', label: pvT('pwa.tab.store', b.tabs[3].label), href: '/store/', icon: 'store' },
+        { key: 'more', label: pvT('pwa.tab.more', b.tabs[4].label), icon: 'more' }
+      ],
+      sheetTitle: pvT('pwa.sheet.title', b.sheetTitle),
+      sheetClose: pvT('pwa.sheet.close', b.sheetClose),
+      sheetItems: [
+        { label: pvT('pwa.sheet.home', b.sheetItems[0].label), href: '/app/', icon: 'home' },
+        { label: pvT('pwa.sheet.news', b.sheetItems[1].label), href: '/news/', icon: 'news' },
+        { label: pvT('pwa.sheet.tools', b.sheetItems[2].label), href: '/tools/', icon: 'tools' },
+        { label: pvT('pwa.sheet.store', b.sheetItems[3].label), href: '/store/', icon: 'store' },
+        { label: pvT('pwa.sheet.chat', b.sheetItems[4].label), action: 'chat', icon: 'chat' },
+        { label: pvT('pwa.sheet.install', b.sheetItems[5].label), action: 'install', icon: 'install' },
+        { label: pvT('pwa.sheet.fortune', b.sheetItems[6].label), href: '/entertainment/#fortune', icon: 'spark' },
+        { label: pvT('pwa.sheet.brief', b.sheetItems[7].label), href: '/briefings/', icon: 'brief' },
+        { label: pvT('pwa.sheet.profile', b.sheetItems[8].label), href: '/', icon: 'doc' },
+        { label: pvT('pwa.sheet.pdf', b.sheetItems[9].label), href: '/normiv_company_profile_ko.pdf', icon: 'pdf', download: true },
+        { label: pvT('pwa.sheet.en', b.sheetItems[10].label), href: '/en/', icon: 'globe' },
+        { label: pvT('pwa.sheet.contact', b.sheetItems[11].label), href: 'mailto:globalbriefdaily1@gmail.com', icon: 'mail' }
+      ],
+      install: pvT('pwa.install', b.install),
+      installed: pvT('pwa.installed', b.installed),
+      installHint: pvT('pwa.installHint', b.installHint),
+      installTitle: pvT('pwa.installTitle', b.installTitle),
+      installLead: pvT('pwa.installLead', b.installLead),
+      installNow: pvT('pwa.installNow', b.installNow),
+      installDone: pvT('pwa.installDone', b.installDone),
+      installNote: pvT('pwa.installNote', b.installNote),
+      installOs: b.installOs,
+      installSteps: [
+        pvT('pwa.installStep.1', b.installSteps[0]),
+        pvT('pwa.installStep.2', b.installSteps[1]),
+        pvT('pwa.installStep.3', b.installSteps[2])
+      ],
+      close: pvT('pwa.close', b.close),
+      foot: pvT('pwa.foot', b.foot)
+    };
+  }
+  var T = buildT();
+
+  function refreshPwaI18n() {
+    try {
+      var old = document.querySelector('.nv-tabbar');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      injectTabbar();
+      if (sheet) {
+        if (sheet.classList.contains('is-open')) closeSheet();
+        if (sheetOv && sheetOv.parentNode) sheetOv.parentNode.removeChild(sheetOv);
+        if (sheet.parentNode) sheet.parentNode.removeChild(sheet);
+        sheet = null; sheetOv = null;
+      }
+      syncInstallLabels();
+      if (installModal && installModal.classList.contains('is-open')) renderInstallModal();
+      if (banner && banner.parentNode) {
+        var bm = bannerMode;
+        banner.parentNode.removeChild(banner);
+        banner = null;
+        showBanner(bm);
+      }
+      var ta = document.querySelector('.nv-tabbar');
+      if (ta) ta.setAttribute('aria-label', T.tabbar);
+    } catch (e) {}
+  }
+  document.addEventListener('normiv:langchange', function () { T = buildT(); refreshPwaI18n(); });
 
   /* ---------- CSS (tab bar + sheet + banner) ---------- */
   function injectStyle() {
@@ -489,11 +578,12 @@
 
   function showBanner(mode) {
     if (banner || isStandalone() || isHidden()) return;
+    bannerMode = mode;
     injectStyle();
     banner = document.createElement('div');
     banner.className = 'nv-pwa-banner';
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가 안내');
+    banner.setAttribute('aria-label', pvT('pwa.banner.regionAria', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가 안내'));
 
     var ico = document.createElement('img');
     ico.className = 'nv-pwa-ico';
@@ -505,28 +595,26 @@
     var txt = document.createElement('div');
     txt.className = 'nv-pwa-txt';
     if (mode === 'ios') {
-      txt.innerHTML = LANG === 'en'
-        ? 'Add Normiv to your home screen<small>Tap Share → “Add to Home Screen”</small>'
-        : '홈 화면에 추가하면 앱처럼 열려요<small>하단 공유 버튼 → ‘홈 화면에 추가’를 누르세요</small>';
+      txt.innerHTML = pvEsc(pvT('pwa.banner.addTitle', LANG === 'en' ? 'Add Normiv to your home screen' : '홈 화면에 추가하면 앱처럼 열려요')) +
+        '<small>' + pvEsc(pvT('pwa.banner.iosStep', LANG === 'en' ? 'Tap Share → “Add to Home Screen”' : '하단 공유 버튼 → ‘홈 화면에 추가’를 누르세요')) + '</small>';
     } else {
-      txt.innerHTML = LANG === 'en'
-        ? 'Add Normiv to your home screen<small>One tap installs it as an app</small>'
-        : '노르미브를 앱처럼 홈 화면에 추가<small>한 번 눌러 설치하면 다음부터 앱처럼 열려요</small>';
+      txt.innerHTML = pvEsc(pvT('pwa.banner.installTitle', LANG === 'en' ? 'Add Normiv to your home screen' : '노르미브를 앱처럼 홈 화면에 추가')) +
+        '<small>' + pvEsc(pvT('pwa.banner.installSub', LANG === 'en' ? 'One tap installs it as an app' : '한 번 눌러 설치하면 다음부터 앱처럼 열려요')) + '</small>';
     }
 
     var act = document.createElement('button');
     act.type = 'button';
     act.className = 'nv-pwa-act';
     if (mode === 'ios') {
-      act.textContent = LANG === 'en' ? 'OK' : '확인';
-      act.setAttribute('aria-label', LANG === 'en' ? 'Close notice' : '안내 닫기');
+      act.textContent = pvT('pwa.banner.ok', LANG === 'en' ? 'OK' : '확인');
+      act.setAttribute('aria-label', pvT('pwa.banner.okAria', LANG === 'en' ? 'Close notice' : '안내 닫기'));
       act.addEventListener('click', function () {
         hideFor7Days();
         removeBanner();
       });
     } else {
-      act.textContent = LANG === 'en' ? 'Add' : '추가';
-      act.setAttribute('aria-label', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가');
+      act.textContent = pvT('pwa.banner.add', LANG === 'en' ? 'Add' : '추가');
+      act.setAttribute('aria-label', pvT('pwa.banner.addAria', LANG === 'en' ? 'Add to home screen' : '홈 화면에 추가'));
       act.addEventListener('click', function () {
         if (!deferredPrompt) return;
         var ev = deferredPrompt;
@@ -541,7 +629,7 @@
     x.type = 'button';
     x.className = 'nv-pwa-x';
     x.textContent = '×';
-    x.setAttribute('aria-label', LANG === 'en' ? 'Hide for 7 days' : '7일간 보지 않기');
+    x.setAttribute('aria-label', pvT('pwa.banner.hide7', LANG === 'en' ? 'Hide for 7 days' : '7일간 보지 않기'));
     x.addEventListener('click', function () {
       hideFor7Days();
       removeBanner();

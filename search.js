@@ -229,9 +229,23 @@
     try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
+  function L(key, fb, vars) {
+    try { if (window.normivI18n && window.normivI18n.t) { var v = window.normivI18n.t(key, null, vars); if (v != null && v !== '') return v; } } catch (e) {}
+    return fb == null ? '' : String(fb);
+  }
   var CAT_LABEL = { news: '뉴스', tools: '도구', store: '스토어', ent: '엔터' };
   var CATS = ['all', 'news', 'tools', 'store', 'ent'];
   var CAT_TXT = { all: '전체', news: '뉴스', tools: '도구', store: '스토어', ent: '엔터' };
+  function catLabel(c) { return L('cat.' + c, CAT_TXT[c] || c); }
+  function catTxt(c) { return L('cat.' + c, CAT_TXT[c] || c); }
+  function goLabel(it) {
+    if (it.kind === 'tool') return it.cta || L('search.go.tool', '바로 열기 →');
+    if (it.kind === 'store') return L('search.go.store', '스토어에서 보기 →');
+    if (it.kind === 'ent') return L('search.go.ent', '바로 보기 →');
+    return L('search.go.news', '해설 보기 →');
+  }
+  function aiFallback() { return L('ai.fallback', AI_FALLBACK_MSG); }
+  function aiErr() { return L('ai.err', AI_ERR_MSG); }
 
   /* ======================================================================
      2. 검색 인덱스
@@ -363,14 +377,12 @@
     var cat = CAT_LABEL[it.cat] ? it.cat : 'news';
     var badge = it.badge ? '<span class="nvp-badge">' + esc(it.badge) + '</span>' : '';
     var price = it.price ? '<span class="nvp-price">' + esc(it.price) + '</span>' : '';
-    var go = it.kind === 'tool' ? (it.cta || '바로 열기 →')
-      : it.kind === 'store' ? '스토어에서 보기 →'
-      : it.kind === 'ent' ? '바로 보기 →' : '해설 보기 →';
+    var go = goLabel(it);
     var sub = it.kind === 'news' || it.kind === 'qa' ? (it.sub || '') : (it.sub || '');
     var attrs = ' href="' + esc(it.url) + '"';
     if (it.ext) attrs += ' target="_blank" rel="noopener"';
     return '<a class="nvp-item"' + attrs + ' data-nvp-hit>' +
-      '<span class="nvp-item-top"><span class="nvp-cat nvp-cat--' + cat + '">' + CAT_LABEL[cat] + '</span>' + badge + price + '</span>' +
+      '<span class="nvp-item-top"><span class="nvp-cat nvp-cat--' + cat + '">' + esc(catLabel(cat)) + '</span>' + badge + price + '</span>' +
       '<span class="nvp-title">' + hl(it.title, q) + '</span>' +
       (it.desc ? '<span class="nvp-desc">' + esc(it.desc) + '</span>' : '') +
       '<span class="nvp-go">' + esc(go) + (sub ? ' <span class="nvp-go-sub">· ' + esc(sub) + '</span>' : '') + '</span>' +
@@ -379,7 +391,7 @@
 
   function askHTML(solid) {
     return '<div class="nvp-foot">' +
-      '<button type="button" class="nvp-ask' + (solid ? '' : ' nvp-ask--ghost') + '" data-nvp-ask>찾는 내용이 없나요? 실시간 상담으로 물어보기 →</button>' +
+      '<button type="button" class="nvp-ask' + (solid ? '' : ' nvp-ask--ghost') + '" data-nvp-ask>' + esc(L('search.ask', '찾는 내용이 없나요? 실시간 상담으로 물어보기 →')) + '</button>' +
       '</div>';
   }
 
@@ -404,27 +416,27 @@
     var qq = encodeURIComponent(String(q || '').trim());
     if (!qq) return '';
     return '<div class="nvp-ext" data-nvp-ext>' +
-      '<span class="nvp-ext-lb">다른 곳에서 더 찾아보기</span>' +
+      '<span class="nvp-ext-lb">' + esc(L('search.ext.label', '다른 곳에서 더 찾아보기')) + '</span>' +
       '<div class="nvp-ext-row">' +
-      '<a class="nvp-extbtn nvp-ext-naver" data-nvp-ext-naver href="https://search.naver.com/search.naver?query=' + qq + '" target="_blank" rel="noopener">네이버에서 검색 →</a>' +
-      '<a class="nvp-extbtn nvp-ext-google" data-nvp-ext-google href="https://www.google.com/search?q=' + qq + '" target="_blank" rel="noopener">구글에서 검색 →</a>' +
-      '<a class="nvp-extbtn nvp-ext-youtube" data-nvp-ext-youtube href="https://www.youtube.com/results?search_query=' + qq + '" target="_blank" rel="noopener">유튜브에서 검색 →</a>' +
+      '<a class="nvp-extbtn nvp-ext-naver" data-nvp-ext-naver href="https://search.naver.com/search.naver?query=' + qq + '" target="_blank" rel="noopener">' + esc(L('search.ext.naver', '네이버에서 검색 →')) + '</a>' +
+      '<a class="nvp-extbtn nvp-ext-google" data-nvp-ext-google href="https://www.google.com/search?q=' + qq + '" target="_blank" rel="noopener">' + esc(L('search.ext.google', '구글에서 검색 →')) + '</a>' +
+      '<a class="nvp-extbtn nvp-ext-youtube" data-nvp-ext-youtube href="https://www.youtube.com/results?search_query=' + qq + '" target="_blank" rel="noopener">' + esc(L('search.ext.youtube', '유튜브에서 검색 →')) + '</a>' +
       '</div></div>';
   }
 
   function aiBarHTML() {
     return '<div class="nvp-ai-bar" data-nvp-ai-bar>' +
-      '<button type="button" class="nvp-ai-open" data-nvp-ai>✨ 노르미브 AI 도우미에게 물어보기</button>' +
-      '<span class="nvp-ai-beta">0원 베타</span>' +
+      '<button type="button" class="nvp-ai-open" data-nvp-ai>' + esc(L('ai.askBtn', '✨ 노르미브 AI 도우미에게 물어보기')) + '</button>' +
+      '<span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
       '</div>';
   }
 
   function aiIdleHintHTML() {
     return '<div class="nvp-ai-bar" data-nvp-ai-bar>' +
-      '<button type="button" class="nvp-ai-open" data-nvp-ai-focus>✨ 노르미브 AI 도우미에게 물어보기</button>' +
-      '<span class="nvp-ai-beta">0원 베타</span>' +
+      '<button type="button" class="nvp-ai-open" data-nvp-ai-focus>' + esc(L('ai.askBtn', '✨ 노르미브 AI 도우미에게 물어보기')) + '</button>' +
+      '<span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
       '</div>' +
-      '<p class="nvp-ai-note">검색창에 궁금한 점을 입력하면 AI가 노르미브 정보로 답해 드려요. (예: 주휴수당 계산기 어디 있어요?)</p>';
+      '<p class="nvp-ai-note">' + esc(L('ai.idleNote', '검색창에 궁금한 점을 입력하면 AI가 노르미브 정보로 답해 드려요. (예: 주휴수당 계산기 어디 있어요?)')) + '</p>';
   }
 
   /* AI 답변과 관련된 노르미브 도구·뉴스·스토어 링크 (질문 문장에서 핵심 낱개만 뽑아 약하게 매칭) */
@@ -451,34 +463,34 @@
   function aiCardHTML() {
     var q = AI.q, h = '';
     h += '<div class="nvp-ai-card" data-nvp-ai-card>';
-    h += '<div class="nvp-ai-head"><span class="nvp-ai-name">✨ 노르미브 AI 도우미</span><span class="nvp-ai-beta">0원 베타</span>' +
-      '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : 'AI 생성 안내') + '</span></div>';
+    h += '<div class="nvp-ai-head"><span class="nvp-ai-name">' + esc(L('ai.name', '✨ 노르미브 AI 도우미')) + '</span><span class="nvp-ai-beta">' + esc(L('ai.beta', '0원 베타')) + '</span>' +
+      '<span class="nvp-ai-model">' + (AI.model ? esc(AI.model) : esc(L('ai.generated', 'AI 생성 안내'))) + '</span></div>';
     h += '<p class="nvp-ai-q"><b>Q.</b>' + esc(q) + '</p>';
     if (AI.state === 'loading') {
-      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>노르미브 정보로 답을 만들고 있어요…</div>';
+      h += '<div class="nvp-ai-load"><span class="nvp-ai-spin" aria-hidden="true"></span>' + esc(L('ai.loading', '노르미브 정보로 답을 만들고 있어요…')) + '</div>';
     } else if (AI.state === 'answer') {
       h += '<div class="nvp-ai-ans" data-nvp-ai-answer>' + esc(AI.answer) + '</div>';
-      h += '<p class="nvp-ai-meta">AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.</p>';
+      h += '<p class="nvp-ai-meta">' + esc(L('ai.meta', 'AI가 생성한 안내예요. 중요한 수치·계약 조건은 공식 기관이나 실시간 상담에서 꼭 확인하세요.')) + '</p>';
     } else {
-      h += '<div class="nvp-ai-ans" data-nvp-ai-msg>' + esc(AI.error || AI_FALLBACK_MSG) + '</div>';
+      h += '<div class="nvp-ai-ans" data-nvp-ai-msg>' + esc(AI.error || aiFallback()) + '</div>';
     }
     var rel = relatedFor(q);
     if (rel.length) {
-      h += '<div class="nvp-ai-rel"><p class="nvp-ai-rel-t">관련 노르미브</p><div class="nvp-ai-rel-list">';
+      h += '<div class="nvp-ai-rel"><p class="nvp-ai-rel-t">' + esc(L('ai.related', '관련 노르미브')) + '</p><div class="nvp-ai-rel-list">';
       rel.forEach(function (it) {
         var cat = CAT_LABEL[it.cat] ? it.cat : 'news';
-        var go = it.kind === 'tool' ? (it.cta || '바로 열기 →') : it.kind === 'store' ? '스토어에서 보기 →' : it.kind === 'ent' ? '바로 보기 →' : '해설 보기 →';
+        var go = goLabel(it);
         var attrs = ' href="' + esc(it.url) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : '');
         h += '<a class="nvp-ai-rel-item" data-nvp-ai-rel' + attrs + '>' +
-          '<span class="nvp-ai-rel-cat nvp-cat--' + cat + '">' + CAT_LABEL[cat] + '</span>' +
+          '<span class="nvp-ai-rel-cat nvp-cat--' + cat + '">' + esc(catLabel(cat)) + '</span>' +
           '<span class="nvp-ai-rel-ti">' + esc(it.title) + '</span>' +
           '<span class="nvp-ai-rel-go">' + esc(go) + '</span></a>';
       });
       h += '</div></div>';
     }
     h += '<div class="nvp-ai-acts">' +
-      '<button type="button" class="nvp-ai-act nvp-ai-act--chat" data-nvp-ask>실시간 상담 열기 →</button>' +
-      '<button type="button" class="nvp-ai-act nvp-ai-act--back" data-nvp-aiback>← 검색 결과로 돌아가기</button>' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--chat" data-nvp-ask>' + esc(L('ai.chat', '실시간 상담 열기 →')) + '</button>' +
+      '<button type="button" class="nvp-ai-act nvp-ai-act--back" data-nvp-aiback>' + esc(L('ai.back', '← 검색 결과로 돌아가기')) + '</button>' +
       '</div>';
     h += extSearchHTML(q);
     h += '</div>';
@@ -493,7 +505,7 @@
     AI.q = q; AI.answer = ''; AI.model = ''; AI.error = '';
     if (q.length > AI_MAX_Q) {
       AI.state = 'error';
-      AI.error = '질문은 200자 이하로 입력해 주세요. (현재 ' + q.length + '자) 짧게 줄여 다시 물어보거나, 아래 실시간 상담·검색 버튼을 이용해 주세요.';
+      AI.error = L('ai.tooLong', '질문은 200자 이하로 입력해 주세요. (현재 {n}자) 짧게 줄여 다시 물어보거나, 아래 실시간 상담·검색 버튼을 이용해 주세요.', { n: q.length });
       if (S.open) render(); else openPanel();
       return;
     }
@@ -504,12 +516,12 @@
       if (done) return;
       done = true;
       if (mySeq !== AI.seq) return;
-      AI.state = 'error'; AI.error = AI_ERR_MSG; render();
+      AI.state = 'error'; AI.error = aiErr(); render();
     }, 22000);
     fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q })
+      body: JSON.stringify({ question: q, lang: (window.normivI18n && window.normivI18n.getLang) ? window.normivI18n.getLang() : 'ko' })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: null }; });
     }).then(function (res) {
@@ -518,18 +530,18 @@
       if (mySeq !== AI.seq) return;
       var j = res.j || {};
       if (j.ok && j.fallback) {
-        AI.state = 'error'; AI.error = j.message || AI_FALLBACK_MSG;
+        AI.state = 'error'; AI.error = j.message || aiFallback();
       } else if (j.ok && j.answer) {
         AI.state = 'answer'; AI.answer = String(j.answer); AI.model = j.model || '';
       } else {
-        AI.state = 'error'; AI.error = j.message || AI_ERR_MSG;
+        AI.state = 'error'; AI.error = j.message || aiErr();
       }
       render();
     }).catch(function () {
       if (done) return;
       done = true; window.clearTimeout(timer);
       if (mySeq !== AI.seq) return;
-      AI.state = 'error'; AI.error = AI_ERR_MSG; render();
+      AI.state = 'error'; AI.error = aiErr(); render();
     });
   }
 
@@ -569,16 +581,16 @@
     if (!q.trim()) {
       var d = idx.data;
       html += '<div class="nvp-panel-in">';
-      html += '<div class="nvp-ph"><span class="nvp-ph-t">인기 검색어</span><span class="nvp-ph-c">누르면 바로 검색</span></div>';
+      html += '<div class="nvp-ph"><span class="nvp-ph-t">' + esc(L('search.pop.title', '인기 검색어')) + '</span><span class="nvp-ph-c">' + esc(L('search.pop.hint', '누르면 바로 검색')) + '</span></div>';
       if (d && d.popular) {
-        html += '<div class="nvp-pop">' + d.popular.map(function (p) {
-          return '<button type="button" class="nvp-popbtn" data-nvp-q="' + esc(p.q) + '">' + esc(p.label) + '</button>';
+        html += '<div class="nvp-pop">' + d.popular.map(function (p, i) {
+          return '<button type="button" class="nvp-popbtn" data-nvp-q="' + esc(p.q) + '">' + esc(L('search.popular.' + i, p.label)) + '</button>';
         }).join('') + '</div>';
       }
       html += aiIdleHintHTML();
       var rec = getRecent();
       if (rec.length) {
-        html += '<div class="nvp-ph" style="padding-top:8px"><span class="nvp-ph-t">최근 검색어</span><span class="nvp-ph-c"><button type="button" class="nvp-wx-retry" data-nvp-clear-recent style="font-size:11px">지우기</button></span></div>';
+        html += '<div class="nvp-ph" style="padding-top:8px"><span class="nvp-ph-t">' + esc(L('search.recent', '최근 검색어')) + '</span><span class="nvp-ph-c"><button type="button" class="nvp-wx-retry" data-nvp-clear-recent style="font-size:11px">' + esc(L('search.clear', '지우기')) + '</button></span></div>';
         html += '<div class="nvp-pop">' + rec.map(function (r) {
           return '<button type="button" class="nvp-popbtn" data-nvp-q="' + esc(r) + '">' + esc(r) + '</button>';
         }).join('') + '</div>';
@@ -592,10 +604,10 @@
     if (!idx.data) {
       html += '<div class="nvp-panel-in">';
       if (idx.error) {
-        html += '<div class="nvp-empty"><p class="nvp-empty-t">검색 데이터를 불러오지 못했어요</p>' +
-          '<p class="nvp-empty-d">잠시 후 다시 시도하거나, 실시간 상담으로 물어보세요.</p></div>' + askHTML(true);
+        html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.err.title', '검색 데이터를 불러오지 못했어요')) + '</p>' +
+          '<p class="nvp-empty-d">' + esc(L('search.err.desc', '잠시 후 다시 시도하거나, 실시간 상담으로 물어보세요.')) + '</p></div>' + askHTML(true);
       } else {
-        html += '<div class="nvp-empty"><p class="nvp-empty-t">검색 준비 중…</p></div>';
+        html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.loading', '검색 준비 중…')) + '</p></div>';
       }
       html += '</div>';
       S.panel.innerHTML = html;
@@ -611,12 +623,12 @@
     var MAX = cat === 'all' ? 8 : 14;
 
     html += '<div class="nvp-panel-in">';
-    html += '<div class="nvp-ph"><span class="nvp-ph-t">‘' + esc(q.trim()) + '’ 검색 결과 ' + all.length + '건</span>' +
-      '<span class="nvp-ph-c">' + (all.length ? '관련도 순' : '') + '</span></div>';
-    html += '<div class="nvp-tabs" role="tablist" aria-label="결과 분류">';
+    html += '<div class="nvp-ph"><span class="nvp-ph-t">' + esc(L('search.results', '‘{q}’ 검색 결과 {n}건', { q: q.trim(), n: all.length })) + '</span>' +
+      '<span class="nvp-ph-c">' + (all.length ? esc(L('search.sort', '관련도 순')) : '') + '</span></div>';
+    html += '<div class="nvp-tabs" role="tablist" aria-label="' + esc(L('search.tabsAria', '결과 분류')) + '">';
     CATS.forEach(function (c) {
       html += '<button type="button" role="tab" aria-selected="' + (cat === c ? 'true' : 'false') + '" class="nvp-tab' + (cat === c ? ' is-on' : '') + '" data-nvp-cat="' + c + '">' +
-        CAT_TXT[c] + '<b>' + counts[c] + '</b></button>';
+        esc(catTxt(c)) + '<b>' + counts[c] + '</b></button>';
     });
     html += '</div>';
 
@@ -624,13 +636,13 @@
     html += aiBarHTML();
 
     if (!all.length) {
-      html += '<div class="nvp-empty"><p class="nvp-empty-t">‘' + esc(q.trim()) + '’에 대한 검색 결과가 없어요</p>' +
-        '<p class="nvp-empty-d">찾는 내용이 없나요? 실시간 상담으로 직접 물어보세요.</p></div>';
+      html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.empty', '‘{q}’에 대한 검색 결과가 없어요', { q: q.trim() })) + '</p>' +
+        '<p class="nvp-empty-d">' + esc(L('search.empty.desc', '찾는 내용이 없나요? 실시간 상담으로 직접 물어보세요.')) + '</p></div>';
       html += extSearchHTML(q);
       html += askHTML(true);
     } else if (!list.length) {
-      html += '<div class="nvp-empty"><p class="nvp-empty-t">이 분류에는 결과가 없어요</p>' +
-        '<p class="nvp-empty-d">다른 분류를 누르거나 실시간 상담으로 물어보세요.</p></div>';
+      html += '<div class="nvp-empty"><p class="nvp-empty-t">' + esc(L('search.emptyCat', '이 분류에는 결과가 없어요')) + '</p>' +
+        '<p class="nvp-empty-d">' + esc(L('search.emptyCat.desc', '다른 분류를 누르거나 실시간 상담으로 물어보세요.')) + '</p></div>';
       html += extSearchHTML(q);
       html += askHTML(false);
     } else {
@@ -638,7 +650,7 @@
         return '<div role="listitem">' + itemHTML(it, q) + '</div>';
       }).join('') + '</div>';
       if (list.length > MAX) {
-        html += '<p class="nvp-more">상위 ' + MAX + '건 표시 · 검색어를 더 구체적으로 입력해 보세요</p>';
+        html += '<p class="nvp-more">' + esc(L('search.more', '상위 {n}건 표시 · 검색어를 더 구체적으로 입력해 보세요', { n: MAX })) + '</p>';
       }
       html += extSearchHTML(q);
       html += askHTML(false);
@@ -817,10 +829,10 @@
     d.innerHTML =
       '<form class="nvp-form nvp-form--compact" data-nvp-form role="search" action="/news/" method="get" autocomplete="off">' +
       '<svg class="nvp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.7 4.7"/></svg>' +
-      '<input class="nvp-input" data-nvp-input type="search" name="q" placeholder="노르미브 통합검색 — 주휴수당, 고용보험, 엑셀 템플릿" aria-label="노르미브 통합 검색" enterkeyhint="search">' +
-      '<button class="nvp-submit" type="submit">검색</button>' +
+      '<input class="nvp-input" data-nvp-input type="search" name="q" placeholder="' + esc(L('search.compact.placeholder', '노르미브 통합검색 — 주휴수당, 고용보험, 엑셀 템플릿')) + '" aria-label="' + esc(L('portal.aria', '노르미브 통합 검색')) + '" enterkeyhint="search">' +
+      '<button class="nvp-submit" type="submit">' + esc(L('search.submit', '검색')) + '</button>' +
       '</form>' +
-      '<div class="nvp-panel" data-nvp-panel role="region" aria-label="검색 결과" hidden></div>';
+      '<div class="nvp-panel" data-nvp-panel role="region" aria-label="' + esc(L('search.resultsAria', '검색 결과')) + '" hidden></div>';
     mount.appendChild(d);
     bindPortal(d.querySelector('[data-nvp-form]'));
   }
@@ -838,6 +850,7 @@
     { id: 'jeju', name: '제주', lat: 33.4996, lon: 126.5312 }
   ];
   /* WMO weather_code → [한국어 상태, 아이콘] */
+  /* WMO weather_code → [한국어 상태, 아이콘] (i18n: wx.cond.*) */
   var WMO = {
     0: ['맑음', '☀️'], 1: ['대체로 맑음', '🌤️'], 2: ['구름 조금', '⛅'], 3: ['흐림', '☁️'],
     45: ['안개', '🌫️'], 48: ['안개', '🌫️'],
@@ -849,60 +862,92 @@
     85: ['눈 소나기', '🌨️'], 86: ['눈 소나기', '🌨️'],
     95: ['뇌우', '⛈️'], 96: ['뇌우·우박', '⛈️'], 99: ['뇌우·우박', '⛈️']
   };
+  var WMO_KEY = {
+    0: 'clear', 1: 'mostlyClear', 2: 'partlyCloudy', 3: 'overcast',
+    45: 'fog', 48: 'fog',
+    51: 'drizzle', 53: 'drizzle', 55: 'drizzle',
+    56: 'freezingDrizzle', 57: 'freezingDrizzle',
+    61: 'rain', 63: 'rain', 65: 'rain', 66: 'freezingRain', 67: 'freezingRain',
+    71: 'snow', 73: 'snow', 75: 'snow', 77: 'snowGrains',
+    80: 'showers', 81: 'showers', 82: 'heavyShowers',
+    85: 'snowShowers', 86: 'snowShowers',
+    95: 'thunder', 96: 'thunderHail', 99: 'thunderHail'
+  };
   var WX_ERR = '날씨 정보를 불러오지 못했어요 (새로고침)';
   var wxBox = null, wxCity = null, wxSeq = 0;
+  var wxLast = { mode: 'idle', data: null, msg: '', key: '' };
 
   function wxNum(v) { return (typeof v === 'number' && isFinite(v)) ? (Math.round(v * 10) / 10) : null; }
   function fmtT(v) { var n = wxNum(v); return n == null ? null : n.toFixed(1) + '℃'; }
+  function wxCityLabel(c) {
+    if (!c) return '';
+    if (c.id === 'here') return L('wx.here', '내 위치');
+    return L('wx.city.' + c.id, c.name);
+  }
+  function wxErrorText(msg, key) {
+    if (key) return L(key, msg || WX_ERR);
+    return msg || L('wx.err', WX_ERR);
+  }
   function wxSelHTML() {
-    return '<select class="nvp-wx-sel" data-nvp-wx-sel aria-label="날씨 도시 선택">' +
-      (wxCity && wxCity.id === 'here' ? '<option value="here" selected>내 위치</option>' : '') +
+    return '<select class="nvp-wx-sel" data-nvp-wx-sel aria-label="' + esc(L('wx.selAria', '날씨 도시 선택')) + '">' +
+      (wxCity && wxCity.id === 'here' ? '<option value="here" selected>' + esc(L('wx.here', '내 위치')) + '</option>' : '') +
       WX_CITIES.map(function (c) {
-        return '<option value="' + c.id + '"' + (wxCity && wxCity.id === c.id ? ' selected' : '') + '>' + c.name + '</option>';
+        return '<option value="' + c.id + '"' + (wxCity && wxCity.id === c.id ? ' selected' : '') + '>' + esc(L('wx.city.' + c.id, c.name)) + '</option>';
       }).join('') + '</select>' +
-      '<button type="button" class="nvp-wx-btn" data-nvp-wx-here>내 위치</button>';
+      '<button type="button" class="nvp-wx-btn" data-nvp-wx-here>' + esc(L('wx.here', '내 위치')) + '</button>';
   }
   function wxRender(data) {
     var cur = data && data.current ? data.current : null;
     var day = data && data.daily ? data.daily : null;
     var t = cur ? wxNum(cur.temperature_2m) : null;
     if (t == null) { wxError(); return; }
+    wxLast = { mode: 'data', data: data, msg: '', key: '' };
     var code = typeof cur.weather_code === 'number' ? cur.weather_code : -1;
     var st = WMO[code] || ['날씨', '🌡️'];
+    var cond = WMO_KEY[code] ? L('wx.cond.' + WMO_KEY[code], st[0]) : L('wx.defaultCond', st[0]);
     var tmax = day && day.temperature_2m_max ? fmtT(day.temperature_2m_max[0]) : null;
     var tmin = day && day.temperature_2m_min ? fmtT(day.temperature_2m_min[0]) : null;
     var pop = day && day.precipitation_probability_max ? day.precipitation_probability_max[0] : null;
     var hhmm = '';
     if (cur.time && /T(\d{2}:\d{2})/.test(cur.time)) hhmm = cur.time.match(/T(\d{2}:\d{2})/)[1];
     var sub = [];
-    if (tmin) sub.push('최저 ' + tmin);
-    if (tmax) sub.push('최고 ' + tmax);
-    sub.push('강수확률 ' + (pop == null ? '—' : (Math.round(pop) + '%')));
+    if (tmin) sub.push(L('wx.low', '최저') + ' ' + tmin);
+    if (tmax) sub.push(L('wx.high', '최고') + ' ' + tmax);
+    sub.push(L('wx.pop', '강수확률') + ' ' + (pop == null ? '—' : (Math.round(pop) + '%')));
     wxBox.innerHTML =
       '<div class="nvp-wx-row">' +
       '<span class="nvp-wx-ico" aria-hidden="true">' + st[1] + '</span>' +
-      '<strong class="nvp-wx-city">' + esc(wxCity.name) + '</strong>' +
+      '<strong class="nvp-wx-city">' + esc(wxCityLabel(wxCity)) + '</strong>' +
       '<span class="nvp-wx-temp">' + fmtT(t) + '</span>' +
-      '<span class="nvp-wx-cond">' + esc(st[0]) + '</span>' +
+      '<span class="nvp-wx-cond">' + esc(cond) + '</span>' +
       '<span class="nvp-wx-sub">' + esc(sub.join(' · ')) + '</span>' +
-      (hhmm ? '<span class="nvp-wx-time">' + hhmm + ' 기준</span>' : '') +
+      (hhmm ? '<span class="nvp-wx-time">' + esc(L('wx.asOf', '{t} 기준', { t: hhmm })) + '</span>' : '') +
       '</div>' + wxSelHTML();
     wxBox.setAttribute('data-wx-ok', '1');
   }
-  function wxError(msg) {
+  function wxError(msg, key) {
     if (!wxBox) return;
+    wxLast = { mode: 'error', data: null, msg: msg || '', key: key || '' };
     wxBox.setAttribute('data-wx-ok', '0');
-    wxBox.innerHTML = '<button type="button" class="nvp-wx-err nvp-wx-retry" data-nvp-wx-retry>' + esc(msg || WX_ERR) + '</button>' + wxSelHTML();
+    wxBox.innerHTML = '<button type="button" class="nvp-wx-err nvp-wx-retry" data-nvp-wx-retry>' + esc(wxErrorText(msg, key)) + '</button>' + wxSelHTML();
   }
-  function wxLoading() {
+  function wxLoading(here) {
     if (!wxBox) return;
-    wxBox.innerHTML = '<span class="nvp-wx-load">날씨 불러오는 중…</span>' + wxSelHTML();
+    wxLast = { mode: 'loading', data: null, msg: here ? 'here' : '', key: '' };
+    wxBox.innerHTML = '<span class="nvp-wx-load">' + esc(here ? L('wx.hereLoading', '내 위치 확인 중…') : L('wx.loading', '날씨 불러오는 중…')) + '</span>' + wxSelHTML();
   }
+  function wxRerender() {
+    if (!wxBox) return;
+    if (wxLast.mode === 'data' && wxLast.data) wxRender(wxLast.data);
+    else if (wxLast.mode === 'error') wxError(wxLast.msg, wxLast.key);
+    else if (wxLast.mode === 'loading') wxLoading(wxLast.msg === 'here');
+  }
+  window.__nvWxRerender = wxRerender;
   function wxLoad(city) {
     if (!wxBox || !city) return;
     wxCity = city;
     var seq = ++wxSeq;
-    wxLoading();
+    wxLoading(false);
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon +
       '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
       '&timezone=Asia%2FSeoul&forecast_days=1';
@@ -944,20 +989,19 @@
       if (!t) return;
       if (t.hasAttribute('data-nvp-wx-retry')) { wxLoad(wxCity); return; }
       if (t.hasAttribute('data-nvp-wx-here')) {
-        if (!navigator.geolocation) { wxError('이 브라우저에서는 위치를 확인할 수 없어요 — 도시를 선택해 주세요'); return; }
+        if (!navigator.geolocation) { wxError('이 브라우저에서는 위치를 확인할 수 없어요 — 도시를 선택해 주세요', 'wx.errNoGeo'); return; }
         var ticket = ++wxSeq;
-        wxBox.innerHTML = '<span class="nvp-wx-load">내 위치 확인 중…</span>' + wxSelHTML();
+        wxLoading(true);
         navigator.geolocation.getCurrentPosition(function (pos) {
           if (ticket !== wxSeq) return;
           wxLoad({ id: 'here', name: '내 위치', lat: Math.round(pos.coords.latitude * 10000) / 10000, lon: Math.round(pos.coords.longitude * 10000) / 10000 });
         }, function () {
           if (ticket !== wxSeq) return;
-          wxError('위치를 확인할 수 없어요 — 도시를 선택해 주세요');
+          wxError('위치를 확인할 수 없어요 — 도시를 선택해 주세요', 'wx.errGeoFail');
         }, { timeout: 8000, maximumAge: 600000 });
       }
     });
   }
-
   /* ======================================================================
      8. 시작
      ====================================================================== */
@@ -970,6 +1014,7 @@
     bindGlobal();
     loadIndex().then(function () { if (S.open) render(); });
     wxInit();
+    document.addEventListener('normiv:langchange', function () { if (S.open) render(); if (window.__nvWxRerender) window.__nvWxRerender(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

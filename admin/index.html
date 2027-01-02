@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00645E">
+<title>노르미브 관리자 허브 (대외비)</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{--teal:#00645E;--teal-d:#00423E;--teal-m:#2E8B83;--teal-l:#8FC7C0;--teal-p:#EAF5F3;--ivory:#FBF8F0;--ivory2:#F3EDDD;--gold:#B8860B;--gold-d:#8A6410;--ink:#1B2A28;--muted:#5F6E6C;--hair:#D9E2E0;--red:#B03A2E;--redp:#FBEAE7;--white:#fff}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ivory);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+  button{font-family:inherit}
+  .hidden{display:none !important}
+  header.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;padding:11px 18px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.06em;font-size:14px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--teal-l);display:inline-block}
+  .brand .tag{font-weight:600;letter-spacing:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  #sessionBox{display:flex;align-items:center;gap:10px;font-size:12.5px}
+  #timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px}
+  #btnLogout{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+  #btnLogout:hover{background:rgba(255,255,255,.14)}
+  main{max-width:1060px;margin:0 auto;padding:22px 16px 60px}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:22px 22px 20px;box-shadow:0 2px 10px rgba(0,70,62,.05)}
+  /* 로그인 */
+  .login{max-width:430px;margin:7vh auto 0;border-top:4px solid var(--teal)}
+  .login h1{font-size:19px;margin:0 0 6px;color:var(--teal-d);letter-spacing:-.01em}
+  .login .muted{color:var(--muted);font-size:12.5px;margin:0 0 16px;line-height:1.55}
+  .login label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .pwrow{display:flex;gap:8px}
+  .pwrow input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #C9D6D3;border-radius:10px;font-size:16px;letter-spacing:.04em;background:#fff;color:var(--ink)}
+  .pwrow input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,100,94,.12)}
+  .pwrow button{flex:0 0 auto;border:1.5px solid #C9D6D3;background:#fff;border-radius:10px;padding:0 12px;font-size:12px;color:var(--muted);cursor:pointer}
+  #btnLogin{width:100%;margin-top:12px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+  #btnLogin:disabled{opacity:.6;cursor:default}
+  .msg{min-height:20px;margin:10px 0 0;font-size:12.5px;color:var(--red);white-space:pre-line}
+  .msg.ok{color:#156B44}
+  .crednote{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--hair);padding-top:10px}
+  /* 대시보드 */
+  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 2px 14px}
+  .hero h1{font-size:22px;margin:0;color:var(--teal-d);letter-spacing:-.02em}
+  .hero .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;color:var(--gold-d);background:#F7E7B5;border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  .kpi{background:#fff;border:1px solid #E2D9C2;border-top:3px solid var(--teal);border-radius:12px;padding:13px 10px 11px;text-align:center}
+  .kpi .l{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .kpi .v{font-size:23px;font-weight:800;color:var(--teal-d);letter-spacing:-.02em;margin:2px 0}
+  .kpi .s{font-size:10.5px;color:var(--muted)}
+  .kpi.gold{border-top-color:var(--gold)}
+  .strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .strip span{background:var(--teal-p);border:1px solid #B9D8D3;border-radius:8px;padding:5px 11px;font-size:12px;color:var(--teal-d)}
+  .strip b{font-weight:800}
+  .dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--teal-p);border:1px solid #B9D8D3;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .dl button{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .dl button.alt{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+  .dl button:disabled{opacity:.55;cursor:default}
+  #dlMsg{font-size:12px;color:var(--teal-d)}
+  section.blk{margin:20px 0 8px}
+  section.blk > h2{font-size:15.5px;color:var(--teal-d);margin:0 0 3px;letter-spacing:-.01em}
+  section.blk > .hint{font-size:12px;color:var(--muted);margin:0 0 9px}
+  .panel{background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th{background:var(--teal-d);color:#fff;font-weight:700;text-align:left;padding:8px 9px;font-size:12px;white-space:nowrap}
+  td{padding:8px 9px;border-top:1px solid var(--hair);vertical-align:middle}
+  tr:nth-child(even) td{background:var(--ivory)}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  td.c,th.c{text-align:center}
+  td.b{font-weight:700;color:var(--teal-d)}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* 월별 막대 */
+  .mbar{display:grid;grid-template-columns:40px 1fr 118px;gap:8px;align-items:center;padding:5px 10px;border-top:1px solid var(--hair);font-size:12px}
+  .mbar:first-child{border-top:0}
+  .mbar .mo{font-weight:700;color:var(--teal-d);text-align:center}
+  .mbar .track{position:relative;height:22px;background:#F1F5F4;border-radius:5px;overflow:hidden}
+  .mbar .b1{position:absolute;left:0;top:3px;height:7px;background:var(--teal);border-radius:3px}
+  .mbar .b2{position:absolute;left:0;top:12px;height:7px;background:var(--teal-l);border-radius:3px}
+  .mbar .num{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .mbar .num b{color:var(--teal-d)}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);padding:8px 10px;background:var(--ivory2)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--teal);margin-right:5px;vertical-align:-1px}
+  .sw.l{background:var(--teal-l)}
+  /* 목록 */
+  .list{padding:4px 0}
+  .item{display:flex;gap:10px;padding:8px 13px;border-top:1px solid var(--hair);font-size:12.8px}
+  .item:first-child{border-top:0}
+  .item .chk{flex:0 0 16px;color:var(--gold);font-weight:800}
+  .item .k{flex:0 0 120px;font-weight:700;color:var(--teal-d)}
+  .item .due{flex:0 0 88px;color:var(--muted);font-size:12px}
+  .notice{font-size:11.5px;color:var(--muted);margin:8px 2px 0}
+  .errbox{background:var(--redp);border:1px solid #EAC0B8;color:var(--red);border-radius:10px;padding:12px 14px;font-size:13px}
+  footer.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:26px}
+  @media (max-width:720px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .item{flex-wrap:wrap}
+    .item .k{flex-basis:100%}
+    .mbar{grid-template-columns:34px 1fr 104px}
+    main{padding:16px 12px 50px}
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="dot"></span>NORMI V<span class="tag">관리자 허브 · 대외비</span></div>
+  <div id="sessionBox" class="hidden"><span id="timer" title="세션 남은 시간">--:--</span><button id="btnLogout" type="button">잠금</button></div>
+</header>
+
+<main>
+  <!-- 로그인 -->
+  <section id="viewLogin" class="card login">
+    <h1>🔐 관리자 전용 · 2027 사업계획</h1>
+    <p class="muted">비밀번호는 Cloudflare Worker(서버)에서만 검증됩니다. 브라우저·코드·로그에 저장하지 않으며, 로그인하면 30분짜리 세션 토큰만 이 탭에 보관합니다.</p>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="pw">관리자 비밀번호</label>
+      <div class="pwrow">
+        <input id="pw" name="password" type="password" maxlength="256" autocomplete="current-password" placeholder="비밀번호 입력" required>
+        <button id="togglePw" type="button" aria-label="비밀번호 보기">보기</button>
+      </div>
+      <button id="btnLogin" type="submit">로그인</button>
+      <p id="loginMsg" class="msg" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="crednote">5회 연속 실패하면 이 IP는 15분간 잠깁니다. 검색엔진 수집 금지(noindex) · 사이트 어느 메뉴에도 링크하지 않습니다.</div>
+  </section>
+
+  <!-- 대시보드 -->
+  <section id="viewDash" class="hidden">
+    <div class="hero">
+      <div>
+        <h1 id="dashTitle">노르미브 2027 사업계획</h1>
+        <div class="sub" id="dashSub"></div>
+      </div>
+      <div><span class="badge">내부 자료 · 대외비</span></div>
+    </div>
+
+    <div id="kpis" class="kpis"></div>
+    <div id="strip" class="strip"></div>
+
+    <div class="dl">
+      <button type="button" id="btnXlsx">📊 사업계획 엑셀 (.xlsx) 다운로드</button>
+      <button type="button" id="btnPdf" class="alt">📄 요약 리포트 PDF 다운로드</button>
+      <span id="dlMsg"></span>
+    </div>
+
+    <div id="dashBody"></div>
+    <footer class="foot">노르미브(Normiv) 내부 자료 · 대외비 — 무단 배포 금지 · 서버 인증(Cloudflare Worker) 후 제공</footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // 관리자 허브 API Worker (공개 정보 — 비밀은 서버 Secret에만 있음)
+  var API_BASE = 'https://normiv-admin-api.globalbriefdaily1.workers.dev';
+  var TOKEN_KEY = 'normiv_admin_session_v1';
+
+  var token = null, expAt = 0, timerId = null, lockTimer = null, planData = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function pct(x) { return (Number(x || 0) * 100).toFixed(1) + '%'; }
+
+  /* ── 세션 ─────────────────────────────────────────────── */
+  function saveSession(t, expSec) {
+    token = t; expAt = expSec;
+    try { sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ t: t, exp: expSec })); } catch (e) {}
+  }
+  function clearSession() {
+    token = null; expAt = 0;
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+  function restoreSession() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+      if (o && o.t && o.exp && o.exp * 1000 > Date.now()) { token = o.t; expAt = o.exp; return true; }
+    } catch (e) {}
+    clearSession(); return false;
+  }
+  function tickTimer() {
+    var left = Math.max(0, expAt - Math.floor(Date.now() / 1000));
+    var m = Math.floor(left / 60), s = left % 60;
+    $('timer').textContent = '세션 ' + m + ':' + (s < 10 ? '0' : '') + s;
+    if (left <= 0) { clearSession(); showLogin('세션이 만료되었습니다. 다시 로그인해 주세요.'); }
+  }
+  function startTimer() {
+    if (timerId) clearInterval(timerId);
+    tickTimer(); timerId = setInterval(tickTimer, 1000);
+  }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers || {});
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    var res;
+    try {
+      res = await fetch(API_BASE + path, { method: opts.method || 'GET', headers: headers, body: opts.body, cache: 'no-store' });
+    } catch (e) {
+      throw new Error('network');
+    }
+    if (res.status === 401) {
+      clearSession();
+      showLogin('세션이 만료되었습니다. 다시 로그인해 주세요.');
+      throw new Error('unauthorized');
+    }
+    return res;
+  }
+
+  /* ── 화면 전환 ─────────────────────────────────────────── */
+  function showLogin(msg, ok) {
+    $('viewDash').classList.add('hidden');
+    $('viewLogin').classList.remove('hidden');
+    $('sessionBox').classList.add('hidden');
+    var m = $('loginMsg');
+    m.textContent = msg || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
+    if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+    $('btnLogin').disabled = false;
+    $('btnLogin').textContent = '로그인';
+  }
+  function showDash() {
+    $('viewLogin').classList.add('hidden');
+    $('viewDash').classList.remove('hidden');
+    $('sessionBox').classList.remove('hidden');
+    $('loginMsg').textContent = '';
+    startTimer();
+  }
+
+  /* ── 로그인 ───────────────────────────────────────────── */
+  $('loginForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var inp = $('pw');
+    var pw = inp.value;
+    inp.value = '';                       // 전송 즉시 입력칸 비움 (평문 잔존 방지)
+    if (!pw) { showLogin('비밀번호를 입력해 주세요.'); return; }
+    $('btnLogin').disabled = true; $('btnLogin').textContent = '확인 중…';
+    $('loginMsg').textContent = ''; $('loginMsg').className = 'msg';
+    var res, data = {};
+    try {
+      res = await fetch(API_BASE + '/api/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify({ password: pw })
+      });
+      data = await res.json().catch(function () { return {}; });
+    } catch (e) {
+      showLogin('서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    if (res.ok && data.ok && data.token) {
+      saveSession(data.token, data.exp);
+      showDash();
+      loadPlan();
+      return;
+    }
+    if (res.status === 429) {
+      var wait = Math.max(1, Number(data.retry_after || 60));
+      $('btnLogin').disabled = true;
+      $('loginMsg').textContent = '로그인 시도가 너무 많습니다. ' + Math.ceil(wait / 60) + '분 후 다시 시도해 주세요.';
+      lockTimer = setInterval(function () {
+        wait -= 1;
+        if (wait <= 0) { clearInterval(lockTimer); lockTimer = null; showLogin('다시 시도할 수 있습니다.', true); }
+        else { $('loginMsg').textContent = '로그인 시도가 너무 많습니다. ' + Math.ceil(wait / 60) + '분 후 다시 시도해 주세요.'; }
+      }, 1000);
+      return;
+    }
+    showLogin((data && data.message) || '비밀번호가 올바르지 않습니다.');
+  });
+
+  $('togglePw').addEventListener('click', function () {
+    var inp = $('pw');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('togglePw').textContent = show ? '숨기기' : '보기';
+    inp.focus();
+  });
+
+  $('btnLogout').addEventListener('click', async function () {
+    try { if (token) await fetch(API_BASE + '/api/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' }); } catch (e) {}
+    clearSession();
+    planData = null;
+    showLogin('잠갔습니다. 다시 열려면 비밀번호를 입력해 주세요.', true);
+  });
+
+  /* ── 다운로드 ─────────────────────────────────────────── */
+  async function dl(kind) {
+    var msg = $('dlMsg');
+    var btns = [$('btnXlsx'), $('btnPdf')];
+    btns.forEach(function (b) { b.disabled = true; });
+    msg.textContent = '내려받는 중…';
+    try {
+      var res = await api('/api/download/' + kind);
+      if (!res.ok) {
+        var e = await res.json().catch(function () { return {}; });
+        msg.textContent = (e && e.error === 'asset_not_uploaded') ? '아직 서버에 파일이 업로드되지 않았습니다.' : '다운로드 실패 (' + res.status + ')';
+        return;
+      }
+      var blob = await res.blob();
+      var name = kind === 'xlsx' ? 'normiv_2027_plan.xlsx' : 'normiv_2027_plan.pdf'; // 서버 Content-Disposition 의 실제 파일명으로 덮어씀
+      var cd = res.headers.get('Content-Disposition') || '';
+      var m = /filename\*=UTF-8''([^;]+)/i.exec(cd);
+      if (m) { try { name = decodeURIComponent(m[1]); } catch (err) {} }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      msg.textContent = '내려받음: ' + name + ' (' + fmt(Math.round(blob.size / 1024)) + ' KB)';
+    } catch (err) {
+      if (String(err && err.message) !== 'unauthorized') msg.textContent = '네트워크 오류로 다운로드하지 못했습니다.';
+    } finally {
+      btns.forEach(function (b) { b.disabled = false; });
+    }
+  }
+  $('btnXlsx').addEventListener('click', function () { dl('xlsx'); });
+  $('btnPdf').addEventListener('click', function () { dl('pdf'); });
+
+  /* ── 대시보드 렌더 ────────────────────────────────────── */
+  async function loadPlan() {
+    var body = $('dashBody');
+    body.innerHTML = '<div class="card">사업계획을 불러오는 중…</div>';
+    try {
+      var res = await api('/api/plan');
+      if (!res.ok) {
+        var e = await res.json().catch(function () { return {}; });
+        body.innerHTML = '<div class="errbox">사업계획 데이터를 불러오지 못했습니다. (' + esc((e && e.error) || res.status) + ')</div>';
+        return;
+      }
+      planData = await res.json();
+      renderPlan(planData);
+    } catch (err) {
+      if (String(err && err.message) !== 'unauthorized') body.innerHTML = '<div class="errbox">서버에 연결할 수 없습니다.</div>';
+    }
+  }
+
+  function renderPlan(p) {
+    var income = Number(p.current_income || 0);
+    var target = Number(p.annual_target || 0);
+    var pipe = Number(p.annual_pipeline || 0);
+    var prog = target ? income / target : 0;
+    var pipeProg = pipe ? income / pipe : 0;
+
+    $('dashTitle').textContent = (p.title || '노르미브 2027 사업계획') + ' — 대시보드';
+    $('dashSub').textContent = (p.subtitle || '') + ' · 기준일 ' + (p.as_of || '') + (p.updated_at ? ' · 데이터 갱신 ' + p.updated_at.slice(0, 10) : '') + ' · 금액 단위: 만 원';
+
+    $('kpis').innerHTML = [
+      ['연간 매출 목표', fmt(target) + '만 원', '월별 목표 합계', ''],
+      ['3배수 파이프라인', fmt(pipe) + '만 원', '수주 전환율 33% 가정 · 연 목표 × 3', ''],
+      ['현재 실입금', fmt(income) + '만 원', '누적 입금 실측', 'gold'],
+      ['현재 진행률', pct(prog), '3배수 대비 ' + pct(pipeProg), 'gold']
+    ].map(function (k) {
+      return '<div class="kpi ' + k[3] + '"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div><div class="s">' + esc(k[2]) + '</div></div>';
+    }).join('');
+
+    var jan = (p.monthly && p.monthly[0]) || { target: 0, pipeline: 0 };
+    $('strip').innerHTML = [
+      '<span>잔여 목표 <b>' + fmt(target - income) + '만 원</b></span>',
+      '<span>잔여 파이프라인 <b>' + fmt(pipe - income) + '만 원</b></span>',
+      '<span>잔여 월평균 필요액 <b>' + fmt(Math.round((target - income) / 12)) + '만 원</b></span>',
+      '<span>1월 목표 <b>' + fmt(jan.target) + '만 원</b> · 3배수 <b>' + fmt(jan.pipeline) + '만 원</b></span>'
+    ].join('');
+
+    var html = '';
+
+    // 월별 막대
+    var maxV = 1;
+    (p.monthly || []).forEach(function (m) { maxV = Math.max(maxV, m.pipeline || 0); });
+    html += '<section class="blk"><h2>① 2027년 월별 매출 목표 · 3배수 파이프라인</h2>' +
+      '<p class="hint">실측 실적 입력·달성률 자동 계산은 엑셀(02_월별_분기별_계획실적)에서 합니다. 아래는 서버의 최신 계획 데이터입니다.</p>' +
+      '<div class="panel"><div class="legend"><span><i class="sw"></i>매출 목표</span><span><i class="sw l"></i>3배수 파이프라인</span><span>막대 길이 = 3배수 최대값(1,650만 원) 기준</span></div>';
+    (p.monthly || []).forEach(function (m) {
+      var w1 = Math.max(1.5, (m.target / maxV) * 100), w2 = Math.max(2.5, (m.pipeline / maxV) * 100);
+      html += '<div class="mbar"><div class="mo">' + esc(m.month) + '</div>' +
+        '<div class="track" title="' + esc(m.month) + ' 목표 ' + fmt(m.target) + '만 · 3배수 ' + fmt(m.pipeline) + '만">' +
+        '<div class="b1" style="width:' + w1.toFixed(1) + '%"></div><div class="b2" style="width:' + w2.toFixed(1) + '%"></div></div>' +
+        '<div class="num"><b>' + fmt(m.target) + '</b> / ' + fmt(m.pipeline) + '만</div></div>';
+    });
+    html += '</div></section>';
+
+    // 분기 요약
+    html += '<section class="blk"><h2>② 분기별 요약 (Q1~Q4)</h2><div class="panel tblwrap"><table><thead><tr>' +
+      '<th>분기</th><th class="r">매출 목표</th><th class="r">3배수</th><th class="r">연간 비중</th><th class="r">누적 목표</th><th>핵심 단계</th></tr></thead><tbody>';
+    (p.quarters || []).forEach(function (q) {
+      html += '<tr><td class="b">' + esc(q.label) + '</td><td class="r">' + fmt(q.target) + '만 원</td><td class="r">' + fmt(q.pipeline) + '만 원</td>' +
+        '<td class="r">' + pct(q.share) + '</td><td class="r">' + fmt(q.cum_target) + '만 원</td><td>' + esc(q.stage) + '</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+
+    // 포트폴리오
+    html += '<section class="blk"><h2>③ 4대 수익원 포트폴리오</h2><div class="panel tblwrap"><table><thead><tr>' +
+      '<th>수익 축</th><th>주요 채널</th><th class="r">연 목표</th><th class="r">비중</th><th class="r">3배수</th><th class="r">가정 단가</th><th class="r">필요 건수</th></tr></thead><tbody>';
+    (p.portfolio || []).forEach(function (x) {
+      html += '<tr><td class="b">' + esc(x.name) + '</td><td>' + esc(x.channel) + '</td><td class="r">' + fmt(x.target) + '만 원</td>' +
+        '<td class="r">' + pct(x.share) + '</td><td class="r">' + fmt(x.pipeline) + '만 원</td><td class="r">' + fmt(x.unit_price) + '원</td>' +
+        '<td class="r">' + fmt(x.need_count) + '건</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+
+    // 조직
+    html += '<section class="blk"><h2>④ 조직 구성 및 R&amp;R</h2><div class="panel tblwrap"><table><thead><tr>' +
+      '<th>직책</th><th>담당</th><th>핵심 책임</th></tr></thead><tbody>';
+    (p.org || []).forEach(function (o) {
+      html += '<tr><td class="b">' + esc(o.role) + '</td><td><b>' + esc(o.who) + '</b></td><td>' + esc(o.duty) + '</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+
+    // 체크리스트
+    html += '<section class="blk"><h2>⑤ 사업자등록·운영 체크리스트</h2><div class="panel list">';
+    (p.checklist || []).forEach(function (c) {
+      html += '<div class="item"><span class="chk">□</span><span class="due">' + esc(c.due) + '</span><span>' + esc(c.item) + '</span></div>';
+    });
+    html += '</div></section>';
+
+    // 리스크 게이트
+    html += '<section class="blk"><h2>⑥ 리스크 게이트 (중단·전환 기준)</h2><div class="panel tblwrap"><table><thead><tr>' +
+      '<th>구분</th><th>기준</th><th>대응</th><th>담당</th></tr></thead><tbody>';
+    (p.risk_gates || []).forEach(function (g) {
+      html += '<tr><td class="b">' + esc(g.kind) + '</td><td>' + esc(g.rule) + '</td><td>' + esc(g.action) + '</td><td class="c">' + esc(g.owner) + '</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+
+    // 출발선
+    html += '<section class="blk"><h2>⑦ 출발선 (실측 기준)</h2><div class="panel list">';
+    (p.baseline || []).forEach(function (b) {
+      html += '<div class="item"><span class="k">' + esc(b.k) + '</span><span>' + esc(b.v) + '</span></div>';
+    });
+    html += '</div></section>';
+
+    if (p.principles) html += '<p class="notice">핵심 원칙 — ' + esc(p.principles) + '</p>';
+    html += '<p class="notice">※ 위 수치는 2027-01-01 사업계획서 원문의 목표치·역산 모델입니다. 분기말 실측값으로 재산정합니다.</p>';
+
+    $('dashBody').innerHTML = html;
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────── */
+  (async function boot() {
+    if (restoreSession()) {
+      try {
+        var res = await fetch(API_BASE + '/api/session', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' });
+        if (res.ok) { showDash(); loadPlan(); return; }
+      } catch (e) {}
+      clearSession();
+    }
+    showLogin('');
+  })();
+})();
+</script>
+</body>
+</html>

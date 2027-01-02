@@ -3,3 +3,7 @@ Allow: /
 
 # NORMIV · 노르미브 — Official Web Hub
 Sitemap: https://normiv.pages.dev/sitemap.xml
+
+# 관리자 허브(검색 비공개)
+User-agent: *
+Disallow: /admin

@@ -103,16 +103,18 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
   .card-d{font-size:12px}
 }
 </style>
+<link rel="stylesheet" href="/i18n.css">
 </head>
 <body>
 <div class="shell">
-  <header class="appbar">
-    <a class="brand" href="/app/" aria-label="노르미브 앱 홈">
+  <header class="appbar appbar--i18n">
+    <a class="brand" href="/app/" aria-label="노르미브 앱 홈" data-i18n-aria="app.homeAria">
       <img src="/icons/icon-192.png" alt="" width="26" height="26">
       <span class="brand-word">NORMIV</span>
     </a>
     <span></span>
-    <a class="home-link" href="/app/">앱 홈</a>
+    <div class="nv-lang" data-nv-lang="appbar"></div>
+    <a class="home-link" href="/app/" data-i18n="app.home">앱 홈</a>
   </header>
 
   <div class="nvp-compact" data-nvp-compact></div>
@@ -120,57 +122,57 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
   <main>
     <header class="page-head">
       <p class="eyebrow">FREE TOOLS</p>
-      <h1>무료 도구</h1>
-      <p class="lead">설치 없이 바로 쓰는 계산기·판별기 6종. 모두 무료입니다.</p>
+      <h1 data-i18n="tools.title">무료 도구</h1>
+      <p class="lead" data-i18n="tools.lead">설치 없이 바로 쓰는 계산기·판별기 6종. 모두 무료입니다.</p>
     </header>
 
     <section class="sec" aria-labelledby="in-tools">
       <div class="sec-head">
-        <h2 class="sec-t" id="in-tools">노르미브에서 바로 쓰는 도구</h2>
-        <span class="sec-note">무료 4종</span>
+        <h2 class="sec-t" id="in-tools" data-i18n="tools.in.title">노르미브에서 바로 쓰는 도구</h2>
+        <span class="sec-note" data-i18n="tools.in.note">무료 4종</span>
       </div>
       <div class="cards">
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">주휴수당 계산기</h3>
-            <span class="badge">무료</span>
+            <h3 class="card-t" data-i18n="tool.holiday.title">주휴수당 계산기</h3>
+            <span class="badge" data-i18n="tool.badge.free">무료</span>
           </div>
-          <p class="card-d">주 소정근로시간과 시급으로 2026·2027년 최저임금 기준 주휴수당을 계산합니다. 4주 평균 15시간·개근·주 40시간 상한.</p>
+          <p class="card-d" data-i18n="tools.holiday.desc">주 소정근로시간과 시급으로 2026·2027년 최저임금 기준 주휴수당을 계산합니다. 4주 평균 15시간·개근·주 40시간 상한.</p>
           <div class="card-act">
-            <a class="btn" href="/tools/weekly-holiday-pay/">계산기 열기 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/tools/weekly-holiday-pay/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">월세 세액공제 계산기</h3>
-            <span class="badge">무료</span>
+            <h3 class="card-t" data-i18n="tool.rent.title">월세 세액공제 계산기</h3>
+            <span class="badge" data-i18n="tool.badge.free">무료</span>
           </div>
-          <p class="card-d">총급여와 연간 월세액으로 2026·2027년 귀속 월세 세액공제액을 확정 기준으로 계산합니다.</p>
+          <p class="card-d" data-i18n="tools.rent.desc">총급여와 연간 월세액으로 2026·2027년 귀속 월세 세액공제액을 확정 기준으로 계산합니다.</p>
           <div class="card-act">
-            <a class="btn" href="/tools/rent-tax-credit/">계산기 열기 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/tools/rent-tax-credit/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">연말정산 공제 누락 점검 체크리스트</h3>
-            <span class="badge">무료</span>
+            <h3 class="card-t" data-i18n="tool.yearend.title">연말정산 공제 누락 점검 체크리스트</h3>
+            <span class="badge" data-i18n="tool.badge.free">무료</span>
           </div>
-          <p class="card-d">11문항으로 빠뜨린 공제를 점검하고 필요 서류를 정리합니다. 복사·인쇄용 요약표 포함.</p>
+          <p class="card-d" data-i18n="tools.yearend.desc">11문항으로 빠뜨린 공제를 점검하고 필요 서류를 정리합니다. 복사·인쇄용 요약표 포함.</p>
           <div class="card-act">
-            <a class="btn" href="/tools/year-end-deduction-check/">점검 시작 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/tools/year-end-deduction-check/"><span data-i18n="tool.btn.checklist">점검 시작</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">보조배터리 Wh·기내반입 판별기</h3>
-            <span class="badge">무료</span>
+            <h3 class="card-t" data-i18n="tool.powerbank.title">보조배터리 Wh·기내반입 판별기</h3>
+            <span class="badge" data-i18n="tool.badge.free">무료</span>
           </div>
-          <p class="card-d">mAh·전압으로 Wh를 계산해 100Wh 기준 기내 반입 가능 여부를 확인합니다. 한국·미국·일본·EU 규정.</p>
+          <p class="card-d" data-i18n="tools.powerbank.desc">mAh·전압으로 Wh를 계산해 100Wh 기준 기내 반입 가능 여부를 확인합니다. 한국·미국·일본·EU 규정.</p>
           <div class="card-act">
-            <a class="btn" href="/tools/powerbank-check/">판별기 열기 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/tools/powerbank-check/"><span data-i18n="tool.btn.powerbank">판별기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -178,31 +180,31 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
 
     <section class="sec" aria-labelledby="out-tools">
       <div class="sec-head">
-        <h2 class="sec-t" id="out-tools">함께 쓰는 무료 도구</h2>
-        <span class="sec-note">새 창에서 열림</span>
+        <h2 class="sec-t" id="out-tools" data-i18n="tools.out.title">함께 쓰는 무료 도구</h2>
+        <span class="sec-note" data-i18n="tools.out.note">새 창에서 열림</span>
       </div>
       <div class="cards">
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">정산하는 날</h3>
-            <span class="badge badge-gold">무료 · 새 창</span>
+            <h3 class="card-t" data-i18n="tool.jeongsan.title">정산하는 날</h3>
+            <span class="badge badge-gold" data-i18n="tools.jeongsan.badge">무료 · 새 창</span>
           </div>
-          <p class="card-d">입금일·정산일을 한눈에 관리하는 무료 정산 캘린더. 프리랜서·개인사업자용.</p>
+          <p class="card-d" data-i18n="hub.tool.jeongsan.desc">입금일·정산일을 한눈에 관리하는 무료 정산 캘린더. 프리랜서·개인사업자용.</p>
           <div class="card-act">
-            <a class="btn" href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">바로 열기 <span aria-hidden="true">→</span></a>
-            <span class="note">새 창에서 열려요</span>
+            <a class="btn" href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener"><span data-i18n="tool.btn.open">바로 열기</span> <span aria-hidden="true">→</span></a>
+            <span class="note" data-i18n="tool.note.newWindowOpens">새 창에서 열려요</span>
           </div>
         </article>
 
         <article class="card">
           <div class="card-top">
-            <h3 class="card-t">Invoice Chaser</h3>
-            <span class="badge badge-gold">무료 · 글로벌 · 새 창</span>
+            <h3 class="card-t" data-i18n="tool.invoice.title">Invoice Chaser</h3>
+            <span class="badge badge-gold" data-i18n="tools.invoice.badge">무료 · 글로벌 · 새 창</span>
           </div>
-          <p class="card-d">미수금 인보이스를 추적하고 지급 독촉 메일을 써 주는 무료 영문 도구.</p>
+          <p class="card-d" data-i18n="tools.invoice.desc">미수금 인보이스를 추적하고 지급 독촉 메일을 써 주는 무료 영문 도구.</p>
           <div class="card-act">
-            <a class="btn" href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">바로 열기 <span aria-hidden="true">→</span></a>
-            <span class="note">새 창에서 열려요</span>
+            <a class="btn" href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener"><span data-i18n="tool.btn.open">바로 열기</span> <span aria-hidden="true">→</span></a>
+            <span class="note" data-i18n="tool.note.newWindowOpens">새 창에서 열려요</span>
           </div>
         </article>
       </div>
@@ -211,15 +213,16 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
     <a class="store-cta" href="/store/">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1.1 12.2H4.7L5.8 8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>
       <span class="store-cta-tx">
-        <span class="store-cta-t">엑셀로 더 편하게 — 급여대장·연말정산 템플릿</span>
-        <span class="store-cta-d">스토어에서 실무 템플릿 모아보기</span>
+        <span class="store-cta-t" data-i18n="tools.storeCta.t">엑셀로 더 편하게 — 급여대장·연말정산 템플릿</span>
+        <span class="store-cta-d" data-i18n="tools.storeCta.d">스토어에서 실무 템플릿 모아보기</span>
       </span>
       <span class="store-cta-go" aria-hidden="true">→</span>
     </a>
 
-    <p class="foot">NORMIV · 노르미브<br>일상을 돕는 실용 도구</p>
+    <p class="foot" data-i18n-html="foot.tagline">NORMIV · 노르미브<br>일상을 돕는 실용 도구</p>
   </main>
 </div>
+<script src="/i18n.js" defer></script>
 <script src="/pwa.js" defer></script>
 <script src="/search.js" defer></script>
 </body>

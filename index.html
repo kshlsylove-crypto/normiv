@@ -13,6 +13,8 @@
 <link rel="alternate" hreflang="ko" href="https://normiv.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://normiv.pages.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://normiv.pages.dev/">
+<link rel="alternate" hreflang="ja" href="https://normiv.pages.dev/?lang=ja">
+<link rel="alternate" hreflang="zh" href="https://normiv.pages.dev/?lang=zh">
 <link rel="sitemap" type="application/xml" href="https://normiv.pages.dev/sitemap.xml">
 <link rel="alternate" type="application/pdf" hreflang="ko" title="노르미브(Normiv) 공식 회사소개서 (국문)" href="https://normiv.pages.dev/normiv_company_profile_ko.pdf">
 <link rel="alternate" type="application/pdf" hreflang="en" title="Normiv Official Company Profile (EN)" href="https://normiv.pages.dev/normiv_company_profile_en.pdf">
@@ -50,6 +52,7 @@
 <link rel="stylesheet" href="styles.css">
 
 <script type="application/ld+json">
+
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -73,7 +76,9 @@
       "description": "노르미브(Normiv)는 기준(Norm)과 실행(Execution)을 결합한 디지털 솔루션 스튜디오입니다. 엑셀·데이터 자동화 및 대시보드, PDF·Word·HWPX 문서 변환·편집, 무료 웹 도구·디지털 템플릿, 실용 정보 미디어·리서치를 제공합니다.",
       "knowsLanguage": [
         "ko",
-        "en"
+        "en",
+        "ja",
+        "zh"
       ],
       "sameAs": [
         "https://www.youtube.com/@normivdaily",
@@ -108,7 +113,9 @@
         "https://normiv.pages.dev/tools/powerbank-check/",
         "https://normiv.pages.dev/tools/rent-tax-credit/",
         "https://normiv.pages.dev/tools/year-end-deduction-check/",
-        "https://normiv.pages.dev/tools/weekly-holiday-pay/"
+        "https://normiv.pages.dev/tools/weekly-holiday-pay/",
+        "https://x.com/normiv_co",
+        "https://www.pinterest.com/normiv_co/"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -143,7 +150,42 @@
             }
           }
         ]
-      }
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "globalbriefdaily1@gmail.com",
+          "availableLanguage": [
+            "ko",
+            "en",
+            "ja",
+            "zh"
+          ]
+        }
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "무료 웹 도구 4종 (주휴수당·월세 세액공제·연말정산 공제 점검·보조배터리 100Wh 판별기)",
+            "url": "https://normiv.pages.dev/tools/"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "노르미브 뉴스 — 공식 출처 Q&A 주간지",
+            "url": "https://normiv.pages.dev/news/"
+          }
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -152,7 +194,9 @@
       "name": "노르미브 (Normiv) — AI · 업무 자동화 · 데이터 솔루션",
       "inLanguage": [
         "ko",
-        "en"
+        "en",
+        "ja",
+        "zh"
       ],
       "publisher": {
         "@id": "https://normiv.pages.dev/#organization"
@@ -174,40 +218,42 @@
     }
   ]
 }
+
 </script>
+<link rel="stylesheet" href="/i18n.css">
 </head>
 
 <body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<a class="skip-link" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
 
 <a class="news-bar" href="news/"><span class="news-bar-label">NORMIV NEWS · Vol. 06</span><span class="news-bar-txt">오늘부터 고용보험 월 보수 80만 원·주휴수당 포함 실효 시급 12,840원·1월 4대보험 요율(국민연금 10.0%·장기요양 13.90%·실업급여 2.0%) · 2027.01.01</span><span class="news-bar-go">바로 보기 →</span></a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="노르미브(Normiv) 홈으로">
+    <a class="brand" href="#top" aria-label="노르미브(Normiv) 홈으로" data-i18n-aria="brand.homeAria">
       <img src="normiv_avatar_2_ivory.png" alt="노르미브(Normiv) N 로고" width="34" height="34">
       <span>
         <span class="brand-name">NORMIV</span>
         <span class="brand-ko">노르미브</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="주요 섹션">
-      <a href="#divisions">그룹 소개</a>
-      <a href="#solutions">솔루션</a>
-      <a href="#tools">무료 도구</a>
-      <a href="news/" class="nav-news" title="노르미브 뉴스 (Vol. 06)">뉴스</a>
-      <a href="entertainment/" class="nav-ent" title="노르미브 엔터테인먼트">엔터</a>
-      <a href="#contact">문의</a>
+    <nav class="nav-links" aria-label="주요 섹션" data-i18n-aria="nav.aria">
+      <a href="#divisions" data-i18n="nav.divisions">그룹 소개</a>
+      <a href="#solutions" data-i18n="nav.solutions">솔루션</a>
+      <a href="#tools" data-i18n="nav.tools">무료 도구</a>
+      <a href="news/" class="nav-news" title="노르미브 뉴스 (Vol. 06)" data-i18n="nav.news" data-i18n-title="nav.newsTitle">뉴스</a>
+      <a href="entertainment/" class="nav-ent" title="노르미브 엔터테인먼트" data-i18n="nav.ent" data-i18n-title="nav.entTitle">엔터</a>
+      <a href="#contact" data-i18n="nav.contact">문의</a>
     </nav>
     <div class="header-right">
-      <nav class="lang-switch" aria-label="언어 선택"><span class="is-current" aria-current="page">KO</span><span aria-hidden="true">|</span><a href="./en/" hreflang="en" lang="en">EN</a></nav>
-      <a class="header-cta" href="normiv_company_profile_ko.pdf" download><span class="hc-long">회사소개서 </span>PDF ↓</a>
+      <div class="nv-lang" data-nv-lang="header"></div>
+      <a class="header-cta" href="normiv_company_profile_ko.pdf" download data-i18n-html="header.profile"><span class="hc-long">회사소개서 </span>PDF ↓</a>
       <button type="button" class="header-cta is-install" data-nv-install aria-label="앱 설치"><svg class="nv-install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg><span class="nv-install-tx">앱 설치</span></button>
     </div>
   </div>
   <div class="mobile-quicknav-bar">
-  <nav class="mobile-quicknav wrap" aria-label="모바일 빠른 메뉴">
-    <a href="#divisions">그룹</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions">솔루션</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools">무료 도구</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="news/">뉴스</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="entertainment/">엔터</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact">문의</a>
+  <nav class="mobile-quicknav wrap" aria-label="모바일 빠른 메뉴" data-i18n-aria="quick.aria">
+    <a href="#divisions" data-i18n="quick.divisions">그룹</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions" data-i18n="quick.solutions">솔루션</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools" data-i18n="quick.tools">무료 도구</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="news/" data-i18n="quick.news">뉴스</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="entertainment/" data-i18n="quick.ent">엔터</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact" data-i18n="quick.contact">문의</a>
   </nav>
 </div>
 </header>
@@ -215,39 +261,39 @@
 <main id="main">
 
   <!-- ================= v36 포털형 통합검색 · 날씨 · 바로가기 ================= -->
-  <section class="nv-portal" id="nvPortal" data-nvp-variant="hub" aria-label="노르미브 통합 검색">
+  <section class="nv-portal" id="nvPortal" data-nvp-variant="hub" aria-label="노르미브 통합 검색" data-i18n-aria="portal.aria">
     <div class="wrap">
       <div class="nvp-inner">
         <div class="nvp-wx" data-nvp-weather aria-live="polite"><span class="nvp-wx-load">날씨 불러오는 중…</span></div>
         <div class="nvp-wrap" data-nvp-wrap>
           <form class="nvp-form" data-nvp-form role="search" action="/news/" method="get" autocomplete="off">
             <svg class="nvp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.7 4.7"/></svg>
-            <input class="nvp-input" data-nvp-input type="search" name="q" placeholder="무엇을 찾으세요? 예: 주휴수당, 고용보험 80만원, 엑셀 자동화" aria-label="노르미브 통합 검색" aria-controls="nvpPanel" aria-expanded="false" enterkeyhint="search">
-            <button class="nvp-submit" type="submit">검색</button>
+            <input class="nvp-input" data-nvp-input type="search" name="q" placeholder="무엇을 찾으세요? 예: 주휴수당, 고용보험 80만원, 엑셀 자동화" aria-label="노르미브 통합 검색" aria-controls="nvpPanel" aria-expanded="false" enterkeyhint="search" data-i18n-placeholder="portal.placeholder" data-i18n-aria="portal.aria">
+            <button class="nvp-submit" type="submit" data-i18n="search.submit">검색</button>
           </form>
-          <div class="nvp-panel" id="nvpPanel" data-nvp-panel role="region" aria-label="검색 결과" hidden></div>
+          <div class="nvp-panel" id="nvpPanel" data-nvp-panel role="region" aria-label="검색 결과" hidden data-i18n-aria="search.resultsAria"></div>
         </div>
-        <div class="nvp-chips" data-nvp-chips role="group" aria-label="인기 검색어">
-          <span class="nvp-chips-lb">인기</span>
-          <button type="button" class="nvp-chip" data-nvp-q="주휴수당">주휴수당</button>
-          <button type="button" class="nvp-chip" data-nvp-q="고용보험 80만원">고용보험 80만원</button>
-          <button type="button" class="nvp-chip" data-nvp-q="연말정산">연말정산</button>
-          <button type="button" class="nvp-chip" data-nvp-q="월세 세액공제">월세 세액공제</button>
-          <button type="button" class="nvp-chip" data-nvp-q="보조배터리 100Wh">보조배터리 100Wh</button>
-          <button type="button" class="nvp-chip" data-nvp-q="오늘의 운세">오늘의 운세</button>
+        <div class="nvp-chips" data-nvp-chips role="group" aria-label="인기 검색어" data-i18n-aria="search.chipsAria">
+          <span class="nvp-chips-lb" data-i18n="search.chipsLabel">인기</span>
+          <button type="button" class="nvp-chip" data-nvp-q="주휴수당"><span data-i18n="search.popular.0">주휴수당</span></button>
+          <button type="button" class="nvp-chip" data-nvp-q="고용보험 80만원"><span data-i18n="search.popular.1">고용보험 80만원</span></button>
+          <button type="button" class="nvp-chip" data-nvp-q="연말정산"><span data-i18n="search.popular.2">연말정산</span></button>
+          <button type="button" class="nvp-chip" data-nvp-q="월세 세액공제"><span data-i18n="search.popular.3">월세 세액공제</span></button>
+          <button type="button" class="nvp-chip" data-nvp-q="보조배터리 100Wh"><span data-i18n="search.popular.4">보조배터리 100Wh</span></button>
+          <button type="button" class="nvp-chip" data-nvp-q="오늘의 운세"><span data-i18n="search.popular.5">오늘의 운세</span></button>
         </div>
-        <ul class="nvp-value" aria-label="왜 노르미브인가">
-          <li><strong>광고 없는 3초 답</strong><span>블로그 광고·낚시 없이 공식 법령·기관 근거만</span></li>
-          <li><strong>검색 → 바로 계산</strong><span>뉴스 해설과 무료 계산기·실무 템플릿을 한 번에</span></li>
-          <li><strong>가입·비용 0원</strong><span>로그인 없이 즉시 사용, 필요 시 홈 화면 1초 설치</span></li>
+        <ul class="nvp-value" aria-label="왜 노르미브인가" data-i18n-aria="portal.valueAria">
+          <li><strong data-i18n="portal.value1.t">광고 없는 3초 답</strong><span data-i18n="portal.value1.d">블로그 광고·낚시 없이 공식 법령·기관 근거만</span></li>
+          <li><strong data-i18n="portal.value2.t">검색 → 바로 계산</strong><span data-i18n="portal.value2.d">뉴스 해설과 무료 계산기·실무 템플릿을 한 번에</span></li>
+          <li><strong data-i18n="portal.value3.t">가입·비용 0원</strong><span data-i18n="portal.value3.d">로그인 없이 즉시 사용, 필요 시 홈 화면 1초 설치</span></li>
         </ul>
-        <nav class="nvp-dock" aria-label="메일 · 자주 쓰는 포털 바로가기">
-          <span class="nvp-dock-lb">메일·포털</span>
+        <nav class="nvp-dock" aria-label="메일 · 자주 쓰는 포털 바로가기" data-i18n-aria="portal.dockAria">
+          <span class="nvp-dock-lb" data-i18n="portal.dockLabel">메일·포털</span>
           <a href="https://mail.google.com" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-gmail" aria-hidden="true">G</span>Gmail</a>
-          <a href="https://mail.naver.com" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-naver" aria-hidden="true">N</span>네이버 메일</a>
-          <a href="https://mail.daum.net" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-daum" aria-hidden="true">D</span>다음 메일</a>
-          <a href="https://www.gov.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-gov" aria-hidden="true">정</span>정부24</a>
-          <a href="https://www.hometax.go.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-ht" aria-hidden="true">홈</span>홈택스</a>
+          <a href="https://mail.naver.com" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-naver" aria-hidden="true">N</span><span data-i18n="portal.dock.naver">네이버 메일</span></a>
+          <a href="https://mail.daum.net" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-daum" aria-hidden="true">D</span><span data-i18n="portal.dock.daum">다음 메일</span></a>
+          <a href="https://www.gov.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-gov" aria-hidden="true">정</span><span data-i18n="portal.dock.gov">정부24</span></a>
+          <a href="https://www.hometax.go.kr" target="_blank" rel="noopener"><span class="nvp-dock-ico nvp-d-ht" aria-hidden="true">홈</span><span data-i18n="portal.dock.hometax">홈택스</span></a>
         </nav>
       </div>
     </div>
@@ -262,35 +308,35 @@
           <img src="normiv_avatar_2_ivory.png" alt="" width="46" height="46">
           <span>
             <span class="hb-name">NORMIV</span>
-            <span class="hb-ko">노르미브 · 디지털 솔루션 스튜디오</span>
+            <span class="hb-ko" data-i18n="brand.studio">노르미브 · 디지털 솔루션 스튜디오</span>
           </span>
         </a>
-        <p class="hero-eyebrow">공식 회사소개서 · 2026</p>
-        <h1 id="hero-title">기업 수준의 AI,<br>자동화·데이터 <em>솔루션</em></h1>
-        <p class="hero-ko">복잡한 반복 업무를 구조화하고 자동화해, 시간과 정확도를 돌려드립니다.</p>
-        <p class="hero-sub">노르미브(Normiv)는 기준(Norm)과 실행(Execution)을 결합한 디지털 솔루션 스튜디오입니다. 엑셀·데이터 자동화, 문서 변환, 무료 웹 도구, 실용 정보 미디어의 네 부문을 하나의 체계로 운영합니다.</p>
+        <p class="hero-eyebrow" data-i18n="hero.kicker">공식 회사소개서 · 2026</p>
+        <h1 id="hero-title" data-i18n-html="hero.title">기업 수준의 AI,<br>자동화·데이터 <em>솔루션</em></h1>
+        <p class="hero-ko" data-i18n="hero.ko">복잡한 반복 업무를 구조화하고 자동화해, 시간과 정확도를 돌려드립니다.</p>
+        <p class="hero-sub" data-i18n="hero.sub">노르미브(Normiv)는 기준(Norm)과 실행(Execution)을 결합한 디지털 솔루션 스튜디오입니다. 엑셀·데이터 자동화, 문서 변환, 무료 웹 도구, 실용 정보 미디어의 네 부문을 하나의 체계로 운영합니다.</p>
         <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-nv-install><svg class="nv-install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;flex:none"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg><span class="nv-install-tx">앱 설치</span></button>
-            <a class="btn btn-ghost" href="normiv_company_profile_ko.pdf" download>회사소개서 국문 PDF 다운로드 <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="normiv_company_profile_en.pdf" download>Company Profile (EN) PDF <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="mailto:globalbriefdaily1@gmail.com?subject=%EB%85%B8%EB%A5%B4%EB%AF%B8%EB%B8%8C%20%EB%A7%9E%EC%B6%A4%20%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98">맞춤 작업 문의 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="normiv_company_profile_ko.pdf" download data-i18n-html="hero.pdfKo">회사소개서 국문 PDF 다운로드 <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="normiv_company_profile_en.pdf" download data-i18n-html="hero.pdfEn">Company Profile (EN) PDF <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="mailto:globalbriefdaily1@gmail.com?subject=%EB%85%B8%EB%A5%B4%EB%AF%B8%EB%B8%8C%20%EB%A7%9E%EC%B6%A4%20%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98" data-i18n-html="hero.inquiry">맞춤 작업 문의 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-facts" role="list" aria-label="한눈에 보는 노르미브">
-          <div role="listitem"><strong>03</strong><span>그룹 부문</span></div>
-          <div role="listitem"><strong>06</strong><span>무료 웹 도구</span></div>
-          <div role="listitem"><strong>06</strong><span>글로벌 템플릿</span></div>
-          <div role="listitem"><strong>10</strong><span>크몽 서비스</span></div>
+        <div class="hero-facts" role="list" aria-label="한눈에 보는 노르미브" data-i18n-aria="hero.factsAria">
+          <div role="listitem"><strong>03</strong><span data-i18n="hero.fact1">그룹 부문</span></div>
+          <div role="listitem"><strong>06</strong><span data-i18n="hero.fact2">무료 웹 도구</span></div>
+          <div role="listitem"><strong>06</strong><span data-i18n="hero.fact3">글로벌 템플릿</span></div>
+          <div role="listitem"><strong>10</strong><span data-i18n="hero.fact4">크몽 서비스</span></div>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="공식 회사소개서">
+      <aside class="hero-card" aria-label="공식 회사소개서" data-i18n-aria="hero.cardAria">
         <img class="hc-logo" src="normiv_avatar_2_ivory.png" alt="" width="74" height="74">
-        <p class="hc-kicker">공식 회사소개서 · 2026</p>
-        <p class="hc-title">노르미브 · NORMIV</p>
-        <p class="hc-sub">AI · 업무 자동화 · 데이터 솔루션</p>
+        <p class="hc-kicker" data-i18n="hero.kicker">공식 회사소개서 · 2026</p>
+        <p class="hc-title" data-i18n="hero.cardTitle">노르미브 · NORMIV</p>
+        <p class="hc-sub" data-i18n="hero.cardSub">AI · 업무 자동화 · 데이터 솔루션</p>
         <div class="hc-rule"></div>
         <div class="hc-links">
-          <a class="hc-link" href="normiv_company_profile_ko.pdf" download>회사소개서 국문 PDF →</a><a class="hc-link" href="normiv_company_profile_en.pdf" download>Company Profile (EN) →</a>
+          <a class="hc-link" href="normiv_company_profile_ko.pdf" download data-i18n="hero.cardLinkKo">회사소개서 국문 PDF →</a><a class="hc-link" href="normiv_company_profile_en.pdf" download data-i18n="hero.cardLinkEn">Company Profile (EN) →</a>
         </div>
       </aside>
     </div>
@@ -300,43 +346,43 @@
   <section class="group-showcase" aria-labelledby="group-showcase-title">
     <div class="wrap">
       <header class="section-head section-head--center">
-        <p class="eyebrow">NORMIV GROUP — 03 CORE DIVISIONS</p>
-        <h2 class="sec-title" id="group-showcase-title">노르미브 그룹 <span class="en">Three divisions, one standard</span></h2>
-        <p class="sec-lead">노르미브는 세 개의 핵심 부문으로 운영됩니다. 일의 문제를 도구로 푸는 솔루션, 공식 출처로 검증한 뉴스, 그리고 매일의 감정과 여가를 위한 엔터테인먼트.</p>
+        <p class="eyebrow" data-i18n="group.eyebrow">NORMIV GROUP — 03 CORE DIVISIONS</p>
+        <h2 class="sec-title" id="group-showcase-title" data-i18n-html="group.title">노르미브 그룹 <span class="en">Three divisions, one standard</span></h2>
+        <p class="sec-lead" data-i18n="group.lead">노르미브는 세 개의 핵심 부문으로 운영됩니다. 일의 문제를 도구로 푸는 솔루션, 공식 출처로 검증한 뉴스, 그리고 매일의 감정과 여가를 위한 엔터테인먼트.</p>
       </header>
-      <div class="group-grid" aria-label="노르미브 그룹 3대 핵심 부문">
+      <div class="group-grid" aria-label="노르미브 그룹 3대 핵심 부문" data-i18n-aria="group.gridAria">
         <a class="group-card group-card--sol" href="#divisions">
           <span class="gc-top"><span class="gc-no">01</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV SOLUTIONS</span>
-          <span class="gc-title">노르미브 솔루션</span>
-          <span class="gc-desc">AI·업무 자동화, 문서 변환, 무료 웹 도구, 글로벌 템플릿과 크몽 서비스</span>
-          <span class="gc-go">솔루션 살펴보기 →</span>
+          <span class="gc-title" data-i18n="group.sol.title">노르미브 솔루션</span>
+          <span class="gc-desc" data-i18n="group.sol.desc">AI·업무 자동화, 문서 변환, 무료 웹 도구, 글로벌 템플릿과 크몽 서비스</span>
+          <span class="gc-go" data-i18n="group.sol.go">솔루션 살펴보기 →</span>
         </a>
         <a class="group-card group-card--news" href="news/">
           <span class="gc-top"><span class="gc-no">02</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV NEWS</span>
-          <span class="gc-title">노르미브 뉴스</span>
-          <span class="gc-desc">생활 정보·정책 브리핑·Q&amp;A 웹매거진 — 매일 새 호 발간</span>
-          <span class="gc-go">Vol. 06 보기 →</span>
+          <span class="gc-title" data-i18n="group.news.title">노르미브 뉴스</span>
+          <span class="gc-desc" data-i18n="group.news.desc">생활 정보·정책 브리핑·Q&amp;A 웹매거진 — 매일 새 호 발간</span>
+          <span class="gc-go" data-i18n="group.news.go">Vol. 06 보기 →</span>
         </a>
         <a class="group-card group-card--ent" href="entertainment/">
           <span class="gc-top"><span class="gc-no">03</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV ENTERTAINMENT</span>
-          <span class="gc-title">노르미브 엔터테인먼트</span>
-          <span class="gc-desc">오리지널 캐릭터·스티커, 매일 연재하는 오늘의 운세, 라이프·상식·재미 쇼츠</span>
-          <span class="gc-go">바로가기 →</span>
+          <span class="gc-title" data-i18n="group.ent.title">노르미브 엔터테인먼트</span>
+          <span class="gc-desc" data-i18n="group.ent.desc">오리지널 캐릭터·스티커, 매일 연재하는 오늘의 운세, 라이프·상식·재미 쇼츠</span>
+          <span class="gc-go" data-i18n="group.ent.go">바로가기 →</span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- ======================= POSITIONING STRIP ======================= -->
-  <section class="strip" aria-label="브랜드 철학">
+  <section class="strip" aria-label="브랜드 철학" data-i18n-aria="strip.aria">
     <div class="wrap strip-inner">
-      <p class="strip-label"><span>노르미브 = 기준 + 실행</span>기준을 세우고, 실행으로 증명합니다.</p>
-      <div class="strip-item"><strong>기준 · NORM</strong><span>누가 처리해도 같은 결과가 나오도록 업무를 표준화</span></div>
-      <div class="strip-item"><strong>실행 · EXECUTION</strong><span>기준을 결과로 옮기는 문서·도구·자동화</span></div>
-      <div class="strip-item"><strong>결과 · NORMIV</strong><span>시간은 돌려드리고, 정확도는 남깁니다</span></div>
+      <p class="strip-label" data-i18n-html="strip.label"><span>노르미브 = 기준 + 실행</span>기준을 세우고, 실행으로 증명합니다.</p>
+      <div class="strip-item"><strong data-i18n="strip.item1.t">기준 · NORM</strong><span data-i18n="strip.item1.d">누가 처리해도 같은 결과가 나오도록 업무를 표준화</span></div>
+      <div class="strip-item"><strong data-i18n="strip.item2.t">실행 · EXECUTION</strong><span data-i18n="strip.item2.d">기준을 결과로 옮기는 문서·도구·자동화</span></div>
+      <div class="strip-item"><strong data-i18n="strip.item3.t">결과 · NORMIV</strong><span data-i18n="strip.item3.d">시간은 돌려드리고, 정확도는 남깁니다</span></div>
     </div>
   </section>
 
@@ -344,9 +390,9 @@
   <section class="section section--white" id="divisions" aria-labelledby="divisions-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">03 — 사업 분야 체계</p>
-        <h2 class="sec-title" id="divisions-title">사업 분야 체계</h2>
-        <p class="sec-lead">네 개의 사업부문이 기획·제작·배포·유입의 선순환 구조를 만듭니다. 각 부문은 대상 고객, 업무 범위, 대표 산출물을 명확히 정의해 운영됩니다.</p>
+        <p class="eyebrow" data-i18n="div.eyebrow">03 — 사업 분야 체계</p>
+        <h2 class="sec-title" id="divisions-title" data-i18n="div.title">사업 분야 체계</h2>
+        <p class="sec-lead" data-i18n="div.lead">네 개의 사업부문이 기획·제작·배포·유입의 선순환 구조를 만듭니다. 각 부문은 대상 고객, 업무 범위, 대표 산출물을 명확히 정의해 운영됩니다.</p>
       </header>
 
       <div class="divisions">
@@ -445,9 +491,9 @@
   <section class="section section--sage" id="capabilities" aria-labelledby="capabilities-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">04 — 핵심 역량 & 품질 기준</p>
-        <h2 class="sec-title" id="capabilities-title">핵심 역량 &amp; 품질 기준</h2>
-        <p class="sec-lead">실제로 운영 중인 기술 스택과, 제작과 검수를 분리하는 이중 자체 검수(Dual QA) 원칙입니다. 모든 산출물은 실제 사용자 관점에서 한 번 더 점검한 뒤 전달합니다.</p>
+        <p class="eyebrow" data-i18n="cap.eyebrow">04 — 핵심 역량 & 품질 기준</p>
+        <h2 class="sec-title" id="capabilities-title" data-i18n="cap.title">핵심 역량 &amp; 품질 기준</h2>
+        <p class="sec-lead" data-i18n="cap.lead">실제로 운영 중인 기술 스택과, 제작과 검수를 분리하는 이중 자체 검수(Dual QA) 원칙입니다. 모든 산출물은 실제 사용자 관점에서 한 번 더 점검한 뒤 전달합니다.</p>
       </header>
 
       <div class="cap-grid">
@@ -522,56 +568,56 @@
   <section class="section section--ivory" id="solutions" aria-labelledby="solutions-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">05 — 공개 서비스 · 솔루션</p>
-        <h2 class="sec-title" id="solutions-title">공개 서비스 · 솔루션 &amp; 마켓플레이스</h2>
-        <p class="sec-lead">모두 실제 공개 URL로 운영·판매 중인 자산입니다. 무료로 바로 쓰는 웹 도구부터 크몽 맞춤 서비스, Gumroad 글로벌 템플릿까지 한눈에 확인하세요.</p>
+        <p class="eyebrow" data-i18n="sol.eyebrow">05 — 공개 서비스 · 솔루션</p>
+        <h2 class="sec-title" id="solutions-title" data-i18n="sol.title">공개 서비스 · 솔루션 &amp; 마켓플레이스</h2>
+        <p class="sec-lead" data-i18n="sol.lead">모두 실제 공개 URL로 운영·판매 중인 자산입니다. 무료로 바로 쓰는 웹 도구부터 크몽 맞춤 서비스, Gumroad 글로벌 템플릿까지 한눈에 확인하세요.</p>
       </header>
 
       <div class="tools-block" id="tools">
-      <p class="kicker-row"><span>무료 웹 도구</span><span>설치 없이 바로</span></p>
+      <p class="kicker-row"><span data-i18n="hub.tools.kicker">무료 웹 도구</span><span data-i18n="hub.tools.note">설치 없이 바로</span></p>
       <div class="tool-grid">
         <article class="tool-card">
-          <div class="tool-head"><h3>정산하는 날</h3><span class="badge">무료</span></div>
-          <p>입금일·정산일을 한눈에 관리하는 무료 정산 캘린더. 프리랜서·개인사업자용.</p>
+          <div class="tool-head"><h3 data-i18n="tool.jeongsan.title">정산하는 날</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.jeongsan.desc">입금일·정산일을 한눈에 관리하는 무료 정산 캘린더. 프리랜서·개인사업자용.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener">바로 열기 <span aria-hidden="true">→</span></a>
-            <span class="tool-note">새 창에서 열림</span>
+            <a class="tool-btn" href="https://kshlsylove-crypto.github.io/jeongsan-day/" target="_blank" rel="noopener"><span data-i18n="tool.btn.open">바로 열기</span> <span aria-hidden="true">→</span></a>
+            <span class="tool-note" data-i18n="tool.note.newWindow">새 창에서 열림</span>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-head"><h3>Invoice Chaser</h3><span class="badge">무료</span></div>
-          <p>미수금 인보이스를 추적하고 독촉 메일을 써 주는 무료 영문 도구.</p>
+          <div class="tool-head"><h3 data-i18n="tool.invoice.title">Invoice Chaser</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.invoice.desc">미수금 인보이스를 추적하고 독촉 메일을 써 주는 무료 영문 도구.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener">바로 열기 <span aria-hidden="true">→</span></a>
-            <span class="tool-note">새 창에서 열림</span>
+            <a class="tool-btn" href="https://kshlsylove-crypto.github.io/invoice-chaser/" target="_blank" rel="noopener"><span data-i18n="tool.btn.open">바로 열기</span> <span aria-hidden="true">→</span></a>
+            <span class="tool-note" data-i18n="tool.note.newWindow">새 창에서 열림</span>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-head"><h3>보조배터리 Wh·기내반입 판별기</h3><span class="badge">무료</span></div>
-          <p>mAh·전압으로 Wh를 계산해 2027년 IATA 기준 기내 반입 가능 여부를 확인합니다.</p>
+          <div class="tool-head"><h3 data-i18n="tool.powerbank.title">보조배터리 Wh·기내반입 판별기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.powerbank.desc">mAh·전압으로 Wh를 계산해 2027년 IATA 기준 기내 반입 가능 여부를 확인합니다.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="/tools/powerbank-check/">판별기 열기 <span aria-hidden="true">→</span></a>
+            <a class="tool-btn" href="/tools/powerbank-check/"><span data-i18n="tool.btn.powerbank">판별기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-head"><h3>월세 세액공제 계산기</h3><span class="badge">무료</span></div>
-          <p>총급여·연간 월세로 2026·2027년 귀속 월세 세액공제액을 계산합니다.</p>
+          <div class="tool-head"><h3 data-i18n="tool.rent.title">월세 세액공제 계산기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.rent.desc">총급여·연간 월세로 2026·2027년 귀속 월세 세액공제액을 계산합니다.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="/tools/rent-tax-credit/">계산기 열기 <span aria-hidden="true">→</span></a>
+            <a class="tool-btn" href="/tools/rent-tax-credit/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-head"><h3>연말정산 공제 누락 점검 체크리스트</h3><span class="badge">무료</span></div>
-          <p>11문항으로 빠뜨린 연말정산 공제를 점검하고 필요 서류를 정리합니다.</p>
+          <div class="tool-head"><h3 data-i18n="tool.yearend.title">연말정산 공제 누락 점검 체크리스트</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.yearend.desc">11문항으로 빠뜨린 연말정산 공제를 점검하고 필요 서류를 정리합니다.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="/tools/year-end-deduction-check/">점검 시작 <span aria-hidden="true">→</span></a>
+            <a class="tool-btn" href="/tools/year-end-deduction-check/"><span data-i18n="tool.btn.checklist">점검 시작</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-head"><h3>주휴수당 계산기</h3><span class="badge">무료</span></div>
-          <p>주 소정근로시간·시급으로 2026·2027년 최저임금 기준 주휴수당을 계산합니다.</p>
+          <div class="tool-head"><h3 data-i18n="tool.holiday.title">주휴수당 계산기</h3><span class="badge" data-i18n="tool.badge.free">무료</span></div>
+          <p data-i18n="hub.tool.holiday.desc">주 소정근로시간·시급으로 2026·2027년 최저임금 기준 주휴수당을 계산합니다.</p>
           <div class="tool-actions">
-            <a class="tool-btn" href="/tools/weekly-holiday-pay/">계산기 열기 <span aria-hidden="true">→</span></a>
+            <a class="tool-btn" href="/tools/weekly-holiday-pay/"><span data-i18n="tool.btn.calc">계산기 열기</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -579,7 +625,7 @@
 
       <div class="marketplace">
         <div class="mp-col">
-          <p class="kicker-row"><span>크몽 · 국내 마켓플레이스</span><span>국내</span></p>
+          <p class="kicker-row"><span data-i18n="hub.kmong.kicker">크몽 · 국내 마켓플레이스</span><span data-i18n="hub.kmong.note">국내</span></p>
           <div class="gig-list">
             <a class="gig" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">
               <span class="gig-id">#958395</span>
@@ -635,7 +681,7 @@
         </div>
 
         <div class="mp-col">
-          <p class="kicker-row"><span>Gumroad · 글로벌 템플릿</span><span>USD</span></p>
+          <p class="kicker-row"><span data-i18n="hub.gumroad.kicker">Gumroad · 글로벌 템플릿</span><span data-i18n="hub.gumroad.note">USD</span></p>
           <div class="product-list">
             <a class="product" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener">
               <span><span class="product-name" style="display:block">Invoice Chaser Pro Pack</span><span class="product-desc" style="display:block">미수금 독촉 메일 12종 · 연체료 조항 · 인쇄용 송장 템플릿</span></span>
@@ -679,9 +725,9 @@
   <section class="section section--sand" id="media" aria-labelledby="media-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">06 — 미디어 네트워크</p>
-        <h2 class="sec-title" id="media-title">글로벌 미디어 네트워크</h2>
-        <p class="sec-lead">11개 공식 채널이 유입에서 솔루션 전환까지 하나의 퍼널을 만듭니다. 공식 출처로 확인한 생활·업무 실용 정보를 한국어와 영어로 전합니다.</p>
+        <p class="eyebrow" data-i18n="media.eyebrow">06 — 미디어 네트워크</p>
+        <h2 class="sec-title" id="media-title" data-i18n="media.title">글로벌 미디어 네트워크</h2>
+        <p class="sec-lead" data-i18n="media.lead">11개 공식 채널이 유입에서 솔루션 전환까지 하나의 퍼널을 만듭니다. 공식 출처로 확인한 생활·업무 실용 정보를 한국어와 영어로 전합니다.</p>
       </header>
 
       <div class="funnel" aria-label="콘텐츠 퍼널">
@@ -777,9 +823,9 @@
   <section class="section section--white" id="briefings" aria-labelledby="briefings-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">07 — 노르미브 브리핑</p>
-        <h2 class="sec-title" id="briefings-title">노르미브 브리핑 <span class="en">Normiv Briefings</span></h2>
-        <p class="sec-lead">노르미브 에디터(Normiv Editorial Desk)가 공개된 공식 자료를 교차검증해 정리한 독립 리서치·생활·경제 브리핑입니다. 최신 이슈부터 확인하고, 전체 아카이브에서 지난 브리핑을 볼 수 있습니다.</p>
+        <p class="eyebrow" data-i18n="brief.eyebrow">07 — 노르미브 브리핑</p>
+        <h2 class="sec-title" id="briefings-title" data-i18n-html="brief.title">노르미브 브리핑 <span class="en">Normiv Briefings</span></h2>
+        <p class="sec-lead" data-i18n="brief.lead">노르미브 에디터(Normiv Editorial Desk)가 공개된 공식 자료를 교차검증해 정리한 독립 리서치·생활·경제 브리핑입니다. 최신 이슈부터 확인하고, 전체 아카이브에서 지난 브리핑을 볼 수 있습니다.</p>
       </header>
 
       <p class="kicker-row"><span>최신 브리핑</span><span>NORMIV EDITORIAL DESK</span></p>
@@ -838,9 +884,9 @@
   <section class="section section--sage" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">08 — 협업 및 수행 절차</p>
-        <h2 class="sec-title" id="process-title">협업 및 수행 절차</h2>
-        <p class="sec-lead">문의부터 전달·지원까지, 명확한 4단계로 진행합니다. 모든 과정은 비대면·비동기로 이루어지며, 범위·일정·비용을 문서로 확인한 뒤 착수합니다.</p>
+        <p class="eyebrow" data-i18n="proc.eyebrow">08 — 협업 및 수행 절차</p>
+        <h2 class="sec-title" id="process-title" data-i18n="proc.title">협업 및 수행 절차</h2>
+        <p class="sec-lead" data-i18n="proc.lead">문의부터 전달·지원까지, 명확한 4단계로 진행합니다. 모든 과정은 비대면·비동기로 이루어지며, 범위·일정·비용을 문서로 확인한 뒤 착수합니다.</p>
       </header>
 
       <div class="steps">
@@ -903,9 +949,9 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">09 — 문의 및 협업 안내</p>
-        <h2 class="sec-title" id="contact-title">문의 및 협업 안내</h2>
-        <p class="sec-lead">다음 프로젝트를 함께할 준비가 되어 있습니다. 요구사항을 보내 주시면 영업일 기준 1일 이내에 회신드립니다.</p>
+        <p class="eyebrow" data-i18n="contact.eyebrow">09 — 문의 및 협업 안내</p>
+        <h2 class="sec-title" id="contact-title" data-i18n="contact.title">문의 및 협업 안내</h2>
+        <p class="sec-lead" data-i18n="contact.lead">다음 프로젝트를 함께할 준비가 되어 있습니다. 요구사항을 보내 주시면 영업일 기준 1일 이내에 회신드립니다.</p>
       </header>
 
       <div class="contact-grid">
@@ -1019,47 +1065,48 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-intro">
-        <a class="footer-brand" href="#top" aria-label="노르미브(Normiv) 홈으로">
+        <a class="footer-brand" href="#top" aria-label="노르미브(Normiv) 홈으로" data-i18n-aria="brand.homeAria">
           <img src="normiv_avatar_2_ivory.png" alt="" width="40" height="40">
           <span>
             <span class="fb-name">NORMIV</span>
-            <span class="fb-ko">노르미브 · 디지털 솔루션 스튜디오</span>
+            <span class="fb-ko" data-i18n="brand.studio">노르미브 · 디지털 솔루션 스튜디오</span>
           </span>
         </a>
-        <p class="footer-desc">노르미브(Normiv)는 기준(Norm)과 실행(Execution)을 결합한 디지털 솔루션 스튜디오입니다. 솔루션·뉴스·엔터테인먼트 세 부문을 하나의 기준으로 운영합니다.</p>
+        <p class="footer-desc" data-i18n="footer.desc">노르미브(Normiv)는 기준(Norm)과 실행(Execution)을 결합한 디지털 솔루션 스튜디오입니다. 솔루션·뉴스·엔터테인먼트 세 부문을 하나의 기준으로 운영합니다.</p>
         <a class="footer-mail" href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
       </div>
       <nav class="footer-col" aria-label="솔루션">
-        <p class="fc-title">솔루션</p>
-        <a href="#divisions">사업 분야</a>
-        <a href="#capabilities">역량·품질</a>
-        <a href="#solutions">솔루션 · 마켓플레이스</a>
-        <a href="#tools">무료 웹 도구</a>
-        <a href="#process">협업 절차</a>
+        <p class="fc-title" data-i18n="footer.col1.title">솔루션</p>
+        <a href="#divisions" data-i18n="footer.col1.divisions">사업 분야</a>
+        <a href="#capabilities" data-i18n="footer.col1.capabilities">역량·품질</a>
+        <a href="#solutions" data-i18n="footer.col1.solutions">솔루션 · 마켓플레이스</a>
+        <a href="#tools" data-i18n="footer.col1.tools">무료 웹 도구</a>
+        <a href="#process" data-i18n="footer.col1.process">협업 절차</a>
       </nav>
       <nav class="footer-col" aria-label="뉴스 · 엔터테인먼트">
-        <p class="fc-title">뉴스 · 엔터테인먼트</p>
-        <a href="news/">노르미브 뉴스 (Vol. 06)</a>
-        <a href="entertainment/">노르미브 엔터테인먼트</a>
-        <a href="briefings/">브리핑 아카이브</a>
-        <a href="#media">미디어 네트워크</a>
+        <p class="fc-title" data-i18n="footer.col2.title">뉴스 · 엔터테인먼트</p>
+        <a href="news/" data-i18n="footer.col2.news">노르미브 뉴스 (Vol. 06)</a>
+        <a href="entertainment/" data-i18n="footer.col2.ent">노르미브 엔터테인먼트</a>
+        <a href="briefings/" data-i18n="footer.col2.briefings">브리핑 아카이브</a>
+        <a href="#media" data-i18n="footer.col2.media">미디어 네트워크</a>
       </nav>
       <nav class="footer-col" aria-label="채널 · 문의">
-        <p class="fc-title">채널 · 문의</p>
+        <p class="fc-title" data-i18n="footer.col3.title">채널 · 문의</p>
         <a href="https://www.youtube.com/@normivdaily" target="_blank" rel="noopener">YouTube @normivdaily</a>
         <a href="https://www.instagram.com/normiv_co" target="_blank" rel="noopener">Instagram @normiv_co</a>
         <a href="https://www.threads.com/@normiv_co" target="_blank" rel="noopener">Threads @normiv_co</a>
-        <a href="#contact">문의 및 협업 안내</a>
+        <a href="#contact" data-i18n="footer.col3.contact">문의 및 협업 안내</a>
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 노르미브(Normiv). 모든 권리 보유.</span>
+      <span data-i18n="footer.copy">© 2026 노르미브(Normiv). 모든 권리 보유.</span>
       <span class="footer-pdf"><a href="normiv_company_profile_ko.pdf" download>KO PDF</a><span aria-hidden="true">·</span><a href="normiv_company_profile_en.pdf" download>EN PDF</a><span aria-hidden="true">·</span><a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
-      <span class="footer-note">기업 수준의 AI · 자동화 · 데이터 솔루션 · 공식 회사소개서 2026</span>
+      <span class="footer-note" data-i18n="footer.note">기업 수준의 AI · 자동화 · 데이터 솔루션 · 공식 회사소개서 2026</span>
     </div>
   </div>
 </footer>
 
+<script src="/i18n.js" defer></script>
 <script src="/pwa.js" defer></script>
 <script src="/search.js" defer></script>
 </body>

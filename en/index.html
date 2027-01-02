@@ -175,37 +175,38 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/i18n.css">
 </head>
 
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Normiv home">
+    <a class="brand" href="#top" aria-label="Normiv home" data-i18n-aria="brand.homeAria">
       <img src="../normiv_avatar_2_ivory.png" alt="Normiv N logo" width="34" height="34">
       <span>
         <span class="brand-name">NORMIV</span>
         <span class="brand-ko">노르미브</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="Main sections">
-      <a href="#divisions">Group</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#tools">Free Tools</a>
-      <a href="../news/" class="nav-news" title="Normiv News (Vol. 06)">News</a>
-      <a href="../entertainment/" class="nav-ent" title="Normiv Entertainment">Entertainment</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav-links" aria-label="Main sections" data-i18n-aria="nav.aria">
+      <a href="#divisions" data-i18n="nav.divisions">Group</a>
+      <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
+      <a href="#tools" data-i18n="nav.tools">Free Tools</a>
+      <a href="../news/" class="nav-news" title="Normiv News (Vol. 06)" data-i18n="nav.news" data-i18n-title="nav.newsTitle">News</a>
+      <a href="../entertainment/" class="nav-ent" title="Normiv Entertainment" data-i18n="nav.ent" data-i18n-title="nav.entTitle">Entertainment</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="header-right">
-      <nav class="lang-switch" aria-label="Language"><a href="../" hreflang="ko" lang="ko">KO</a><span aria-hidden="true">|</span><span class="is-current" aria-current="page">EN</span></nav>
-      <a class="header-cta" href="../normiv_company_profile_en.pdf" download><span class="hc-long">Company </span>Profile ↓</a>
+      <div class="nv-lang" data-nv-lang="header"></div>
+      <a class="header-cta" href="../normiv_company_profile_en.pdf" download data-i18n-html="header.profile"><span class="hc-long">Company </span>Profile ↓</a>
       <button type="button" class="header-cta is-install" data-nv-install aria-label="Install app"><svg class="nv-install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg><span class="nv-install-tx">Install app</span></button>
     </div>
   </div>
   <div class="mobile-quicknav-bar">
-  <nav class="mobile-quicknav wrap" aria-label="Mobile quick menu">
-    <a href="#divisions">Group</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions">Solutions</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools">Tools</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="../news/">News</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="../entertainment/">Entertainment</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact">Contact</a>
+  <nav class="mobile-quicknav wrap" aria-label="Mobile quick menu" data-i18n-aria="quick.aria">
+    <a href="#divisions" data-i18n="quick.divisions">Group</a><span class="mq-dot" aria-hidden="true">·</span><a href="#solutions" data-i18n="quick.solutions">Solutions</a><span class="mq-dot" aria-hidden="true">·</span><a href="#tools" data-i18n="quick.tools">Tools</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-news" href="../news/" data-i18n="quick.news">News</a><span class="mq-dot" aria-hidden="true">·</span><a class="mq-ent" href="../entertainment/" data-i18n="quick.ent">Entertainment</a><span class="mq-dot" aria-hidden="true">·</span><a href="#contact" data-i18n="quick.contact">Contact</a>
   </nav>
 </div>
 </header>
@@ -224,32 +225,32 @@
             <span class="hb-ko">DIGITAL SOLUTION STUDIO</span>
           </span>
         </a>
-        <p class="hero-eyebrow">OFFICIAL COMPANY PROFILE · 2026</p>
-        <h1 id="hero-title">Enterprise-Grade AI,<br>Automation &amp; Data <em>Solutions</em></h1>
-        <p class="hero-ko">We structure and automate repetitive work — giving back your time and accuracy.</p>
-        <p class="hero-sub">Normiv combines NORM (standards) with EXECUTION. We run four divisions as one system: spreadsheet &amp; data automation, document conversion, free web tools, and practical knowledge media.</p>
+        <p class="hero-eyebrow" data-i18n="hero.kicker">OFFICIAL COMPANY PROFILE · 2026</p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Enterprise-Grade AI,<br>Automation &amp; Data <em>Solutions</em></h1>
+        <p class="hero-ko" data-i18n="hero.ko">We structure and automate repetitive work — giving back your time and accuracy.</p>
+        <p class="hero-sub" data-i18n="hero.sub">Normiv combines NORM (standards) with EXECUTION. We run four divisions as one system: spreadsheet &amp; data automation, document conversion, free web tools, and practical knowledge media.</p>
         <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-nv-install><svg class="nv-install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;flex:none"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19.5h14"/></svg><span class="nv-install-tx">Install app</span></button>
-            <a class="btn btn-ghost" href="../normiv_company_profile_en.pdf" download>Company Profile (EN) PDF <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="../normiv_company_profile_en.pdf" download data-i18n-html="hero.pdfEn">Company Profile (EN) PDF <span class="arrow" aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="../normiv_company_profile_ko.pdf" download>국문 회사소개서 PDF <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="mailto:globalbriefdaily1@gmail.com?subject=Normiv%20project%20inquiry">Start a Project <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="mailto:globalbriefdaily1@gmail.com?subject=Normiv%20project%20inquiry" data-i18n-html="hero.inquiry">Start a Project <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-facts" role="list" aria-label="Normiv at a glance">
-          <div role="listitem"><strong>03</strong><span>GROUP DIVISIONS</span></div>
-          <div role="listitem"><strong>06</strong><span>FREE WEB TOOLS</span></div>
-          <div role="listitem"><strong>06</strong><span>GLOBAL TEMPLATES</span></div>
-          <div role="listitem"><strong>10</strong><span>KMONG SERVICES</span></div>
+        <div class="hero-facts" role="list" aria-label="Normiv at a glance" data-i18n-aria="hero.factsAria">
+          <div role="listitem"><strong>03</strong><span data-i18n="hero.fact1">GROUP DIVISIONS</span></div>
+          <div role="listitem"><strong>06</strong><span data-i18n="hero.fact2">FREE WEB TOOLS</span></div>
+          <div role="listitem"><strong>06</strong><span data-i18n="hero.fact3">GLOBAL TEMPLATES</span></div>
+          <div role="listitem"><strong>10</strong><span data-i18n="hero.fact4">KMONG SERVICES</span></div>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="Official company profile">
+      <aside class="hero-card" aria-label="Official company profile" data-i18n-aria="hero.cardAria">
         <img class="hc-logo" src="../normiv_avatar_2_ivory.png" alt="" width="74" height="74">
-        <p class="hc-kicker">OFFICIAL COMPANY PROFILE · 2026</p>
+        <p class="hc-kicker" data-i18n="hero.kicker">OFFICIAL COMPANY PROFILE · 2026</p>
         <p class="hc-title">NORMIV · 노르미브</p>
-        <p class="hc-sub">AI · Automation · Data Solutions</p>
+        <p class="hc-sub" data-i18n="hero.cardSub">AI · Automation · Data Solutions</p>
         <div class="hc-rule"></div>
         <div class="hc-links">
-          <a class="hc-link" href="../normiv_company_profile_en.pdf" download>Company Profile (EN) →</a><a class="hc-link" href="../normiv_company_profile_ko.pdf" download>국문 회사소개서 (KO) →</a>
+          <a class="hc-link" href="../normiv_company_profile_en.pdf" download data-i18n="hero.cardLinkEn">Company Profile (EN) →</a><a class="hc-link" href="../normiv_company_profile_ko.pdf" download>국문 회사소개서 (KO) →</a>
         </div>
       </aside>
     </div>
@@ -259,43 +260,43 @@
   <section class="group-showcase" aria-labelledby="group-showcase-title">
     <div class="wrap">
       <header class="section-head section-head--center">
-        <p class="eyebrow">NORMIV GROUP — 03 CORE DIVISIONS</p>
-        <h2 class="sec-title" id="group-showcase-title">Normiv Group <span class="en">Three divisions, one standard</span></h2>
-        <p class="sec-lead">Normiv runs three core divisions as one standard: Solutions (AI, automation, free tools and global templates), News (source-verified briefings) and Entertainment (original stickers, daily fortunes and life shorts).</p>
+        <p class="eyebrow" data-i18n="group.eyebrow">NORMIV GROUP — 03 CORE DIVISIONS</p>
+        <h2 class="sec-title" id="group-showcase-title" data-i18n-html="group.title">Normiv Group <span class="en">Three divisions, one standard</span></h2>
+        <p class="sec-lead" data-i18n="group.lead">Normiv runs three core divisions as one standard: Solutions (AI, automation, free tools and global templates), News (source-verified briefings) and Entertainment (original stickers, daily fortunes and life shorts).</p>
       </header>
-      <div class="group-grid" aria-label="Normiv Group core divisions">
+      <div class="group-grid" aria-label="Normiv Group core divisions" data-i18n-aria="group.gridAria">
         <a class="group-card group-card--sol" href="#divisions">
           <span class="gc-top"><span class="gc-no">01</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV SOLUTIONS</span>
-          <span class="gc-title">Normiv Solutions</span>
-          <span class="gc-desc">AI &amp; business automation, document engineering, free web tools, global templates and Kmong services</span>
-          <span class="gc-go">Explore solutions →</span>
+          <span class="gc-title" data-i18n="group.sol.title">Normiv Solutions</span>
+          <span class="gc-desc" data-i18n="group.sol.desc">AI &amp; business automation, document engineering, free web tools, global templates and Kmong services</span>
+          <span class="gc-go" data-i18n="group.sol.go">Explore solutions →</span>
         </a>
         <a class="group-card group-card--news" href="../news/">
           <span class="gc-top"><span class="gc-no">02</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV NEWS</span>
-          <span class="gc-title">Normiv News</span>
-          <span class="gc-desc">Source-verified life guides, policy briefings and a daily Q&amp;A web magazine</span>
-          <span class="gc-go">Read Vol. 06 →</span>
+          <span class="gc-title" data-i18n="group.news.title">Normiv News</span>
+          <span class="gc-desc" data-i18n="group.news.desc">Source-verified life guides, policy briefings and a daily Q&amp;A web magazine</span>
+          <span class="gc-go" data-i18n="group.news.go">Read Vol. 06 →</span>
         </a>
         <a class="group-card group-card--ent" href="../entertainment/">
           <span class="gc-top"><span class="gc-no">03</span><span class="gc-arrow" aria-hidden="true">↗</span></span>
           <span class="gc-label">NORMIV ENTERTAINMENT</span>
-          <span class="gc-title">Normiv Entertainment</span>
-          <span class="gc-desc">Original character stickers, a daily fortune series and life &amp; fun shorts</span>
-          <span class="gc-go">Open entertainment →</span>
+          <span class="gc-title" data-i18n="group.ent.title">Normiv Entertainment</span>
+          <span class="gc-desc" data-i18n="group.ent.desc">Original character stickers, a daily fortune series and life &amp; fun shorts</span>
+          <span class="gc-go" data-i18n="group.ent.go">Open entertainment →</span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- ======================= POSITIONING STRIP ======================= -->
-  <section class="strip" aria-label="Brand philosophy">
+  <section class="strip" aria-label="Brand philosophy" data-i18n-aria="strip.aria">
     <div class="wrap strip-inner">
-      <p class="strip-label"><span>NORMIV = NORM + EXECUTION</span>We set the standard, and prove it through execution.</p>
-      <div class="strip-item"><strong>NORM · STANDARD</strong><span>Standardise the work so anyone gets the same result</span></div>
-      <div class="strip-item"><strong>EXECUTION</strong><span>Documents, tools and automation that turn standards into outcomes</span></div>
-      <div class="strip-item"><strong>NORMIV · RESULT</strong><span>We give back your time — and keep the accuracy</span></div>
+      <p class="strip-label" data-i18n-html="strip.label"><span>NORMIV = NORM + EXECUTION</span>We set the standard, and prove it through execution.</p>
+      <div class="strip-item"><strong data-i18n="strip.item1.t">NORM · STANDARD</strong><span data-i18n="strip.item1.d">Standardise the work so anyone gets the same result</span></div>
+      <div class="strip-item"><strong data-i18n="strip.item2.t">EXECUTION</strong><span data-i18n="strip.item2.d">Documents, tools and automation that turn standards into outcomes</span></div>
+      <div class="strip-item"><strong data-i18n="strip.item3.t">NORMIV · RESULT</strong><span data-i18n="strip.item3.d">We give back your time — and keep the accuracy</span></div>
     </div>
   </section>
 
@@ -303,8 +304,8 @@
   <section class="section section--white" id="divisions" aria-labelledby="divisions-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">03 — BUSINESS PORTFOLIO ARCHITECTURE</p>
-        <h2 class="sec-title" id="divisions-title">Business Portfolio Architecture</h2>
+        <p class="eyebrow" data-i18n="div.eyebrow">03 — BUSINESS PORTFOLIO ARCHITECTURE</p>
+        <h2 class="sec-title" id="divisions-title" data-i18n="div.title">Business Portfolio Architecture</h2>
         <p class="sec-lead">Four divisions form a virtuous cycle of research, build, distribution and conversion. Each is defined by its target clients, scope of work and representative deliverables.</p>
       </header>
 
@@ -404,8 +405,8 @@
   <section class="section section--sage" id="capabilities" aria-labelledby="capabilities-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">04 — CAPABILITIES & QUALITY STANDARD</p>
-        <h2 class="sec-title" id="capabilities-title">Capabilities &amp; Quality Standard</h2>
+        <p class="eyebrow" data-i18n="cap.eyebrow">04 — CAPABILITIES & QUALITY STANDARD</p>
+        <h2 class="sec-title" id="capabilities-title" data-i18n="cap.title">Capabilities &amp; Quality Standard</h2>
         <p class="sec-lead">The tech stack we actually run, and our Dual QA principle that separates build from review. Every deliverable is checked once more from the user's point of view before it ships.</p>
       </header>
 
@@ -481,8 +482,8 @@
   <section class="section section--ivory" id="solutions" aria-labelledby="solutions-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">05 — LIVE SOLUTIONS &amp; MARKETPLACE</p>
-        <h2 class="sec-title" id="solutions-title">Live Solutions &amp; Marketplace</h2>
+        <p class="eyebrow" data-i18n="sol.eyebrow">05 — LIVE SOLUTIONS &amp; MARKETPLACE</p>
+        <h2 class="sec-title" id="solutions-title" data-i18n="sol.title">Live Solutions &amp; Marketplace</h2>
         <p class="sec-lead">Every asset below is live at its public URL. Free browser tools, custom Kmong services and Gumroad global templates — all in one place.</p>
       </header>
 
@@ -638,8 +639,8 @@
   <section class="section section--sand" id="media" aria-labelledby="media-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">06 — GLOBAL MEDIA &amp; DISTRIBUTION NETWORK</p>
-        <h2 class="sec-title" id="media-title">Global Media &amp; Distribution Network</h2>
+        <p class="eyebrow" data-i18n="media.eyebrow">06 — GLOBAL MEDIA &amp; DISTRIBUTION NETWORK</p>
+        <h2 class="sec-title" id="media-title" data-i18n="media.title">Global Media &amp; Distribution Network</h2>
         <p class="sec-lead">Eleven official channels form one funnel from reach to conversion — practical, source-verified information in Korean and English.</p>
       </header>
 
@@ -736,8 +737,8 @@
   <section class="section section--white" id="briefings" aria-labelledby="briefings-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">07 — NORMIV BRIEFINGS</p>
-        <h2 class="sec-title" id="briefings-title">Normiv Briefings <span class="en">노르미브 브리핑</span></h2>
+        <p class="eyebrow" data-i18n="brief.eyebrow">07 — NORMIV BRIEFINGS</p>
+        <h2 class="sec-title" id="briefings-title" data-i18n-html="brief.title">Normiv Briefings <span class="en">노르미브 브리핑</span></h2>
         <p class="sec-lead">Independent research and everyday money and life briefings by the Normiv Editorial Desk (노르미브 에디터), cross-checked against official sources. Start with the latest issues, or open the archive for all briefings.</p>
       </header>
 
@@ -797,8 +798,8 @@
   <section class="section section--sage" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">08 — ENGAGEMENT MODEL</p>
-        <h2 class="sec-title" id="process-title">Engagement Model</h2>
+        <p class="eyebrow" data-i18n="proc.eyebrow">08 — ENGAGEMENT MODEL</p>
+        <h2 class="sec-title" id="process-title" data-i18n="proc.title">Engagement Model</h2>
         <p class="sec-lead">Four clear stages from inquiry to delivery and support. Everything runs remotely and asynchronously, with scope, timeline and cost confirmed in writing before kick-off.</p>
       </header>
 
@@ -862,8 +863,8 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">09 — CONTACT &amp; NEXT STEPS</p>
-        <h2 class="sec-title" id="contact-title">Contact &amp; Next Steps</h2>
+        <p class="eyebrow" data-i18n="contact.eyebrow">09 — CONTACT &amp; NEXT STEPS</p>
+        <h2 class="sec-title" id="contact-title" data-i18n="contact.title">Contact &amp; Next Steps</h2>
         <p class="sec-lead">We're ready for the next project. Send your requirements and we'll reply within one business day.</p>
       </header>
 
@@ -985,40 +986,41 @@
             <span class="fb-ko">NORMIV · DIGITAL SOLUTION STUDIO</span>
           </span>
         </a>
-        <p class="footer-desc">Normiv is a digital solution studio combining NORM (standards) and EXECUTION — running three divisions (Solutions, News, Entertainment) under one standard.</p>
+        <p class="footer-desc" data-i18n="footer.desc">Normiv is a digital solution studio combining NORM (standards) and EXECUTION — running three divisions (Solutions, News, Entertainment) under one standard.</p>
         <a class="footer-mail" href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a>
       </div>
       <nav class="footer-col" aria-label="Solutions">
-        <p class="fc-title">Solutions</p>
-        <a href="#divisions">Services</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#solutions">Solutions &amp; Marketplace</a>
-        <a href="#tools">Free Web Tools</a>
-        <a href="#process">Engagement Model</a>
+        <p class="fc-title" data-i18n="footer.col1.title">Solutions</p>
+        <a href="#divisions" data-i18n="footer.col1.divisions">Services</a>
+        <a href="#capabilities" data-i18n="footer.col1.capabilities">Capabilities</a>
+        <a href="#solutions" data-i18n="footer.col1.solutions">Solutions &amp; Marketplace</a>
+        <a href="#tools" data-i18n="footer.col1.tools">Free Web Tools</a>
+        <a href="#process" data-i18n="footer.col1.process">Engagement Model</a>
       </nav>
       <nav class="footer-col" aria-label="News · Entertainment">
-        <p class="fc-title">News · Entertainment</p>
-        <a href="../news/">Normiv News (Vol. 06)</a>
-        <a href="../entertainment/">Normiv Entertainment</a>
-        <a href="briefings/">Briefings archive</a>
-        <a href="#media">Media Network</a>
+        <p class="fc-title" data-i18n="footer.col2.title">News · Entertainment</p>
+        <a href="../news/" data-i18n="footer.col2.news">Normiv News (Vol. 06)</a>
+        <a href="../entertainment/" data-i18n="footer.col2.ent">Normiv Entertainment</a>
+        <a href="briefings/" data-i18n="footer.col2.briefings">Briefings archive</a>
+        <a href="#media" data-i18n="footer.col2.media">Media Network</a>
       </nav>
       <nav class="footer-col" aria-label="Channels · Contact">
-        <p class="fc-title">Channels · Contact</p>
+        <p class="fc-title" data-i18n="footer.col3.title">Channels · Contact</p>
         <a href="https://www.youtube.com/@normivdaily" target="_blank" rel="noopener">YouTube @normivdaily</a>
         <a href="https://www.instagram.com/normiv_co" target="_blank" rel="noopener">Instagram @normiv_co</a>
         <a href="https://www.threads.com/@normiv_co" target="_blank" rel="noopener">Threads @normiv_co</a>
-        <a href="#contact">Contact &amp; Next Steps</a>
+        <a href="#contact" data-i18n="footer.col3.contact">Contact &amp; Next Steps</a>
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Normiv. All rights reserved.</span>
+      <span data-i18n="footer.copy">© 2026 Normiv. All rights reserved.</span>
       <span class="footer-pdf"><a href="../normiv_company_profile_ko.pdf" download>KO PDF</a><span aria-hidden="true">·</span><a href="../normiv_company_profile_en.pdf" download>EN PDF</a><span aria-hidden="true">·</span><a href="mailto:globalbriefdaily1@gmail.com">globalbriefdaily1@gmail.com</a></span>
-      <span class="footer-note">Enterprise-Grade AI, Automation &amp; Data Solutions · Official Company Profile 2026</span>
+      <span class="footer-note" data-i18n="footer.note">Enterprise-Grade AI, Automation &amp; Data Solutions · Official Company Profile 2026</span>
     </div>
   </div>
 </footer>
 
+<script src="/i18n.js" defer></script>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

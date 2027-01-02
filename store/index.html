@@ -116,16 +116,18 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
   .price{font-size:13px}
 }
 </style>
+<link rel="stylesheet" href="/i18n.css">
 </head>
 <body>
 <div class="shell">
-  <header class="appbar">
-    <a class="brand" href="/app/" aria-label="노르미브 앱 홈">
+  <header class="appbar appbar--i18n">
+    <a class="brand" href="/app/" aria-label="노르미브 앱 홈" data-i18n-aria="app.homeAria">
       <img src="/icons/icon-192.png" alt="" width="26" height="26">
       <span class="brand-word">NORMIV</span>
     </a>
     <span></span>
-    <a class="home-link" href="/app/">앱 홈</a>
+    <div class="nv-lang" data-nv-lang="appbar"></div>
+    <a class="home-link" href="/app/" data-i18n="app.home">앱 홈</a>
   </header>
 
   <div class="nvp-compact" data-nvp-compact></div>
@@ -133,29 +135,29 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
   <main>
     <header class="page-head">
       <p class="eyebrow">STORE</p>
-      <h1>스토어</h1>
-      <p class="lead">노르미브가 직접 만든 실무 템플릿과 맞춤 서비스. 크몽과 Gumroad에서 구매할 수 있어요.</p>
+      <h1 data-i18n="store.title">스토어</h1>
+      <p class="lead" data-i18n="store.lead">노르미브가 직접 만든 실무 템플릿과 맞춤 서비스. 크몽과 Gumroad에서 구매할 수 있어요.</p>
     </header>
 
-    <nav class="jump" aria-label="마켓 바로가기">
-      <a href="#kmong">크몽 <small>10</small></a>
+    <nav class="jump" aria-label="마켓 바로가기" data-i18n-aria="store.jumpAria">
+      <a href="#kmong"><span data-i18n="store.jump.kmong">크몽</span> <small>10</small></a>
       <a href="#gumroad">Gumroad <small>6</small></a>
-      <a href="/tools/">무료 도구 <small>6</small></a>
+      <a href="/tools/"><span data-i18n="store.jump.tools">무료 도구</span> <small>6</small></a>
     </nav>
 
-    <section class="chat-cta" aria-label="실시간 상담">
+    <section class="chat-cta" aria-label="실시간 상담" data-i18n-aria="store.chatAria">
       <span class="chat-cta-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.6H9.6L5 19.6V16H4z"/><path d="M8.4 10.2h.01M12 10.2h.01M15.6 10.2h.01"/></svg></span>
-      <span class="chat-cta-tx"><span class="chat-cta-t">실시간 상담</span><span class="chat-cta-d">무료 도구·템플릿·맞춤 제작, 궁금한 점을 지금 바로 물어보세요.</span></span>
-      <button type="button" class="chat-cta-btn" id="nvStoreChat">실시간 상담 열기</button>
+      <span class="chat-cta-tx"><span class="chat-cta-t" data-i18n="store.chat.t">실시간 상담</span><span class="chat-cta-d" data-i18n="store.chat.d">무료 도구·템플릿·맞춤 제작, 궁금한 점을 지금 바로 물어보세요.</span></span>
+      <button type="button" class="chat-cta-btn" id="nvStoreChat" data-i18n="store.chat.btn">실시간 상담 열기</button>
     </section>
 
     <!-- 크몽 -->
     <section class="sec" id="kmong" aria-labelledby="kmong-t">
       <div class="sec-head">
-        <h2 class="sec-t" id="kmong-t">크몽 · 국내 마켓플레이스</h2>
-        <span class="sec-note">10개 판매 중</span>
+        <h2 class="sec-t" id="kmong-t" data-i18n="store.kmong.title">크몽 · 국내 마켓플레이스</h2>
+        <span class="sec-note" data-i18n="store.kmong.note">10개 판매 중</span>
       </div>
-      <p class="sec-sub">엑셀 자동화·문서·PPT·정산·연말정산 실무 템플릿과 맞춤 제작 서비스.</p>
+      <p class="sec-sub" data-i18n="store.kmong.sub">엑셀 자동화·문서·PPT·정산·연말정산 실무 템플릿과 맞춤 제작 서비스.</p>
       <div class="cards">
         <article class="card" id="kmong-993018">
           <div class="card-top">
@@ -163,7 +165,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">9,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #993018</span><span>급여대장 템플릿</span></div>
-          <a class="btn" href="https://kmong.com/gig/993018" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/993018" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-998388">
@@ -172,7 +174,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">9,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #998388</span><span>연말정산 점검 리포트</span></div>
-          <a class="btn" href="https://kmong.com/gig/998388" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/998388" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-958395">
@@ -181,7 +183,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">59,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #958395</span><span>맞춤 제작</span></div>
-          <a class="btn" href="https://kmong.com/gig/958395" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/958395" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-958470">
@@ -190,7 +192,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">25,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #958470</span><span>문서 편집</span></div>
-          <a class="btn" href="https://kmong.com/gig/958470" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/958470" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-961415">
@@ -199,7 +201,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">19,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #961415</span><span>인보이스 템플릿</span></div>
-          <a class="btn" href="https://kmong.com/gig/961415" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/961415" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-962445">
@@ -208,7 +210,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">19,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #962445</span><span>매출·미수금 대시보드</span></div>
-          <a class="btn" href="https://kmong.com/gig/962445" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/962445" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-962504">
@@ -217,7 +219,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">19,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #962504</span><span>정산 키트</span></div>
-          <a class="btn" href="https://kmong.com/gig/962504" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/962504" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-962910">
@@ -226,7 +228,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">15,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #962910</span><span>PPT 템플릿</span></div>
-          <a class="btn" href="https://kmong.com/gig/962910" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/962910" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-962962">
@@ -235,7 +237,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">29,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #962962</span><span>청구서 자동화</span></div>
-          <a class="btn" href="https://kmong.com/gig/962962" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/962962" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card" id="kmong-967668">
@@ -244,7 +246,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
             <span class="price">15,000원~</span>
           </div>
           <div class="meta"><span class="pill pill--teal">크몽 #967668</span><span>계약·정산 문서</span></div>
-          <a class="btn" href="https://kmong.com/gig/967668" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kmong.com/gig/967668" target="_blank" rel="noopener"><span data-i18n="store.btn.kmong">크몽에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
@@ -252,10 +254,10 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
     <!-- Gumroad -->
     <section class="sec" id="gumroad" aria-labelledby="gumroad-t">
       <div class="sec-head">
-        <h2 class="sec-t" id="gumroad-t">Gumroad · 글로벌 템플릿</h2>
-        <span class="sec-note">6개 판매 중 · USD</span>
+        <h2 class="sec-t" id="gumroad-t" data-i18n="store.gumroad.title">Gumroad · 글로벌 템플릿</h2>
+        <span class="sec-note" data-i18n="store.gumroad.note">6개 판매 중 · USD</span>
       </div>
-      <p class="sec-sub">영문 엑셀 템플릿과 PDF 가이드. 결제는 Gumroad에서 USD로 진행됩니다.</p>
+      <p class="sec-sub" data-i18n="store.gumroad.sub">영문 엑셀 템플릿과 PDF 가이드. 결제는 Gumroad에서 USD로 진행됩니다.</p>
       <div class="cards">
         <article class="card card--gold" id="gumroad-invoice-chaser-pro">
           <div class="card-top">
@@ -264,7 +266,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">미수금 독촉 메일 12종 · 연체료 조항 · 인쇄용 송장 템플릿</p>
           <div class="meta"><span class="pill">Gumroad</span><span>템플릿 팩</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card card--gold" id="gumroad-invoice-client-tracker">
@@ -274,7 +276,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">인보이스·클라이언트 관리 엑셀 템플릿 (US / Global)</p>
           <div class="meta"><span class="pill">Gumroad</span><span>Excel 템플릿</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/invoice-client-tracker-us-global" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/invoice-client-tracker-us-global" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card card--gold" id="gumroad-revenue-dashboard">
@@ -284,7 +286,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">매출·미수금·현금흐름 대시보드 엑셀 템플릿 (US / Global)</p>
           <div class="meta"><span class="pill">Gumroad</span><span>Excel 템플릿</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/revenue-receivables-cashflow-dashboard-us-global" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/revenue-receivables-cashflow-dashboard-us-global" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card card--gold" id="gumroad-b2b-pitch-deck">
@@ -294,7 +296,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">B2B 제안서·피치덱 PowerPoint 템플릿 (15장 · US English)</p>
           <div class="meta"><span class="pill">Gumroad</span><span>PowerPoint 템플릿</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/b2b-pitch-deck-proposal-template" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/b2b-pitch-deck-proposal-template" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card card--gold" id="gumroad-korea-winter-guide">
@@ -304,7 +306,7 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">2027년 1월 한국 겨울 여행 가이드 PDF (14쪽) — 확정 축제 7곳 · 공항 규정 · 현지 팁</p>
           <div class="meta"><span class="pill">Gumroad</span><span>PDF 가이드</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/korea-winter-2027-survival-guide" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="card card--gold" id="gumroad-travel-100wh-ja">
@@ -314,21 +316,22 @@ h1{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing
           </div>
           <p class="card-d">2027년 1월 1일 100Wh 기내 규정 · 영사안전콜센터 +82-2-3210-0404 · 공관 6곳 · A4 8쪽</p>
           <div class="meta"><span class="pill">Gumroad</span><span>일본어 PDF 가이드</span></div>
-          <a class="btn" href="https://kshlsylove.gumroad.com/l/travel-emergency-100wh-ja" target="_blank" rel="noopener">Gumroad에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://kshlsylove.gumroad.com/l/travel-emergency-100wh-ja" target="_blank" rel="noopener"><span data-i18n="store.btn.gumroad">Gumroad에서 보기</span> <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
     <div class="notes">
-      <p>※ 가격은 각 마켓의 공개 표시 기준(2026-12-31 확인)이며, 결제·환불은 구매한 마켓의 정책을 따릅니다.</p>
-      <p>※ 재능넷 상품은 심사 중이며, 판매가 시작되면 이곳에 추가됩니다.</p>
-      <p>※ 맞춤 제작·단체 구매 문의: <a href="mailto:globalbriefdaily1@gmail.com" style="color:var(--teal);font-weight:500">globalbriefdaily1@gmail.com</a></p>
-      <p>※ 실시간 상담: 위 ‘실시간 상담 열기’ 버튼 또는 화면 오른쪽 아래 채팅 버튼을 눌러 주세요. 자리를 비운 사이 남긴 메시지는 이메일로 답장드립니다.</p>
+      <p data-i18n="store.note1">※ 가격은 각 마켓의 공개 표시 기준(2026-12-31 확인)이며, 결제·환불은 구매한 마켓의 정책을 따릅니다.</p>
+      <p data-i18n="store.note2">※ 재능넷 상품은 심사 중이며, 판매가 시작되면 이곳에 추가됩니다.</p>
+      <p data-i18n-html="store.note3">※ 맞춤 제작·단체 구매 문의: <a href="mailto:globalbriefdaily1@gmail.com" style="color:var(--teal);font-weight:500">globalbriefdaily1@gmail.com</a></p>
+      <p data-i18n="store.note4">※ 실시간 상담: 위 ‘실시간 상담 열기’ 버튼 또는 화면 오른쪽 아래 채팅 버튼을 눌러 주세요. 자리를 비운 사이 남긴 메시지는 이메일로 답장드립니다.</p>
     </div>
 
-    <p class="foot">NORMIV · 노르미브<br>일상을 돕는 실용 도구</p>
+    <p class="foot" data-i18n-html="foot.tagline">NORMIV · 노르미브<br>일상을 돕는 실용 도구</p>
   </main>
 </div>
+<script src="/i18n.js" defer></script>
 <script src="/pwa.js" defer></script>
 <script src="/search.js" defer></script>
 <script>
